@@ -105,7 +105,7 @@ export default function GuideVideoControls({
   };
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-evergreen/85 px-3 pb-2.5 pt-2.5 sm:px-4">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-3 pb-2.5 pt-2.5 sm:px-4">
       {/* One pill per chapter. The track is continuous and the gaps are
           transparent borders drawn inside each pill, so pointer position maps
           linearly onto the timeline with no gap correction. */}

@@ -43,6 +43,8 @@ html.rm .vgrain{animation:none}
 .btn--primary:hover{opacity:.9}
 .btn--onDark{background:var(--sky);color:var(--evergreen)}
 .btn--onDark:hover{background:var(--evergreen-10)}
+.btn--accent{background:var(--acacia);color:var(--evergreen)}
+.btn--accent:hover,.btn--accent:active{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen))}
 .btn{transition:background-color var(--d-fast) var(--ease),color var(--d-fast) var(--ease),transform var(--d-fast) var(--ease)}
 .btn:active{transform:translateY(1px)}
 .btn--primary:hover{background:color-mix(in srgb,var(--evergreen) 85%,var(--sky));opacity:1}

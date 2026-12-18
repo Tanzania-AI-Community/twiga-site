@@ -101,8 +101,8 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .fx__ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fx__go{justify-self:end}
 .fx__go .btn{white-space:nowrap}
-.fx__go .btn{background:var(--evergreen);color:var(--sky);transition:transform var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)}
-.fx__go .btn:hover{background:color-mix(in srgb,var(--evergreen) 85%,var(--sky));opacity:1}
+.fx__go .btn{background:var(--acacia);color:var(--evergreen);transition:transform var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)}
+.fx__go .btn:hover{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen));opacity:1}
 .fx__go .btn:active{transform:scale(1.03,.95)}
 @media (max-width:1280px){.fx__facts{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){

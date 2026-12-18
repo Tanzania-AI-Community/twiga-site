@@ -78,5 +78,5 @@
 /* Send sits at the right edge of the form, the note before it on the left */
 .sup__go{justify-content:space-between}
 .sup__go .btn{order:2;flex:none}
-.sup__go .btn{background:var(--evergreen);color:var(--sky);border-color:var(--evergreen)}
-.sup__go .btn:hover{background:color-mix(in srgb,var(--evergreen) 85%,var(--sky))}
+.sup__go .btn{background:var(--acacia);color:var(--evergreen);border-color:var(--acacia)}   /* acacia Send, evergreen text */
+.sup__go .btn:hover{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen))}

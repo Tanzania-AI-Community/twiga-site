@@ -19,14 +19,14 @@ html.js .rail{opacity:0;transition:opacity .6s,color var(--d-slow) var(--ease)}
 html.js.past-hero .rail{opacity:1}
 
 /* chapter rail: the same bubblegum drop as the conditions tracker, vertical. The dots stay even; the active chapter is an
-   drop (b.rb) drawn by script that stretches toward the next chapter and springs onto it; it can be dragged */
+   acacia drop (b.rb) drawn by script that stretches toward the next chapter and springs onto it; it can be dragged */
 .rail>a.on i{height:4px;width:4px}
-.rb{position:absolute;left:50%;top:0;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--evergreen);pointer-events:none;will-change:transform,width,height}
+.rb{position:absolute;left:50%;top:0;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--acacia);pointer-events:none;will-change:transform,width,height}
 .rail.drag,.rail.drag *{cursor:grabbing}
 /* rail panel: on hover (and while dragging) a panel appears behind the dots only, coloured like the navbar capsule:
    sky over light sections, evergreen over dark ones */
-.rail{--cap:var(--sky);--on:var(--evergreen)}
-html.tone-dark .rail{--cap:var(--evergreen);--on:var(--acacia)}
+.rail{--cap:var(--sky)}
+html.tone-dark .rail{--cap:var(--evergreen)}
 .rail::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px;z-index:-1;border-radius:var(--r-card);background:var(--cap);opacity:0;transition:opacity var(--d-base) var(--ease),background-color var(--d-slow) var(--ease);pointer-events:none}
 .rail:hover::after,.rail.drag::after,.rail:focus-within::after{opacity:1}
 /* rail dots: round, and driven by the drop's script (it sets their scale and opacity every frame) */
