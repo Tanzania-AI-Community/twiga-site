@@ -21,17 +21,7 @@ export const TIME_ZONE_CHOICES: readonly string[] = [
   "Africa/Nairobi",
   "Africa/Kampala",
   "Africa/Kigali",
-  "Africa/Johannesburg",
-  "Africa/Lagos",
-  "Africa/Cairo",
   "UTC",
-  "Europe/London",
-  "Europe/Berlin",
-  "Europe/Helsinki",
-  "Asia/Dubai",
-  "Asia/Kolkata",
-  "America/New_York",
-  "America/Los_Angeles",
 ];
 
 const formatters = new Map<string, Intl.DateTimeFormat>();
@@ -133,6 +123,13 @@ export function zonedDayEnd(day: string, timeZone: string): Date {
 export function zoneName(timeZone: string, style: "long" | "short"): string {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: style }).formatToParts(new Date());
   return parts.find((p) => p.type === "timeZoneName")?.value ?? timeZone;
+}
+
+/** "Africa/Dar_es_Salaam" -> "UTC+3", "UTC" -> "UTC+0". */
+export function utcOffset(timeZone: string): string {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" }).formatToParts(new Date());
+  const gmt = parts.find((p) => p.type === "timeZoneName")?.value ?? "GMT";
+  return gmt === "GMT" ? "UTC+0" : gmt.replace("GMT", "UTC");
 }
 
 /** "Africa/Dar_es_Salaam" -> "Dar es Salaam", for the picker. */

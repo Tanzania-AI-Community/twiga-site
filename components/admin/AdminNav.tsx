@@ -5,6 +5,7 @@ import { adminLogout } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { FilterPopover } from "@/components/admin/FilterPopover";
 import { DateRangeFilter } from "@/components/admin/telemetry/DateRangeFilter";
+import { TimeZoneSelect } from "@/components/admin/TimeZoneSelect";
 
 type AdminPage = "dashboard" | "telemetry";
 
@@ -17,8 +18,8 @@ const dockItem =
   "inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-twiga-cream/70 transition-colors hover:bg-twiga-cream/10 hover:text-twiga-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-twiga-cream";
 
 /**
- * Floating admin dock pinned at the bottom centre: page switch, the page's
- * filters (dashboard filters or the telemetry date range) and sign out. The pages run edge to edge behind it.
+ * Floating admin dock pinned at the bottom centre: page switch, time zone, the
+ * page's filters (dashboard filters or the telemetry date range) and sign out. The pages run edge to edge behind it.
  */
 export function AdminNav({
   active = "dashboard",
@@ -46,6 +47,7 @@ export function AdminNav({
           </Link>
         ))}
         <span aria-hidden className="mx-1 h-5 w-px flex-none bg-twiga-cream/20" />
+        <TimeZoneSelect triggerClassName={dockItem} />
         {active === "dashboard" && (
           <>
             <FilterPopover triggerClassName={dockItem} />
