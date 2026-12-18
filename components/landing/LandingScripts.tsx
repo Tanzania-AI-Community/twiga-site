@@ -18,8 +18,9 @@ import { initTeam } from "./team/behaviour";
 let started = false;
 
 /** Starts every section's behaviour, in the order the sections depend on. Renders nothing.
-    Pages other than home (`gaps`) start only the shared behaviour: header, media, page scroll and reveals. */
-export function LandingScripts({ page = "home" }: { page?: "home" | "gaps" }) {
+    Pages other than home (`gaps`) start only the shared behaviour: header, media, page scroll and reveals.
+    The guide (`guide`) uses only the header. */
+export function LandingScripts({ page = "home" }: { page?: "home" | "gaps" | "guide" }) {
   useEffect(() => {
     if (started) return;
     started = true;
@@ -29,6 +30,10 @@ export function LandingScripts({ page = "home" }: { page?: "home" | "gaps" }) {
     const home = page === "home";
 
     initHeader();
+    if (page === "guide") {
+      html.classList.add("past-hero");
+      return;
+    }
     initMedia();
     if (home) initFilm();
     initGrain();
