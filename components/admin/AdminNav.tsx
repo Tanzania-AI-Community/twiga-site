@@ -4,7 +4,6 @@ import { Activity, LayoutDashboard, LogOut } from "lucide-react";
 import { adminLogout } from "@/lib/actions";
 import { cn } from "@/lib/utils";
 import { FilterPopover } from "@/components/admin/FilterPopover";
-import { TimeZoneSelect } from "@/components/admin/TimeZoneSelect";
 
 type AdminPage = "dashboard" | "telemetry";
 
@@ -17,8 +16,8 @@ const dockItem =
   "inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-twiga-cream/70 transition-colors hover:bg-twiga-cream/10 hover:text-twiga-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-twiga-cream";
 
 /**
- * Floating admin dock pinned at the bottom centre: page switch, time zone,
- * dashboard filters and sign out. The pages run edge to edge behind it.
+ * Floating admin dock pinned at the bottom centre: page switch, dashboard
+ * filters and sign out. The pages run edge to edge behind it.
  */
 export function AdminNav({ active = "dashboard" }: { active?: AdminPage }) {
   return (
@@ -39,9 +38,12 @@ export function AdminNav({ active = "dashboard" }: { active?: AdminPage }) {
           </Link>
         ))}
         <span aria-hidden className="mx-1 h-5 w-px flex-none bg-twiga-cream/20" />
-        <TimeZoneSelect />
-        {active === "dashboard" && <FilterPopover triggerClassName={dockItem} />}
-        <span aria-hidden className="mx-1 h-5 w-px flex-none bg-twiga-cream/20" />
+        {active === "dashboard" && (
+          <>
+            <FilterPopover triggerClassName={dockItem} />
+            <span aria-hidden className="mx-1 h-5 w-px flex-none bg-twiga-cream/20" />
+          </>
+        )}
         <form action={adminLogout}>
           <button type="submit" className={dockItem} title="Sign out">
             <LogOut className="h-4 w-4 flex-none" />
