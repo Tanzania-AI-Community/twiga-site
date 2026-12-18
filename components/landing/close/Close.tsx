@@ -29,7 +29,7 @@ export function Close({ t }: { t: LandingCopy }) {
         </blockquote>
       </section>
       <section className="sup" id="support" data-ch="5">
-        <form className="sup__f" data-school={f.schoolMessage} data-to={SUPPORT_TO} data-subject={f.subject} data-need={f.chooseOne} data-reveal>
+        <form className="sup__f" action={`mailto:${SUPPORT_TO}`} method="post" encType="text/plain" data-school={f.schoolMessage} data-to={SUPPORT_TO} data-subject={f.subject} data-need={f.chooseOne} data-reveal>
           <label className="sup__l" htmlFor="sup-e">{f.email}</label>
           <input className="sup__i" id="sup-e" name="email" type="email" autoComplete="email" placeholder={f.emailExample} required />
           <fieldset className="sup__k">

@@ -7,11 +7,12 @@ import type { LandingCopy } from "@/content/landing/types";
 
 import { Label, Picture } from "../shared/ui";
 
-/** Teachers, in their own words: three tilted cards. */
+/** Teachers, in their own words: three tilted cards. Not shown while the quotes are placeholders. */
 export function Voices({ t }: { t: LandingCopy }) {
+  if (PLACEHOLDER_TEACHER_QUOTES) return null;
   const v = t.voices;
   return (
-    <section className="tvoices" data-ch="4" data-tone="tint" data-placeholder={PLACEHOLDER_TEACHER_QUOTES || undefined}>
+    <section className="tvoices" data-ch="4" data-tone="tint">
       <div className="tvoices__head">
         <Label>{v.kicker}</Label>
         <h2 className="tvoices__t" data-reveal>{v.title}</h2>
