@@ -37,7 +37,7 @@ export default function GuideVideoStage() {
           controls layered on top come with it. */}
       <div
         ref={containerRef}
-        className="relative aspect-video w-full overflow-hidden border-b border-line bg-evergreen-4 [&:fullscreen]:aspect-auto [&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:border-0 [&:fullscreen]:bg-black"
+        className="relative aspect-video w-full overflow-hidden border-b border-line bg-evergreen-4 [&:fullscreen]:aspect-auto [&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:border-0 [&:fullscreen]:bg-evergreen"
       >
         <GuideVideoPlayer
           video={video}

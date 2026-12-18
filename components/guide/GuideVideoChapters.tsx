@@ -114,20 +114,18 @@ function ChapterRail({
               onClick={() => seekToChapter(chapter.id)}
               aria-current={isActive ? "true" : undefined}
               className={cn(
-                "group relative block w-full py-3 pl-4 pr-4 text-left transition-colors",
+                "group relative block w-full rounded-lg py-3 pl-4 pr-4 text-left transition-colors",
                 isActive
                   ? "bg-lake-12/60"
                   : "hover:bg-evergreen-4/60",
               )}
             >
-              {/* A rounded bar standing at the left of a square block —
-                  the radius belongs to the accent, not the card. */}
               <span
                 aria-hidden
                 className={cn(
                   "absolute inset-y-1 left-0 w-1 rounded-full transition-colors",
                   isActive
-                    ? "bg-acacia"
+                    ? "bg-evergreen"
                     : "bg-transparent group-hover:bg-lake",
                 )}
               />
@@ -151,7 +149,7 @@ function ChapterRail({
               >
                 {chapter.title}
               </span>
-              <span className="mt-1 block text-[0.75rem] font-light leading-snug text-pencil-85">
+              <span className="mt-1 block text-[0.75rem] font-normal leading-snug text-pencil-85">
                 {chapter.description}
               </span>
               <span
@@ -165,7 +163,7 @@ function ChapterRail({
                   ref={(node) => {
                     fillRefs.current[index] = node;
                   }}
-                  className="block h-full w-0 rounded-full bg-acacia"
+                  className="block h-full w-0 rounded-full bg-lake"
                 />
               </span>
             </button>
@@ -293,7 +291,7 @@ function ChapterWheel({
                 >
                   {chapter.title}
                 </span>
-                <span className="mt-1 block text-[0.8125rem] font-light leading-snug text-pencil-85">
+                <span className="mt-1 block text-[0.8125rem] font-normal leading-snug text-pencil-85">
                   {chapter.description}
                 </span>
               </button>

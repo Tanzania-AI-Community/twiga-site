@@ -13,6 +13,12 @@
   --color-lake-12: var(--lake-12);
   --color-acacia: var(--acacia);
   --color-line: var(--line);
+  --radius-xs: 6px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
   /* WhatsApp's own greens, for the chat samples and WhatsApp buttons. */
   --color-wa: #25d366;
   --color-wa-dark: #128c7e;
@@ -60,6 +66,10 @@
   @apply font-normal text-lake underline decoration-lake/40 underline-offset-[3px] transition-colors hover:decoration-lake;
 }
 
+.guide-prose :where(em, i) {
+  @apply not-italic;
+}
+
 .guide-prose :where(strong):not(:where(.not-prose *)) {
   @apply font-semibold text-pencil;
 }
@@ -81,7 +91,7 @@
 }
 
 .guide-prose :where(code):not(:where(.not-prose *, pre *)) {
-  @apply rounded-[3px] border border-line bg-evergreen-4 px-1.5 py-0.5 text-[0.85em] font-normal text-evergreen;
+  @apply rounded-md border border-line bg-evergreen-4 px-1.5 py-0.5 text-[0.85em] font-normal text-evergreen;
 }
 
 .guide-prose :where(pre):not(:where(.not-prose *)) {
@@ -93,7 +103,7 @@
 }
 
 .guide-prose :where(blockquote):not(:where(.not-prose *)) {
-  @apply my-6 border-l-2 border-acacia pl-4 italic text-pencil-85;
+  @apply my-6 border-l-2 border-lake pl-4 text-pencil-85;
 }
 
 /* Steps and callouts are .not-prose, so the rules above skip them. Code inside
@@ -101,7 +111,7 @@
    cream here, so it sits on any of the three callout tints. */
 .guide-steps :where(code):not(:where(pre *)),
 .guide-callout :where(code):not(:where(pre *)) {
-  @apply rounded-[3px] border border-line bg-sky px-1.5 py-0.5 text-[0.85em] font-normal text-evergreen;
+  @apply rounded-md border border-line bg-sky px-1.5 py-0.5 text-[0.85em] font-normal text-evergreen;
 }
 
 .guide-steps :where(pre),
@@ -119,7 +129,7 @@
 }
 
 .guide-prose :where(img):not(:where(.not-prose *)) {
-  @apply my-6 h-auto max-w-full rounded-md border border-line;
+  @apply my-6 h-auto max-w-full rounded-lg;
 }
 
 /* display:block lets wide tables scroll on their own instead of the page */

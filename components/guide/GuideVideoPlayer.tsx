@@ -54,7 +54,7 @@ export default function GuideVideoPlayer({
             style={{ width: "100%", height: "100%" }}
           />
           <div className="absolute inset-0 flex items-center justify-center bg-pencil/10">
-            <span className="flex size-16 items-center justify-center rounded-full bg-evergreen/90 text-sky">
+            <span className="flex size-16 items-center justify-center rounded-lg bg-evergreen/90 text-sky">
               <Play className="ml-0.5 size-6 fill-current" strokeWidth={0} />
             </span>
           </div>

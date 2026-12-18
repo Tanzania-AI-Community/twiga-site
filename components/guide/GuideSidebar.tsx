@@ -58,7 +58,7 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={`Search ${track.shortTitle.toLowerCase()} docs`}
             aria-label={`Search the ${track.title} guide`}
-            className="h-10 w-full rounded-md border border-line bg-sky pl-9 pr-9 text-sm text-pencil placeholder:text-pencil-85 focus:border-lake focus:outline-none focus:ring-2 focus:ring-lake/20"
+            className="h-10 w-full rounded-md border border-line bg-sky pl-9 pr-9 text-sm text-pencil placeholder:text-pencil-85 focus:border-lake focus:outline-none focus:ring-2 focus:ring-lake"
           />
           {searching ? (
             <button
@@ -137,8 +137,8 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
                               className={cn(
                                 "relative -ml-[calc(0.625rem+1px)] flex items-center gap-2 border-l-2 py-1.5 pl-3 pr-2 text-sm transition-colors",
                                 isActive
-                                  ? "border-acacia font-semibold text-evergreen"
-                                  : "border-transparent font-light text-pencil-85 hover:border-lake hover:text-evergreen",
+                                  ? "border-evergreen font-semibold text-evergreen"
+                                  : "border-transparent font-normal text-pencil-85 hover:border-lake hover:text-evergreen",
                               )}
                             >
                               <span className="min-w-0 flex-1 truncate">
@@ -179,7 +179,7 @@ function SearchResults({
 }) {
   if (results.length === 0) {
     return (
-      <p className="px-3 py-6 text-sm font-light leading-relaxed text-pencil-85">
+      <p className="px-3 py-6 text-sm font-normal leading-relaxed text-pencil-85">
         No pages matched that search in this guide. Try a shorter phrase.
       </p>
     );
@@ -206,7 +206,7 @@ function SearchResults({
             </span>
             {/* The heading sits beside the section so it is obvious the link
                 lands inside the page rather than at the top of it. */}
-            <span className="mt-0.5 flex items-center gap-1 text-xs font-light text-pencil-85">
+            <span className="mt-0.5 flex items-center gap-1 text-xs font-normal text-pencil-85">
               <span className="min-w-0 truncate">{result.page.section}</span>
               {result.headingText ? (
                 <>
@@ -221,12 +221,12 @@ function SearchResults({
               ) : null}
             </span>
             {result.snippet ? (
-              <span className="mt-1 line-clamp-2 text-xs font-light leading-relaxed text-pencil-85">
+              <span className="mt-1 line-clamp-2 text-xs font-normal leading-relaxed text-pencil-85">
                 {highlightParts(result.snippet, tokens).map((part, index) =>
                   part.hit ? (
                     <mark
                       key={index}
-                      className="rounded-[2px] bg-lake-12 px-px text-evergreen"
+                      className="rounded-md bg-lake-12 px-px text-evergreen"
                     >
                       {part.text}
                     </mark>

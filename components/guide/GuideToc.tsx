@@ -155,8 +155,8 @@ export default function GuideToc() {
                   "-ml-px block border-l-2 py-1 pr-2 text-[0.8125rem] leading-snug transition-colors",
                   heading.level === 3 ? "pl-6" : "pl-3",
                   isActive
-                    ? "border-acacia font-medium text-evergreen"
-                    : "border-transparent font-light text-pencil-85 hover:border-lake hover:text-evergreen",
+                    ? "border-evergreen font-medium text-evergreen"
+                    : "border-transparent font-normal text-pencil-85 hover:border-lake hover:text-evergreen",
                 )}
               >
                 {heading.text}

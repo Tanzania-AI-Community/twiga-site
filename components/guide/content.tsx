@@ -51,7 +51,7 @@ const calloutStyles = {
   },
   warning: {
     icon: AlertTriangle,
-    bar: "bg-acacia",
+    bar: "bg-lake",
     accent: "text-lake",
   },
 } as const;
@@ -134,7 +134,7 @@ export function GuideCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-md border border-line bg-sky px-4 py-4 transition-all hover:-translate-y-px hover:border-lake hover:bg-lake-12/40"
+      className="group flex flex-col rounded-lg bg-evergreen-4 px-4 py-4 transition-colors hover:bg-lake-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-evergreen"
     >
       <span className="flex items-center gap-1.5 font-sans text-[0.95rem] font-semibold tracking-tight text-evergreen">
         {title}

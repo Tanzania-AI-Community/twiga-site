@@ -10,17 +10,17 @@
 export default function GuideLoading() {
   return (
     <div className="animate-pulse" role="status" aria-label="Loading page">
-      <div className="mb-2.5 h-3 w-24 rounded bg-evergreen-4" />
-      <div className="mb-4 h-9 w-2/3 rounded-md bg-evergreen-4" />
-      <div className="mb-10 h-4 w-1/2 rounded bg-evergreen-4/70" />
+      <div className="mb-2.5 h-3 w-24 rounded-lg bg-evergreen-4" />
+      <div className="mb-4 h-9 w-2/3 rounded-lg bg-evergreen-4" />
+      <div className="mb-10 h-4 w-1/2 rounded-lg bg-evergreen-4/70" />
 
       {[0, 1, 2].map((block) => (
         <div key={block} className="mb-9">
-          <div className="mb-4 h-5 w-40 rounded bg-evergreen-4" />
+          <div className="mb-4 h-5 w-40 rounded-lg bg-evergreen-4" />
           <div className="space-y-2.5">
-            <div className="h-3.5 w-full rounded bg-evergreen-4/70" />
-            <div className="h-3.5 w-[92%] rounded bg-evergreen-4/70" />
-            <div className="h-3.5 w-[70%] rounded bg-evergreen-4/70" />
+            <div className="h-3.5 w-full rounded-lg bg-evergreen-4/70" />
+            <div className="h-3.5 w-[92%] rounded-lg bg-evergreen-4/70" />
+            <div className="h-3.5 w-[70%] rounded-lg bg-evergreen-4/70" />
           </div>
         </div>
       ))}
