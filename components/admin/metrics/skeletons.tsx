@@ -7,16 +7,19 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function StatStripSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border sm:grid-cols-4 xl:grid-cols-8">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <div key={i} className="flex items-center gap-2.5 bg-card px-3.5 py-3">
-          <Skeleton className="h-4 w-4 rounded-full" />
-          <div className="flex-1 space-y-1.5">
-            <Skeleton className="h-3 w-16" />
-            <Skeleton className="h-5 w-9" />
-          </div>
+    <div className="flex flex-col gap-5 rounded-lg bg-twiga-cream-mid px-5 py-5 lg:flex-row lg:items-center lg:gap-10">
+      <div className="flex-none space-y-2 pr-6">
+        <Skeleton className="h-3 w-12" />
+        <Skeleton className="h-8 w-20" />
+      </div>
+      <div className="flex flex-1 flex-col gap-3">
+        <Skeleton className="h-3 w-full rounded-md" />
+        <div className="flex flex-wrap gap-6">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-4 w-32" />
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }
