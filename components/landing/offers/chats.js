@@ -577,7 +577,7 @@ export const GUIDE={
    {
     "side": "left",
     "kind": "text",
-    "text": "I can create a NECTA-style final exam for your Form 1 Geography students.\n\nPlease confirm the topics you'd like included in the exam, or let me know if you'd like it to cover the full syllabus.",
+    "text": "I can create a NECTA-style final exam for your Form 1 Mathematics students.\n\nPlease confirm the topics you'd like included in the exam, or let me know if you'd like it to cover the full syllabus.",
     "time": "21:04",
     "typingDur": 1.2,
     "dwell": 2.9,
@@ -643,10 +643,10 @@ export const GUIDE={
     "lineHeight": null,
     "card": {
      "title": "PRACTICE EXAM",
-     "subtitle": "Geography · 100 marks · 7 pages",
+     "subtitle": "Mathematics · 100 marks · 7 pages",
      "badge": "PDF",
      "rows": 5,
-     "page": "/landing/offers/geography-exam-p1.webp"
+     "page": "/landing/offers/maths-exam-p1.webp"
     },
     "typingStart": 15.2,
     "bubbleStart": 16.4,
@@ -668,10 +668,11 @@ export const GUIDE={
     "lineHeight": null,
     "card": {
      "title": "MARKING SCHEME",
-     "subtitle": "Solution key · answers in red · 12 pages",
+     "subtitle": "Solution key · answers in red · 14 pages",
      "badge": "PDF",
      "rows": 6,
-     "layout": "prose"
+     "layout": "prose",
+     "page": "/landing/offers/maths-marking-scheme-p1.webp"
     },
     "typingStart": 18,
     "bubbleStart": 18.9,
@@ -684,7 +685,7 @@ export const GUIDE={
    {
     "side": "left",
     "kind": "text",
-    "text": "Here is your practice exam in Geography on topics: all.",
+    "text": "Here is your practice exam in Mathematics on topics: all.",
     "time": "21:14",
     "typingDur": 1,
     "dwell": 3.4,
