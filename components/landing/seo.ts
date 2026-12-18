@@ -4,16 +4,17 @@ import { GITHUB, SITE } from "@/content/landing/shared";
 import { en } from "@/content/landing/en";
 import type { LandingCopy } from "@/content/landing/types";
 
-const URL = { en: `${SITE}/`, sw: `${SITE}/sw/` };
+const URL = { en: `${SITE}/`, sw: `${SITE}/sw` };
+const BASE = { en: SITE, sw: `${SITE}/sw` };
 const SKY = "#F4F8FB";
 const OG_ALT = "Every teacher deserves a companion. Twiga, a free AI teaching assistant for Tanzania's secondary school teachers, on WhatsApp.";
 
 export const viewport: Viewport = { themeColor: SKY };
 
-/** `page` is a path under each home page, such as "gaps/"; its title replaces the home title. */
+/** `page` is a path under each home page, such as "gaps"; its title replaces the home title. */
 export function metadataFor(t: LandingCopy, page = "", title = t.meta.title): Metadata {
   const { description } = t.meta;
-  const at = { en: `${URL.en}${page}`, sw: `${URL.sw}${page}` };
+  const at = page ? { en: `${BASE.en}/${page}`, sw: `${BASE.sw}/${page}` } : URL;
   const image = { url: `${SITE}/og.jpg`, secureUrl: `${SITE}/og.jpg`, type: "image/jpeg", width: 1200, height: 630, alt: OG_ALT };
   return {
     title,

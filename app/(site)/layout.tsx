@@ -7,9 +7,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 export const metadata: Metadata = {
-  title: "Twiga - AI Teaching Companion for Tanzanian Educators",
-  description:
-    "Empowering Tanzanian teachers with AI-powered lesson support, resources, and guidance through WhatsApp. Meta Llama Impact Grant Award Winner 2024.",
+  title: "Twiga admin",
+  robots: { index: false, follow: false },
   icons: {
     icon: "/logos/twiga_icon.png",
     apple: "/logos/twiga_icon.png",
