@@ -123,6 +123,18 @@ export type LandingCopy = {
     subject: string;
     chooseOne: string;
   };
+  /** The conditions page at /gaps: each condition with its photo and source, then the national figures. */
+  gaps: {
+    pageTitle: string;
+    title: string;
+    /** Label, fact, what Twiga does about it, photo description; in the order of the photos in Gaps.tsx. */
+    rows: [string, string, string, string][];
+    factsTitle: string;
+    /** Figure (HTML, may hold <small>) and what it counts. */
+    facts: [string, string][];
+    /** HTML. */
+    factsSource: string;
+  };
   footer: {
     title: string;
     lede: string;

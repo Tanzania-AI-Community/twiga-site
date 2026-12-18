@@ -1,4 +1,4 @@
-import { COMMUNITY, GITHUB, WHATSAPP } from "./shared";
+import { COMMUNITY, GITHUB, SOURCES, WHATSAPP } from "./shared";
 import type { LandingCopy } from "./types";
 
 const EXT = 'target="_blank" rel="noopener"';
@@ -232,6 +232,24 @@ export const sw: LandingCopy = {
     note: "Hii itafungua programu yako ya barua pepe ikiwa na ujumbe wako tayari kutumwa.",
     subject: "Kumsaidia Twiga",
     chooseOne: "Chagua angalau njia moja.",
+  },
+  gaps: {
+    pageTitle: "Twiga anashughulikia nini: mapengo yanayowazunguka walimu wa sekondari Tanzania",
+    title: "Twiga anashughulikia nini",
+    rows: [
+      ["Walimu", "Walimu wa hisabati na sayansi ndio wachache zaidi.", "Mwenzako mfukoni, wakati hakuna mwingine wa kumuuliza.", "Watu wazima wameketi kwenye madawati darasani, wakionekana kwa nyuma"],
+      ["Vitabu", "Hadi wanafunzi 7 kwa kitabu kimoja.", "Ingia kila kipindi ukiwa tayari, kwa maudhui ya vitabu vya TET.", "Ubao wenye mada imeandikwa"],
+      ["Mafunzo", "Mtaala mpya, muda mchache wa kuujifunza.", "Si mafunzo. Anamsaidia mwalimu kuandaa mada.", "Mwalimu akiandika ubaoni"],
+      ["Lugha", "Kiswahili hadi Kidato cha 1, kisha Kiingereza.", "Twiga anaendana na jinsi kila mwalimu anavyozungumza, kwa mtindo na lugha yake.", "Mwalimu ameshika simu mezani"],
+      ["Mitihani", "Asilimia 37 tu walimaliza Kidato cha 4 kwa ufaulu mzuri.", "Funga mzunguko kwa mazoezi ya mtindo wa NECTA na miongozo ya kusahihisha.", "Mikono ikiandika kwenye daftari"],
+    ],
+    factsTitle: "Hiyo ni siku ya mwalimu mmoja. Sasa izidishe.",
+    facts: [
+      ["128,696", "walimu wa shule za sekondari wanaishi siku kama hii"],
+      ["3.3<small>milioni</small>", "wanafunzi wa Kidato cha 1 hadi 6 wanajifunza kutoka kwao"],
+      ["695", "walimu tayari wamemwomba Twiga msaada"],
+    ],
+    factsSource: `Tanzania Bara, 2024, takwimu za awali. Chanzo: Wizara ya Elimu, Sayansi na Teknolojia, katika NBS <a href="${SOURCES.tif}" ${EXT}>Tanzania in Figures 2024</a>. Walimu wanaotumia Twiga: takwimu za matumizi ya Twiga, Desemba 2026.`,
   },
   footer: {
     title: "Jiunge na Twiga.",

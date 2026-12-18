@@ -5,7 +5,8 @@ import type { LandingCopy } from "@/content/landing/types";
 
 import { EXT, Rich } from "../shared/ui";
 
-export function Footer({ t }: { t: LandingCopy }) {
+/** On a page other than home, `home` is the home page (for the support form) and `other` the same page in the other language. */
+export function Footer({ t, home = "", other = t.other.href }: { t: LandingCopy; home?: string; other?: string }) {
   const f = t.footer;
   return (
     <footer className="foot" id="join" data-ch="5" data-tone="dark" data-ts="bottom 104%" data-te="bottom top">
@@ -22,7 +23,7 @@ export function Footer({ t }: { t: LandingCopy }) {
           {f.joins.map((j) => (
             <li key={j.who}>
               <p className="label">{j.who}</p>
-              {j.href === "#support" ? <a href={j.href} data-fill="school">{j.link}</a> : <a href={j.href} {...EXT}>{j.link}</a>}
+              {j.href === "#support" ? <a href={home + j.href} data-fill="school">{j.link}</a> : <a href={j.href} {...EXT}>{j.link}</a>}
               <p className="foot__p">{j.line}</p>
             </li>
           ))}
@@ -34,7 +35,7 @@ export function Footer({ t }: { t: LandingCopy }) {
         <p className="foot__links">
           <a href={GITHUB} {...EXT}>GitHub</a>
           <a href={SITE} {...EXT}>twiga.ai.or.tz</a>
-          <a href={t.other.href} hrefLang={t.other.lang} lang={t.other.lang}>{t.other.name}</a>
+          <a href={other} hrefLang={t.other.lang} lang={t.other.lang}>{t.other.name}</a>
         </p>
         <a href="#top" className="foot__toplink">{f.top}</a>
       </div>

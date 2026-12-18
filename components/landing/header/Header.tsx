@@ -6,7 +6,8 @@ import type { LandingCopy } from "@/content/landing/types";
 import { MARK_SYMBOL } from "../shared/marks";
 import { EXT } from "../shared/ui";
 
-export function Header({ t }: { t: LandingCopy }) {
+/** `home` is where the Twiga mark leads: the top of this page by default, or the home page from another page. */
+export function Header({ t, home = "#top" }: { t: LandingCopy; home?: string }) {
   const h = t.header;
   return (
     <>
@@ -17,7 +18,7 @@ export function Header({ t }: { t: LandingCopy }) {
           <nav className="top__side top__side--l" aria-label="Twiga">
             <a href={COMMUNITY} {...EXT}>{h.community}</a>
           </nav>
-          <a className="top__brand" href="#top" aria-label={h.brandAria}>
+          <a className="top__brand" href={home} aria-label={h.brandAria}>
             <svg className="top__mark" aria-hidden="true"><use href="#twiga-mark" /></svg>
             <span>Twiga</span>
           </a>

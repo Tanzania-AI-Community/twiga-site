@@ -10,6 +10,7 @@ export const SUPPORT_TO = "edgar@ai.or.tz";
 export const SOURCES = {
   worldBank:
     "https://documents1.worldbank.org/curated/en/099092523030514417/pdf/P1796070183df100c082d702966387de2ed.pdf",
+  tif: "https://www.nbs.go.tz/uploads/statistics/documents/en-1751295876-2024_Tanzania_in_Figure_Engl.pdf",
   nbs: "https://www.nbs.go.tz/uploads/statistics/documents/en-1790933026-Statistical%20Abstract%202025.pdf",
 };
 

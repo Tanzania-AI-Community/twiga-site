@@ -10,17 +10,19 @@ const OG_ALT = "Every teacher deserves a companion. Twiga, a free AI teaching as
 
 export const viewport: Viewport = { themeColor: SKY };
 
-export function metadataFor(t: LandingCopy): Metadata {
-  const { title, description } = t.meta;
+/** `page` is a path under each home page, such as "gaps/"; its title replaces the home title. */
+export function metadataFor(t: LandingCopy, page = "", title = t.meta.title): Metadata {
+  const { description } = t.meta;
+  const at = { en: `${URL.en}${page}`, sw: `${URL.sw}${page}` };
   const image = { url: `${SITE}/og.jpg`, secureUrl: `${SITE}/og.jpg`, type: "image/jpeg", width: 1200, height: 630, alt: OG_ALT };
   return {
     title,
     description,
     robots: { index: true, follow: true, "max-image-preview": "large" },
-    alternates: { canonical: URL[t.lang], languages: { en: URL.en, sw: URL.sw, "x-default": URL.en } },
+    alternates: { canonical: at[t.lang], languages: { en: at.en, sw: at.sw, "x-default": at.en } },
     icons: { icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
     manifest: "/site.webmanifest",
-    openGraph: { type: "website", siteName: "Twiga", title, description, url: URL[t.lang], images: [image] },
+    openGraph: { type: "website", siteName: "Twiga", title, description, url: at[t.lang], images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt: OG_ALT }] },
   };
 }

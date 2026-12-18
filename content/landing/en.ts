@@ -1,4 +1,4 @@
-import { COMMUNITY, GITHUB, WHATSAPP } from "./shared";
+import { COMMUNITY, GITHUB, SOURCES, WHATSAPP } from "./shared";
 import type { LandingCopy } from "./types";
 
 const EXT = 'target="_blank" rel="noopener"';
@@ -232,6 +232,24 @@ export const en: LandingCopy = {
     note: "This opens your email app with your message ready to send.",
     subject: "Supporting Twiga",
     chooseOne: "Choose at least one.",
+  },
+  gaps: {
+    pageTitle: "The conditions Tanzania\u2019s secondary teachers work in, with sources",
+    title: "The conditions, with sources",
+    rows: [
+      ["Teachers", "Maths and science teachers are scarcest.", "A colleague in the pocket, for when there is no one else to ask.", "Adults seated at desks in a classroom, seen from behind"],
+      ["Books", "Up to 7 students per book.", "Walk into every lesson ready, from TIE textbook content.", "A chalkboard with a topic written on it"],
+      ["Training", "A new curriculum, little time to learn it.", "It is not training. It helps a teacher prepare a topic.", "A teacher writing on a chalkboard"],
+      ["Language", "Kiswahili until Form 1, then English.", "Twiga adapts to how each teacher talks, in their style and their language.", "A teacher holding a phone at a wooden desk"],
+      ["Exams", "Only 37 percent left Form 4 with a good pass.", "Close the loop with NECTA-style practice and marking schemes.", "Hands writing in an exercise book"],
+    ],
+    factsTitle: "That is one teacher\u2019s day. Now multiply it.",
+    facts: [
+      ["128,696", "secondary school teachers live a day like this"],
+      ["3.3<small>million</small>", "students in Forms 1 to 6 learn from them"],
+      ["695", "teachers have already asked Twiga for help"],
+    ],
+    factsSource: `Tanzania Mainland, 2024, provisional. Source: Ministry of Education, Science and Technology, in NBS <a href="${SOURCES.tif}" ${EXT}>Tanzania in Figures 2024</a>. Teachers using Twiga: Twiga usage data, December 2026.`,
   },
   footer: {
     title: "Join Twiga.",
