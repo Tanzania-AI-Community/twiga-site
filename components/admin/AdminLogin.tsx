@@ -104,7 +104,10 @@ export function AdminLogin({ loginFailed = false }: { loginFailed?: boolean }) {
       </main>
 
       <footer className="mx-auto w-full max-w-5xl border-t border-twiga-text/15 py-6 text-sm text-twiga-text-muted">
-        For the Twiga team only.
+        Contact:{" "}
+        <a href="mailto:dev@ai.or.tz" className="text-twiga-forest-mid underline underline-offset-2">
+          dev@ai.or.tz
+        </a>
       </footer>
     </div>
   );
