@@ -47,24 +47,22 @@ export function AdminLogin({ loginFailed = false }: { loginFailed?: boolean }) {
     <div className="flex min-h-screen flex-col bg-twiga-cream px-5 text-twiga-text sm:px-10 lg:px-20">
       <svg aria-hidden className="hidden" dangerouslySetInnerHTML={{ __html: MARK_SYMBOL }} />
 
-      <header className="flex items-center justify-between border-b border-twiga-text/15 py-6">
-        <a href="/" className="flex items-center gap-3 text-twiga-forest">
-          <svg viewBox="0 0 1080 1080" className="h-9 w-9" aria-hidden>
-            <use href="#twiga-mark" />
-          </svg>
-          <span className="text-base font-semibold">Twiga</span>
-        </a>
-        <span className={label}>Admin</span>
-      </header>
-
-      <main className="grid flex-1 grid-cols-1 content-center gap-y-12 py-16 lg:grid-cols-12 lg:gap-x-8">
-        <h1 className="text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] text-twiga-forest sm:text-6xl lg:col-span-6">
-          Sign in to the Twiga dashboard.
-        </h1>
+      <main className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 content-center items-end gap-y-12 py-16 lg:grid-cols-12 lg:gap-x-8">
+        <div className="lg:col-span-6">
+          <a href="/" className="mb-8 flex items-center gap-3 text-twiga-forest">
+            <svg viewBox="0 0 1080 1080" className="h-10 w-10" aria-hidden>
+              <use href="#twiga-mark" />
+            </svg>
+            <span className="text-lg font-semibold">Twiga</span>
+          </a>
+          <h1 className="text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] text-twiga-forest sm:text-6xl">
+            Welcome back.
+          </h1>
+        </div>
 
         <form
           action={handleSubmit}
-          className="flex flex-col gap-6 lg:col-span-4 lg:col-start-9 lg:self-end"
+          className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8"
         >
           <div className="flex flex-col gap-2">
             <Label htmlFor="username" className={label}>
@@ -105,7 +103,7 @@ export function AdminLogin({ loginFailed = false }: { loginFailed?: boolean }) {
         </form>
       </main>
 
-      <footer className="border-t border-twiga-text/15 py-6 text-sm text-twiga-text-muted">
+      <footer className="mx-auto w-full max-w-5xl border-t border-twiga-text/15 py-6 text-sm text-twiga-text-muted">
         For the Twiga team only.
       </footer>
     </div>
