@@ -186,7 +186,7 @@ export function FilterPopover() {
                 variant="ghost"
                 size="sm"
                 onClick={clearAllFilters}
-                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-red-600"
+                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-twiga-text"
               >
                 <X className="h-3 w-3" />
                 Clear all

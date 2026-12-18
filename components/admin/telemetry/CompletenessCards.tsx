@@ -28,7 +28,7 @@ function Stat({ label, value, sub }: { label: string; value: React.ReactNode; su
   return (
     <div className="min-w-0">
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</div>
-      <div className="text-xl font-bold leading-tight text-twiga-text">{value}</div>
+      <div className="text-xl font-semibold leading-tight text-twiga-text">{value}</div>
       {sub && <div className="text-[11px] text-muted-foreground">{sub}</div>}
     </div>
   );
@@ -165,7 +165,7 @@ export async function RegionsCard({ asOf, from = "" }: { asOf: string; from?: st
         <EmptyState title="No registrations in this range" hint="Regions appear once teachers register." />
       ) : (
         <div className="flex flex-col gap-2">
-          <div className="grid grid-cols-[120px_1fr_110px] gap-2.5 text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+          <div className="grid grid-cols-[120px_1fr_110px] gap-2.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
             <span>Region</span>
             <span>Teachers</span>
             <span className="text-right">Finished onboarding</span>
@@ -244,11 +244,11 @@ export async function UsageTimingCard({ asOf, from = "" }: { asOf: string; from?
       ) : (
         <div className="grid gap-4 md:grid-cols-[1fr_1.6fr]">
           <div>
-            <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-twiga-text-muted">By weekday</div>
+            <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">By weekday</div>
             <MonthlyBars data={dayData} series={[{ key: "messages", name: "Messages", color: CHART_COLORS.primary }]} height={180} />
           </div>
           <div>
-            <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-twiga-text-muted">
+            <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
               By hour · busiest {busiest?.label}
             </div>
             <MonthlyBars data={hourData} series={[{ key: "messages", name: "Messages", color: CHART_COLORS.primary }]} height={180} />
@@ -292,7 +292,7 @@ export async function ReplySpeedCard({ asOf, from = "" }: { asOf: string; from?:
               sub={`${r.noReplyLast} left without an answer`}
             />
           </div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-twiga-text-muted">
+          <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
             Per month · {chartRangeLabel(from, asOf, tz)}
           </div>
           <MonthlyLines
@@ -338,7 +338,7 @@ export async function ErrorsCard({ asOf, from = "" }: { asOf: string; from?: str
                 <tr key={`${e.tool}-${i}`} className="border-b last:border-0">
                   <td className={`${td} whitespace-nowrap font-medium text-twiga-text`}>{TOOL_LABELS[e.tool] ?? e.tool}</td>
                   <td className={`${td} font-mono text-[11px] text-twiga-text-muted`}>{errorLabel(e.message)}</td>
-                  <td className={`${td} text-right font-semibold text-red-600`}>{e.count}</td>
+                  <td className={`${td} text-right font-semibold text-twiga-text`}>{e.count}</td>
                   <td className={`${td} whitespace-nowrap text-right text-muted-foreground`}>{dayLabel(e.firstSeen)}</td>
                   <td className={`${td} whitespace-nowrap text-right text-muted-foreground`}>{dayLabel(e.lastSeen)}</td>
                 </tr>
@@ -378,7 +378,7 @@ export async function ScienceDemandCard({ asOf, from = "" }: { asOf: string; fro
           <Stat label="Said they couldn't find it" value={d.askedMissing} sub={`${d.eitherOnboarded} of the ${d.either} are onboarded`} />
         </div>
         <div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-twiga-text-muted">
+          <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
             Teachers per month · {chartRangeLabel(from, asOf, tz)}
           </div>
           {data.length === 0 ? (

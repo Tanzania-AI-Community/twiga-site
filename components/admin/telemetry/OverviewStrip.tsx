@@ -74,19 +74,19 @@ export async function OverviewStrip({ asOf, from = "" }: { asOf: string; from?: 
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border bg-border shadow-xs sm:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border sm:grid-cols-3 xl:grid-cols-6">
       {tiles.map((tile) => (
         <div key={tile.label} className="group relative flex gap-2.5 bg-card px-3.5 py-3">
           <div className="pt-0.5">{tile.icon}</div>
           <div className="min-w-0">
             <div className="truncate text-xs font-medium text-twiga-text-muted">{tile.label}</div>
             {tile.of === 0 ? (
-              <div className="text-xl font-bold leading-tight text-muted-foreground" title="Nobody in this range has had the full window yet">
+              <div className="text-xl font-semibold leading-tight text-muted-foreground" title="Nobody in this range has had the full window yet">
                 –
               </div>
             ) : (
             <div className="flex items-baseline gap-1.5">
-              <span className="text-xl font-bold leading-tight text-twiga-text">{tile.value}</span>
+              <span className="text-xl font-semibold leading-tight text-twiga-text">{tile.value}</span>
               {tile.of !== undefined && (
                 <span className="text-xs font-medium text-muted-foreground">
                   of {tile.of}

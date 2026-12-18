@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function StatStripSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border bg-border shadow-xs sm:grid-cols-4 xl:grid-cols-8">
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border sm:grid-cols-4 xl:grid-cols-8">
       {Array.from({ length: 8 }).map((_, i) => (
         <div key={i} className="flex items-center gap-2.5 bg-card px-3.5 py-3">
           <Skeleton className="h-4 w-4 rounded-full" />
@@ -23,7 +23,7 @@ export function StatStripSkeleton() {
 
 export function GrowthKpisSkeleton() {
   return (
-    <div className="grid h-full gap-px overflow-hidden rounded-md border bg-border shadow-xs lg:grid-rows-3 max-lg:grid-cols-3 max-sm:grid-cols-1">
+    <div className="grid h-full gap-px overflow-hidden rounded-lg bg-border lg:grid-rows-3 max-lg:grid-cols-3 max-sm:grid-cols-1">
       {Array.from({ length: 3 }).map((_, i) => (
         <div key={i} className="flex flex-col justify-center gap-1.5 bg-card px-4 py-3">
           <Skeleton className="h-3 w-20" />
@@ -37,7 +37,7 @@ export function GrowthKpisSkeleton() {
 
 export function ChartSkeleton() {
   return (
-    <div className="flex flex-col gap-4 rounded-md border bg-card p-4 shadow-xs">
+    <div className="flex flex-col gap-4 rounded-lg bg-twiga-cream-mid p-4">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1.5">
           <Skeleton className="h-4 w-44" />
@@ -67,7 +67,7 @@ export function MiniCardSkeleton() {
 
 export function TableSkeleton() {
   return (
-    <div className="flex flex-col gap-4 rounded-md border bg-card p-6 shadow-xs">
+    <div className="flex flex-col gap-4 rounded-lg bg-twiga-cream-mid p-6">
       <div className="flex items-center justify-between">
         <Skeleton className="h-5 w-40" />
         <Skeleton className="h-8 w-24" />

@@ -21,7 +21,7 @@ function SectionLabel({
   chip: React.ReactNode;
 }) {
   return (
-    <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-twiga-text-muted">
+    <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
       {children}
       {chip}
     </div>
@@ -34,7 +34,7 @@ function Stat({ cap, children }: { cap: string; children: React.ReactNode }) {
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
         {cap}
       </div>
-      <div className="text-2xl font-bold leading-tight text-twiga-text">
+      <div className="text-2xl font-semibold leading-tight text-twiga-text">
         {children}
       </div>
     </div>
@@ -93,8 +93,8 @@ export async function VelocityCard() {
               </span>
             ) : (
               <span
-                className={`inline-flex items-center gap-0.5 text-base font-bold ${
-                  paceUp ? "text-twiga-forest" : "text-red-600"
+                className={`inline-flex items-center gap-0.5 text-base font-semibold ${
+                  paceUp ? "text-twiga-forest" : "text-twiga-text"
                 }`}
               >
                 <PaceArrow className="h-4 w-4" />
@@ -124,7 +124,7 @@ export async function VelocityCard() {
       )}
 
       <p className="mt-auto pt-3 text-[11px] leading-snug text-muted-foreground">
-        <span className="mr-1 inline-block h-2.5 w-0.5 translate-y-px bg-twiga-red" />
+        <span className="mr-1 inline-block h-2.5 w-0.5 translate-y-px bg-twiga-forest-mid" />
         Setup time is an estimate based on when each account was last changed.
       </p>
 

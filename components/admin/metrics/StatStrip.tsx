@@ -54,9 +54,9 @@ const TILES: Tile[] = [
   {
     key: "blocked",
     label: "Blocked",
-    numberClass: "text-red-600",
+    numberClass: "text-twiga-text",
     infoKey: "stat_blocked",
-    icon: <UserX className="h-4 w-4 flex-none text-red-500" />,
+    icon: <UserX className="h-4 w-4 flex-none text-twiga-text" />,
   },
   {
     key: "rate_limited",
@@ -92,7 +92,7 @@ export async function StatStrip() {
   const counts = stateCounts(users);
 
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border bg-border shadow-xs sm:grid-cols-4 xl:grid-cols-8">
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border sm:grid-cols-4 xl:grid-cols-8">
       {TILES.map((tile) => (
         <div
           key={tile.key}
@@ -103,7 +103,7 @@ export async function StatStrip() {
             <div className="truncate text-xs font-medium text-twiga-text-muted">
               {tile.label}
             </div>
-            <div className={`text-lg font-bold leading-tight ${tile.numberClass}`}>
+            <div className={`text-lg font-semibold leading-tight ${tile.numberClass}`}>
               {counts[tile.key]}
             </div>
           </div>

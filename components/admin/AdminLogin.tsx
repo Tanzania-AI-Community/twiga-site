@@ -7,7 +7,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Lock, User } from "lucide-react";
+import { CircleAlert, Lock, User } from "lucide-react";
 import { toast } from "sonner";
 
 function SubmitButton() {
@@ -36,13 +36,13 @@ export function AdminLogin({ loginFailed = false }: { loginFailed?: boolean }) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-twiga-forest-pale to-twiga-cream flex items-center justify-center p-4">
+    <div className="min-h-screen bg-twiga-cream flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-twiga-forest-pale rounded-full flex items-center justify-center mb-4">
             <Lock className="w-6 h-6 text-twiga-forest" />
           </div>
-          <CardTitle className="text-2xl font-bold text-twiga-forest">
+          <CardTitle className="text-2xl font-semibold text-twiga-forest">
             Twiga Admin
           </CardTitle>
           <p className="text-twiga-text-muted">
@@ -82,7 +82,8 @@ export function AdminLogin({ loginFailed = false }: { loginFailed?: boolean }) {
             </div>
 
             {error && (
-              <div className="text-sm text-red-600 bg-red-50 p-3 rounded-md">
+              <div className="flex items-start gap-2 text-sm text-twiga-text bg-twiga-cream p-3 rounded-md">
+                <CircleAlert className="mt-0.5 h-4 w-4 flex-none" aria-hidden />
                 {error}
               </div>
             )}

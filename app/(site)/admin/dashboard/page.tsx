@@ -41,7 +41,7 @@ export default async function AdminDashboard({
   adminDashboardSearchParamsCache.parse(await searchParams);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-twiga-forest-pale to-twiga-cream">
+    <div className="min-h-screen bg-twiga-cream">
       <AdminNav />
 
       <div className="container mx-auto flex flex-col gap-4 px-4 py-6">
@@ -71,7 +71,7 @@ export default async function AdminDashboard({
         </div>
 
         {/* Analytics quad: one segmented card, each cell streams on its own */}
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-md border bg-border shadow-xs sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg bg-border sm:grid-cols-2 xl:grid-cols-4">
           <Suspense fallback={<MiniCardSkeleton />}>
             <VelocityCard />
           </Suspense>

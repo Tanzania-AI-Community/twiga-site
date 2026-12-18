@@ -31,14 +31,14 @@ function Measures({ r, x, strong }: { r: SubjectRow | GradeRow; x: Extra; strong
       <td className={`${td} text-right`}>{r.usingTeachers}</td>
       <td className={`${td} text-right`}>{r.sessions}</td>
       <td className={`${td} text-right`}>{formatMinutes(r.longestMin)}</td>
-      <td className={cn(td, "text-right", x.textbooks === 0 && "text-red-600")}>{x.textbooks}</td>
+      <td className={cn(td, "text-right", x.textbooks === 0 && "text-twiga-text")}>{x.textbooks}</td>
       <td className={`${td} text-right`}>{x.exams}</td>
       <td className={`${td} text-right`}>
         {x.failedRuns === 0 ? (
           <span className="text-muted-foreground">{x.runs ? `0 of ${x.runs}` : "–"}</span>
         ) : (
           <span className="whitespace-nowrap">
-            <span className="font-semibold text-red-600">{x.failedRuns}</span>
+            <span className="font-semibold text-twiga-text">{x.failedRuns}</span>
             <span className="text-muted-foreground"> of {x.runs}</span>
           </span>
         )}
@@ -152,7 +152,7 @@ export function SubjectsTableClient({
                     </button>
                   </td>
                   <td className={`${td} text-muted-foreground`}>
-                    {s.grades.length ? gradeRange(s.grades) : <span className="text-red-600">none active</span>}
+                    {s.grades.length ? gradeRange(s.grades) : <span className="text-twiga-text">none active</span>}
                   </td>
                   <Measures r={s} x={extra.bySubj.get(s.subject) ?? NO_EXTRA} strong />
                 </tr>

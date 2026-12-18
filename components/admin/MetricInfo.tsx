@@ -45,14 +45,14 @@ export function MetricInfo({
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-72 rounded-md p-4">
-        <p className="text-sm font-bold text-twiga-text">{info.title}</p>
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+        <p className="text-sm font-semibold text-twiga-text">{info.title}</p>
+        <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
           What this shows
         </p>
         <p className="mt-0.5 text-[13px] leading-relaxed text-twiga-text-muted">
           {info.what}
         </p>
-        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+        <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
           Where it comes from
         </p>
         <p className="mt-0.5 text-[13px] leading-relaxed text-twiga-text-muted">

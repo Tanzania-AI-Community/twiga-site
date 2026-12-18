@@ -21,7 +21,7 @@ export function TelemetryCard({
   return (
     <section
       className={cn(
-        "group relative flex flex-col rounded-md border bg-card p-4 shadow-xs",
+        "group relative flex flex-col rounded-lg bg-twiga-cream-mid p-4",
         className
       )}
     >
@@ -69,5 +69,5 @@ export function Ratio({
 
 /** Small uppercase table header cell text. */
 export const th =
-  "h-8 px-2 text-left text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground whitespace-nowrap";
+  "h-8 px-2 text-left text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap";
 export const td = "px-2 py-2 text-xs text-twiga-text align-middle";

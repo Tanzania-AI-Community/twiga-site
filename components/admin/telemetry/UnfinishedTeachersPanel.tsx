@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Download, Loader2, Search, ShieldAlert, X } from "lucide-react";
+import { CircleAlert, Download, Loader2, Search, ShieldAlert, X } from "lucide-react";
 
 import { loadUnfinishedTeachers } from "@/app/(site)/admin/telemetry/actions";
 import type { UnfinishedTeacher } from "@/lib/telemetry";
@@ -20,10 +20,10 @@ import {
 } from "@/components/ui/drawer";
 
 const STOPPED_AT: Record<string, { label: string; className: string }> = {
-  new: { label: STOPPED_AT_LABELS.new, className: "border-red-200 bg-red-50 text-red-700" },
+  new: { label: STOPPED_AT_LABELS.new, className: "border-twiga-text/55 bg-twiga-cream text-twiga-text" },
   personal_info_submitted: {
     label: STOPPED_AT_LABELS.personal_info_submitted,
-    className: "border-twiga-red-line bg-twiga-red-pale text-twiga-text",
+    className: "border-twiga-text/55 bg-twiga-cream text-twiga-text",
   },
 };
 
@@ -111,7 +111,7 @@ export function UnfinishedTeachersPanel({
         <DrawerHeader className="border-b border-twiga-forest-line pb-3">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <DrawerTitle className="text-base font-bold text-twiga-text">
+              <DrawerTitle className="text-base font-semibold text-twiga-text">
                 Teachers who didn&apos;t finish onboarding
               </DrawerTitle>
               <DrawerDescription className="text-xs">
@@ -173,7 +173,7 @@ export function UnfinishedTeachersPanel({
 
         <div className="flex-1 overflow-y-auto px-4 pb-4">
           {error ? (
-            <p className="py-10 text-center text-sm text-red-600">{error}</p>
+            <p className="flex items-center justify-center gap-2 py-10 text-sm text-twiga-text"><CircleAlert className="h-4 w-4 flex-none" aria-hidden />{error}</p>
           ) : rows === null ? (
             <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -188,7 +188,7 @@ export function UnfinishedTeachersPanel({
                   {["Teacher", "Phone", "Registered", "Stopped at", "Messages", "Last message"].map((h) => (
                     <th
                       key={h}
-                      className="h-9 px-2 text-left text-[10.5px] font-bold uppercase tracking-wider whitespace-nowrap text-muted-foreground"
+                      className="h-9 px-2 text-left text-[10.5px] font-semibold uppercase tracking-wider whitespace-nowrap text-muted-foreground"
                     >
                       {h}
                     </th>
@@ -213,7 +213,7 @@ export function UnfinishedTeachersPanel({
                       <td className="px-2 py-2 align-top">
                         <span
                           className={cn(
-                            "rounded-full border px-2 py-0.5 text-[10.5px] whitespace-nowrap",
+                            "rounded-md border px-2 py-0.5 text-[10.5px] whitespace-nowrap",
                             s?.className ?? "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted"
                           )}
                         >

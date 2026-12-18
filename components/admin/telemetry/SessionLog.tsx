@@ -73,7 +73,7 @@ export function SessionLog({ recent, longest }: { recent: SessionEntry[]; longes
                   ) : (
                     <div className="flex flex-wrap gap-1">
                       {r.tools.map((t) => (
-                        <span key={t} className="rounded-full border border-twiga-forest-line bg-twiga-forest-pale px-1.5 py-px text-[10.5px] text-twiga-forest">
+                        <span key={t} className="rounded-md border border-twiga-forest-line bg-twiga-forest-pale px-1.5 py-px text-[10.5px] text-twiga-forest">
                           {TOOL_LABELS[t] ?? t}
                         </span>
                       ))}
@@ -84,7 +84,7 @@ export function SessionLog({ recent, longest }: { recent: SessionEntry[]; longes
                 <td className={`${td} text-right whitespace-nowrap`}>{formatMinutes(r.minutes)}</td>
                 <td className={`${td} text-right`}>
                   {r.hadFailure ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-twiga-text">
                       <AlertTriangle className="h-3 w-3" />
                       Failure
                     </span>

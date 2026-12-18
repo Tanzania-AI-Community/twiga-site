@@ -53,12 +53,12 @@ const STATE_BADGES: Record<string, { pill: string; dot: string }> = {
     dot: "bg-twiga-forest-mid",
   },
   blocked: {
-    pill: "border-red-200 bg-red-50 text-red-700",
-    dot: "bg-red-500",
+    pill: "border-twiga-text/55 bg-twiga-cream text-twiga-text",
+    dot: "bg-twiga-text",
   },
   rate_limited: {
-    pill: "border-twiga-red-line bg-twiga-red-pale text-twiga-text",
-    dot: "bg-twiga-red",
+    pill: "border-twiga-text/55 bg-twiga-cream text-twiga-text",
+    dot: "bg-twiga-text",
   },
   inactive: {
     pill: "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted",
@@ -77,7 +77,7 @@ function StateBadge({ state }: { state: string }) {
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${badge.pill}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium capitalize ${badge.pill}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${badge.dot}`} aria-hidden />
       {state.replace("_", " ")}
@@ -88,7 +88,7 @@ function StateBadge({ state }: { state: string }) {
 function RolePill({ role }: { role: string }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${
+      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium capitalize ${
         role === "admin"
           ? "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest-mid"
           : "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted"
@@ -101,7 +101,7 @@ function RolePill({ role }: { role: string }) {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="pb-1 pt-4 text-[10px] font-bold uppercase tracking-wider text-muted-foreground first:pt-0">
+    <p className="pb-1 pt-4 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground first:pt-0">
       {children}
     </p>
   );

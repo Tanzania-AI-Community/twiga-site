@@ -17,7 +17,7 @@ function BiggestDrop({ steps }: { steps: { label: string; n: number }[] }) {
   if (worst.lost <= 0) return null;
   return (
     <p className="mt-auto pt-4 text-[11.5px] leading-snug text-muted-foreground">
-      <span className="mr-1.5 inline-block h-2.5 w-0.5 translate-y-px bg-twiga-red" />
+      <span className="mr-1.5 inline-block h-2.5 w-0.5 translate-y-px bg-twiga-forest-mid" />
       Biggest drop: <span className="font-semibold text-twiga-text">{worst.lost} teachers</span> stop between “
       {lower(worst.from.label)}” and “{lower(worst.to.label)}”.
     </p>

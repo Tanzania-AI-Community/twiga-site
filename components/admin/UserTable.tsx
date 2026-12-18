@@ -52,12 +52,12 @@ const STATE_BADGES: Record<string, { pill: string; dot: string }> = {
     dot: "bg-twiga-forest-mid",
   },
   blocked: {
-    pill: "border-red-200 bg-red-50 text-red-700",
-    dot: "bg-red-500",
+    pill: "border-twiga-text/55 bg-twiga-cream text-twiga-text",
+    dot: "bg-twiga-text",
   },
   rate_limited: {
-    pill: "border-twiga-red-line bg-twiga-red-pale text-twiga-text",
-    dot: "bg-twiga-red",
+    pill: "border-twiga-text/55 bg-twiga-cream text-twiga-text",
+    dot: "bg-twiga-text",
   },
   inactive: {
     pill: "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted",
@@ -76,7 +76,7 @@ function StateBadge({ state }: { state: string }) {
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${badge.pill}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium capitalize ${badge.pill}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${badge.dot}`} aria-hidden />
       {state.replace("_", " ")}
@@ -219,7 +219,7 @@ export function UserTable({ users }: UserTableProps) {
                 {columnVisibility.role && (
                   <TableCell className="py-2.5">
                     {user.role === "admin" ? (
-                      <span className="inline-flex items-center rounded-full border border-twiga-forest-line bg-twiga-forest-pale px-2 py-0.5 text-xs font-semibold capitalize text-twiga-forest-mid">
+                      <span className="inline-flex items-center rounded-md border border-twiga-forest-line bg-twiga-forest-pale px-2 py-0.5 text-xs font-semibold capitalize text-twiga-forest-mid">
                         {user.role}
                       </span>
                     ) : (

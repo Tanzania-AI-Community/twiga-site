@@ -24,7 +24,7 @@ const tooltipStyle: React.CSSProperties = {
   borderRadius: 6,
   border: "1px solid #d8dcde",
   fontSize: 12,
-  boxShadow: "0 4px 12px rgb(0 0 0 / 0.08)",
+  boxShadow: "none",
 };
 // Chart chrome (axes, grid, tooltip text), same as the dashboard charts.
 const INK = { strong: "#0a261c", body: "#2b2d2f", muted: "#494c4e", axis: "#494c4e", grid: "#dde3e5" } as const;
@@ -77,7 +77,7 @@ export function MonthlyBars({
           />
           <YAxis tickLine={false} axisLine={false} tick={axisTick} allowDecimals={false} />
           <Tooltip
-            cursor={{ fill: "rgba(22,163,74,0.06)" }}
+            cursor={{ fill: "rgba(36,82,122,0.06)" }}
             contentStyle={tooltipStyle}
             labelStyle={{ color: INK.strong, fontWeight: 600 }}
             itemStyle={{ color: INK.body, padding: 0 }}
@@ -97,7 +97,7 @@ export function MonthlyBars({
               name={s.name}
               fill={s.color}
               stackId={stacked ? "a" : undefined}
-              stroke="#fff"
+              stroke="#f4f8fb"
               strokeWidth={stacked ? 1 : 0}
               radius={!stacked || i === series.length - 1 ? [3, 3, 0, 0] : 0}
               maxBarSize={36}

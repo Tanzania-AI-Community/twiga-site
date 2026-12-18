@@ -144,7 +144,7 @@ export function StatusActions({
         <Button
           size="sm"
           variant="outline"
-          className="h-7 px-2 text-red-600 hover:text-red-700 hover:bg-red-50"
+          className="h-7 px-2 text-twiga-text hover:text-twiga-text hover:bg-twiga-cream-dark"
           onClick={() => handleStateUpdate("blocked")}
           disabled={stateLoading !== null}
           title="Block user"

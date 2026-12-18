@@ -39,12 +39,12 @@ export async function SubjectsTable({ asOf, from = "" }: { asOf: string; from?: 
         <div className="mt-4 grid gap-3 border-t pt-3 sm:grid-cols-2">
           {noTeachers.length > 0 && (
             <div>
-              <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-twiga-text-muted">
+              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
                 Set up, but no teachers
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {noTeachers.map((s) => (
-                  <span key={s.subject} className="rounded-full border border-twiga-red-line bg-twiga-red-pale px-2 py-0.5 text-xs text-twiga-text">
+                  <span key={s.subject} className="rounded-md border border-twiga-text/55 bg-twiga-cream px-2 py-0.5 text-xs text-twiga-text">
                     {subjectLabel(s.subject)}
                     <span className="text-twiga-text/70">
                       {" · "}
@@ -58,12 +58,12 @@ export async function SubjectsTable({ asOf, from = "" }: { asOf: string; from?: 
           )}
           {notSetUp.length > 0 && (
             <div>
-              <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-twiga-text-muted">
+              <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
                 Known to Twiga, not set up
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {notSetUp.map((s) => (
-                  <span key={s} className="rounded-full border bg-twiga-cream-mid px-2 py-0.5 text-xs text-twiga-text-muted">
+                  <span key={s} className="rounded-md border bg-twiga-cream-mid px-2 py-0.5 text-xs text-twiga-text-muted">
                     {subjectLabel(s)}
                   </span>
                 ))}

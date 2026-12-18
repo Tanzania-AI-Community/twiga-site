@@ -27,7 +27,7 @@ export function AdminNav({ active = "dashboard" }: { active?: AdminPage }) {
           <div className="grid h-8 w-8 flex-none place-items-center rounded-full bg-twiga-forest-pale">
             <Users className="h-4 w-4 text-twiga-forest" />
           </div>
-          <h1 className="whitespace-nowrap text-lg font-bold text-twiga-forest max-sm:hidden">
+          <h1 className="whitespace-nowrap text-lg font-semibold text-twiga-forest max-sm:hidden">
             Twiga Admin
           </h1>
         </div>

@@ -67,19 +67,19 @@ export async function SessionStrip({ asOf, from = "" }: { asOf: string; from?: s
       label: "Hit a failure",
       value: `${s.withFailure} of ${s.sessions}`,
       sub: `last 30d: ${s.withFailure30} of ${s.sessions30}${pct(s.withFailure30, s.sessions30)}`,
-      icon: <AlertTriangle className="h-4 w-4 flex-none text-red-500" />,
+      icon: <AlertTriangle className="h-4 w-4 flex-none text-twiga-text" />,
       infoKey: "tel_session_failures",
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border bg-border shadow-xs sm:grid-cols-4 xl:grid-cols-7">
+    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-border sm:grid-cols-4 xl:grid-cols-7">
       {tiles.map((t) => (
         <div key={t.label} className="group relative flex gap-2.5 bg-card px-3.5 py-3">
           <div className="pt-0.5">{t.icon}</div>
           <div className="min-w-0">
             <div className="truncate text-xs font-medium text-twiga-text-muted">{t.label}</div>
-            <div className="text-xl font-bold leading-tight whitespace-nowrap text-twiga-text">{t.value}</div>
+            <div className="text-xl font-semibold leading-tight whitespace-nowrap text-twiga-text">{t.value}</div>
             <div className="truncate text-[11px] text-muted-foreground">{t.sub}</div>
           </div>
           <MetricInfo infoKey={t.infoKey} />
@@ -97,7 +97,7 @@ function HBars({
   const max = Math.max(...rows.map((r) => r.value), 1);
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="grid grid-cols-[170px_1fr_120px] gap-2.5 text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+      <div className="grid grid-cols-[170px_1fr_120px] gap-2.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
         <span />
         <span>In range</span>
         <span className="text-right">In range · last 30d</span>

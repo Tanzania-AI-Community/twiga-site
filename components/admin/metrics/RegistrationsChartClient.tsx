@@ -68,7 +68,7 @@ const tooltipStyle: React.CSSProperties = {
   borderRadius: 6,
   border: "1px solid #d8dcde",
   fontSize: 12,
-  boxShadow: "0 4px 12px rgb(0 0 0 / 0.08)",
+  boxShadow: "none",
 };
 
 const axisTick = { fontSize: 11, fill: "#494c4e" } as const;
@@ -112,7 +112,7 @@ export function RegistrationsChartClient({
     : timestamps.length > 0;
 
   return (
-    <div className="group relative flex flex-col rounded-md border bg-card p-4 shadow-xs">
+    <div className="group relative flex flex-col rounded-lg bg-twiga-cream-mid p-4">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="flex items-center gap-2 text-[15px] font-semibold text-twiga-text">
@@ -176,7 +176,7 @@ export function RegistrationsChartClient({
                   interval="preserveStartEnd"
                 />
                 <YAxis tickLine={false} axisLine={false} tick={axisTick} allowDecimals={false} />
-                <Tooltip cursor={{ fill: "rgba(22,163,74,0.06)" }} contentStyle={tooltipStyle} />
+                <Tooltip cursor={{ fill: "rgba(36,82,122,0.06)" }} contentStyle={tooltipStyle} />
                 <Bar dataKey="count" name={seriesName} fill={LAKE} radius={[3, 3, 0, 0]} maxBarSize={36} />
               </BarChart>
             ) : mode === "line" ? (

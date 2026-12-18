@@ -20,10 +20,10 @@ const toolLabel = (t: string) => TOOL_LABELS[t] ?? t.replace(/_/g, " ");
 function Failed({ errors, calls }: { errors: number; calls: number }) {
   if (errors === 0) return <span className="text-muted-foreground">0</span>;
   return (
-    <span className="inline-flex items-center gap-1 font-semibold text-red-600">
+    <span className="inline-flex items-center gap-1 font-semibold text-twiga-text">
       <AlertTriangle className="h-3 w-3" />
       {errors}
-      <span className="font-normal text-red-600/80">{calls ? Math.round((100 * errors) / calls) : 0}%</span>
+      <span className="font-normal text-twiga-text">{calls ? Math.round((100 * errors) / calls) : 0}%</span>
     </span>
   );
 }
@@ -140,7 +140,7 @@ export async function RepliesCard({ asOf, from = "" }: { asOf: string; from?: st
               <tr key={r.type} className="border-b last:border-0">
                 <td className={`${td} text-twiga-text`}>{REPLY_LABELS[r.type] ?? r.type}</td>
                 <td className={`${td} text-right`}>{r.total}</td>
-                <td className={`${td} text-right font-semibold ${r.last30 ? "text-red-600" : "text-muted-foreground"}`}>
+                <td className={`${td} text-right font-semibold ${r.last30 ? "text-twiga-text" : "text-muted-foreground"}`}>
                   {r.last30}
                 </td>
                 <td className={`${td} text-right`}>{r.teachers30}</td>
