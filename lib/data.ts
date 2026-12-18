@@ -12,6 +12,14 @@ import type { AdminDashboardSearchParams } from "@/lib/search-params";
 import { startOfZonedDay, zonedDayStart } from "@/lib/time-zone";
 import { getReportingTimeZone } from "@/lib/time-zone-server";
 
+/** Every user, unfiltered: how many there are and when the latest message came in. */
+export const getUserTotals = cache(async (): Promise<{ count: number; latest: Date | null }> => {
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int`, latest: sql<string | null>`max(${users.last_message_at})` })
+    .from(users);
+  return { count: row?.count ?? 0, latest: row?.latest ? new Date(row.latest) : null };
+});
+
 /**
  * Fetches users matching the dashboard filters.
  *

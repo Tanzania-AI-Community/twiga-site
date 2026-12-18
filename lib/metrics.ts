@@ -61,36 +61,33 @@ export function stateCounts(users: Pick<MetricUser, "state">[]): StateCounts {
 }
 
 export interface RecencyCounts {
-  /** The latest message any user sent: "now" for the recency buckets. */
-  asOf: Date | null;
   last7: number;
   last30: number;
   quiet: number;
+  never: number;
 }
 
 /**
  * Onboarded users (status active or inactive: the bot flips them to inactive
  * after 24 hours without a message, so neither status says who uses Twiga)
- * split by their last message, counted back from the latest message anyone
- * sent: within 7 days, 8 to 30 days, or longer ago and never.
+ * split by their last message, counted back from `latest`, the latest message
+ * anyone sent: within 7 days, 8 to 30 days, longer ago, or never.
  */
 export function recencyCounts(
   users: Pick<MetricUser, "state" | "last_message_at">[],
-  /** Where to look for the latest message; defaults to `users`. */
-  everyone: Pick<MetricUser, "last_message_at">[] = users
+  latest: Date | null
 ): RecencyCounts {
-  let latest = 0;
-  for (const u of everyone) {
-    const t = u.last_message_at ? new Date(u.last_message_at).getTime() : 0;
-    if (t > latest) latest = t;
-  }
-  const counts: RecencyCounts = { asOf: latest ? new Date(latest) : null, last7: 0, last30: 0, quiet: 0 };
+  const end = latest ? latest.getTime() : 0;
+  const counts: RecencyCounts = { last7: 0, last30: 0, quiet: 0, never: 0 };
   for (const u of users) {
     if (u.state !== "active" && u.state !== "inactive") continue;
-    const t = u.last_message_at ? new Date(u.last_message_at).getTime() : 0;
-    const age = latest - t;
-    if (t && age <= 7 * DAY_MS) counts.last7 += 1;
-    else if (t && age <= 30 * DAY_MS) counts.last30 += 1;
+    if (!u.last_message_at) {
+      counts.never += 1;
+      continue;
+    }
+    const age = end - new Date(u.last_message_at).getTime();
+    if (age <= 7 * DAY_MS) counts.last7 += 1;
+    else if (age <= 30 * DAY_MS) counts.last30 += 1;
     else counts.quiet += 1;
   }
   return counts;

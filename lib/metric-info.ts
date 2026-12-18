@@ -28,8 +28,13 @@ export const metricInfo = {
   },
   stat_quiet: {
     title: "Quiet for over 30 days",
-    what: "Teachers who finished onboarding but have not messaged Twiga in the 30 days up to the latest message anyone sent.",
-    how: "We take every onboarded account (status Active or Inactive) whose last message is older than 30 days, or who never sent one.",
+    what: "Teachers who finished onboarding and last messaged Twiga more than 30 days before the latest message anyone sent.",
+    how: "We take every onboarded account (status Active or Inactive) whose last message is older than 30 days.",
+  },
+  stat_never: {
+    title: "Never messaged",
+    what: "Teachers who finished onboarding but have no message recorded yet.",
+    how: "We take every onboarded account (status Active or Inactive) with no last message time.",
   },
   stat_active: {
     title: "Active",
