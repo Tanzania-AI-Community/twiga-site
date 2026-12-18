@@ -5,6 +5,7 @@ export const WHATSAPP = "https://wa.me/255743464912?text=Hi";
 export const GITHUB = "https://github.com/Tanzania-AI-Community/twiga";
 export const SITE = "https://twiga.ai.or.tz";
 export const COMMUNITY = "https://ai.or.tz/";
+export const GUIDE = "/guide/teachers";
 export const SUPPORT_TO = "edgar@ai.or.tz";
 
 export const SOURCES = {

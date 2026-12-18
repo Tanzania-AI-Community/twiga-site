@@ -15,6 +15,7 @@ export const en: LandingCopy = {
   source: "Source",
   header: {
     community: "Tanzania AI Community",
+    guide: "Guide",
     joinWhatsApp: "Join on WhatsApp",
     brandAria: "Twiga, back to top",
   },

@@ -14,6 +14,8 @@ export type LandingCopy = {
   source: string;
   header: {
     community: string;
+    /** The guide link, beside the community link. */
+    guide: string;
     joinWhatsApp: string;
     brandAria: string;
   };

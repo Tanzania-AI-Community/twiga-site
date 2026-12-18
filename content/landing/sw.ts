@@ -15,6 +15,7 @@ export const sw: LandingCopy = {
   source: "Chanzo",
   header: {
     community: "Tanzania AI Community",
+    guide: "Mwongozo",
     joinWhatsApp: "Jiunge kwenye WhatsApp",
     brandAria: "Twiga, rudi juu",
   },
