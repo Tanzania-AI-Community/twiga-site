@@ -6,14 +6,14 @@ import { Check, Globe2, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
-import { cityName, TIME_ZONE_CHOICES, utcOffset } from "@/lib/time-zone";
+import { TIME_ZONE_CHOICES, utcOffset } from "@/lib/time-zone";
 import { setReportingTimeZone } from "@/lib/time-zone-actions";
 import { useReportingTimeZone } from "@/components/admin/TimeZoneProvider";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 /**
- * Picks the time zone the admin pages count days in, from the dock. Each
- * choice shows its UTC offset. Saved per admin in a cookie; the page reloads
+ * Picks the time zone the admin pages count days in, from the dock, by UTC
+ * offset. Saved per admin in a cookie; the page reloads
  * its figures in the new zone.
  */
 export function TimeZoneSelect({ triggerClassName }: { triggerClassName?: string }) {
@@ -45,10 +45,10 @@ export function TimeZoneSelect({ triggerClassName }: { triggerClassName?: string
           className={cn(triggerClassName, "data-[state=open]:bg-twiga-cream/15 data-[state=open]:text-twiga-cream")}
         >
           {pending ? <Loader2 className="h-4 w-4 flex-none animate-spin" /> : <Globe2 className="h-4 w-4 flex-none" />}
-          <span className="whitespace-nowrap max-sm:sr-only">{cityName(current)}</span>
+          <span className="whitespace-nowrap">{utcOffset(current)}</span>
         </button>
       </PopoverTrigger>
-      <PopoverContent side="top" align="center" sideOffset={10} className="w-64 rounded-md p-2">
+      <PopoverContent side="top" align="center" sideOffset={10} className="w-44 rounded-md p-2">
         <p className="px-2 pb-2 pt-1 text-xs font-medium text-twiga-text-muted">Count days in</p>
         <div className="flex flex-col gap-0.5" role="group" aria-label="Time zone">
           {choices.map((zone) => (
@@ -62,8 +62,7 @@ export function TimeZoneSelect({ triggerClassName }: { triggerClassName?: string
                 zone === current ? "bg-twiga-forest text-twiga-cream" : "text-twiga-text hover:bg-twiga-forest-pale"
               )}
             >
-              <span className="flex-1 font-medium">{cityName(zone)}</span>
-              <span className={zone === current ? "text-twiga-cream/75" : "text-twiga-text-muted"}>{utcOffset(zone)}</span>
+              <span className="flex-1 font-medium">{utcOffset(zone)}</span>
               <Check className={cn("h-4 w-4 flex-none", zone === current ? "opacity-100" : "opacity-0")} />
             </button>
           ))}

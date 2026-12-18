@@ -15,13 +15,12 @@ export const DEFAULT_TIME_ZONE = "Africa/Dar_es_Salaam";
 /** Cookie holding the admin's chosen zone. */
 export const TIME_ZONE_COOKIE = "admin_time_zone";
 
-/** Zones offered in the picker. A valid zone outside this list still works. */
+/** Zones offered in the picker, one per offset UTC+0 to UTC+3 (none of them changes for summer time). A valid zone outside this list still works. */
 export const TIME_ZONE_CHOICES: readonly string[] = [
-  "Africa/Dar_es_Salaam",
-  "Africa/Nairobi",
-  "Africa/Kampala",
-  "Africa/Kigali",
   "UTC",
+  "Africa/Lagos",
+  "Africa/Johannesburg",
+  "Africa/Dar_es_Salaam",
 ];
 
 const formatters = new Map<string, Intl.DateTimeFormat>();
