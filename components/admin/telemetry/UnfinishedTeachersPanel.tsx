@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Download, Loader2, Search, ShieldAlert, X } from "lucide-react";
 
-import { loadUnfinishedTeachers } from "@/app/admin/telemetry/actions";
+import { loadUnfinishedTeachers } from "@/app/(site)/admin/telemetry/actions";
 import type { UnfinishedTeacher } from "@/lib/telemetry";
 import { monthLabel, rangeLabel } from "@/lib/telemetry-format";
 import { buildCsv, formatPhone, STOPPED_AT_LABELS } from "@/components/admin/telemetry/csv";

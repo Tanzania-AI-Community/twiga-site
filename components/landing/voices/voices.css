@@ -1,0 +1,21 @@
+/* teachers, in their own words */
+
+.tvoices{background:var(--evergreen-4)}
+
+/* teachers' words: three cards, tilted a little like notes on a board */
+.tvoices{padding:var(--s9) var(--pad)}
+.tvoices__head{max-width:720px;margin-bottom:var(--s7)}
+.tvoices__row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);align-items:start}
+.tv__card{padding:var(--s3);border-radius:var(--r-card);background:var(--sky);transform:rotate(-1.6deg)}
+.tv:nth-child(2) .tv__card{transform:rotate(1.2deg);margin-top:var(--s5)}
+.tv:nth-child(3) .tv__card{transform:rotate(-.8deg)}
+.tv__ph{aspect-ratio:4/3;border-radius:var(--r-control);overflow:hidden}
+.tv__ph img{object-position:var(--pos)}
+.tv__q{margin:var(--s4) var(--s2) var(--s3);font-size:17px;line-height:1.6;color:var(--pencil)}
+.tv__q p::before{content:"\201C"}.tv__q p::after{content:"\201D"}
+.tv__who{margin:0 var(--s2) var(--s2);font-weight:600}
+
+@media (max-width:900px){
+  .tvoices__row{grid-template-columns:1fr;max-width:460px}
+  .tv:nth-child(2) .tv__card{margin-top:0}
+}

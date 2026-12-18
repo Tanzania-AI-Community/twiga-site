@@ -1,0 +1,81 @@
+/* team */
+
+/* team: photo, name, role, GitHub and LinkedIn */
+.team{padding:0 var(--pad) var(--s9)}
+/* the row sits within the page margins like the partners above, fading out at its two ends */
+.tm-run{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tm{list-style:none;display:flex;width:max-content;will-change:transform;position:relative}
+.tm li{padding:44px 0 var(--s4)} /* room above for the enlarged photo */ /* moved by site.js: wind-up, glide, ease to a stop on hover */
+.tm li{flex:0 0 176px;margin-right:16px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.tm__p{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:var(--s3);background:var(--line);transform:scale(calc(var(--tm-sx,1)*var(--k,1)),calc(var(--tm-sy,1)*var(--k,1)));transform-origin:50% 100%} /* --k: grows toward the centre of the tab */
+.tm li:hover .tm__p{animation:tm-pop .26s cubic-bezier(.2,.7,.3,1) both} /* one quick, light squash, then settle a touch larger */
+.tm-run.is-boost li:hover .tm__p{animation:none} /* in the speed zone at the right end, hovering does nothing */
+.tm-run.is-boost li:hover:not(:focus-within) .tm__l{opacity:0;transform:translateY(6px)}
+@keyframes tm-pop{0%{transform:scale(var(--k,1))}40%{transform:scale(calc(1.025*var(--k,1)),calc(.975*var(--k,1)))}100%{transform:scale(calc(1.03*var(--k,1)))}}
+.tm__n{font:600 17px/1.3 var(--font);color:var(--head)}
+.tm__r{margin-top:2px;font-size:14px;line-height:1.45;color:var(--fg-2)}
+.tm__l{display:flex;gap:var(--s2);margin-top:auto;padding-top:var(--s2)}
+.tm__l a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--evergreen);transition:background-color var(--d-fast) var(--ease)}
+.tm__l a:hover{background:color-mix(in srgb,var(--evergreen) 10%,transparent)}
+.tm__l a:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+/* social links show only for the person under the pointer or keyboard focus */
+.tm__l{opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .45s cubic-bezier(.34,1.4,.64,1)}
+.tm li:hover .tm__l,.tm li:focus-within .tm__l{opacity:1;transform:none}
+
+.tm__l svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.tm__l{opacity:1;transform:none;transition:none}.tm-run{overflow-x:auto}.tm li[aria-hidden]{display:none}.tm li:hover .tm__p{animation:none}}
+.tm__l svg{width:18px;height:18px}
+.tm li.tm__more{display:none} /* the "See all" tile is for phones only */
+/* phones: no marquee; a still grid of three across: five people, then "See all" reveals the rest. Links always show. */
+@media (max-width:760px){
+  .team{padding-bottom:var(--s8)}
+  .tm-run{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .tm{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5) var(--s2);width:auto;transform:none!important}
+  .tm li{margin:0;padding:0;min-width:0}
+  .tm li[aria-hidden],.tm li:nth-child(n+7){display:none}
+  .tm-run.is-all .tm li:nth-child(n+7):not([aria-hidden]){display:flex}
+  .tm li.tm__more{display:flex}.tm-run.is-all .tm li.tm__more{display:none}
+  .tm__p{width:72px;height:72px;margin-bottom:var(--s2);transform:none!important;animation:none!important}
+  .tm__n{font-size:14px}.tm__r{font-size:12px}
+  .tm__l{opacity:1;transform:none;padding-top:var(--s1)}.tm__l a{width:30px;height:30px}.tm__l svg{width:16px;height:16px}
+  .tm__more button{display:flex;flex-direction:column;align-items:center;gap:var(--s2);font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .tm__plus{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--evergreen);color:var(--sky);font:600 18px/1 var(--font)}
+  .tm__more button:focus-visible .tm__plus{outline:2px solid var(--lake);outline-offset:3px}
+  .tm-run.is-all .tm li:nth-child(n+7):not([aria-hidden]){animation:tm-in .45s var(--ease) both}
+}
+@keyframes tm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* team: the first eight drift past as a marquee (styles above); "Show more" opens the rest as a still grid below it */
+.tm-x{display:flex;justify-content:center;margin-top:var(--s5)}
+.tm-x__b{font:600 15px/1 var(--font);color:var(--evergreen);background:none;border:1px solid var(--evergreen);border-radius:999px;padding:12px 22px;cursor:pointer;transition:background-color var(--d-base) var(--ease),color var(--d-base) var(--ease)}
+.tm-x__b:hover{background:var(--evergreen);color:var(--sky)}
+.tm-x__b span{opacity:.6;margin-right:4px}
+.tm.tm-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:var(--s5) var(--s4);width:auto;margin-top:var(--s6);transform:none}
+.tm.tm-all[hidden]{display:none}
+.tm-all li{margin:0;padding:0;display:flex}
+.tm-all .tm__l{opacity:1;transform:none}
+@media (max-width:760px){   /* phones: the eight in a still grid (no marquee), the rest under Show more */
+  .tm-run .tm li:nth-child(-n+9):not([aria-hidden]){display:flex}
+  .tm.tm-all{grid-template-columns:repeat(3,1fr);gap:var(--s5) var(--s2)}
+  .tm-all li{display:flex!important}
+}
+.tm-x[hidden]{display:none}
+/* team fits the page: no marquee, the main track stands still and centred, with their links showing */
+.tm-run.is-still{-webkit-mask-image:none;mask-image:none}
+.tm-run.is-still .tm{margin:0 auto}
+.tm-run.is-still .tm li[aria-hidden]{display:none}
+.tm-run.is-still .tm__l{opacity:1;transform:none}
+.tm-run[hidden]{display:none}
+.tm-x__c:empty{display:none}
+@media (max-width:760px){.tm-run--all .tm li:not([aria-hidden]){display:flex}}   /* phones: everyone shows in the still grid */
+/* team head: the heading on the left, Show more at the far right on the same line, appearing while the pointer is over the team */
+.tm-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:0 var(--pad)}
+.tm-h .credits__t{text-align:left;margin-left:0;margin-right:0}
+.tm-h .tm-x{margin:0;opacity:0;transform:translateX(6px);transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
+.team:hover .tm-x,.tm-x:focus-within{opacity:1;transform:none}
+@media (hover:none){.tm-h .tm-x{opacity:1;transform:none}}   /* touch screens have no hover: always show it */
+.tm-h{padding:0;margin-bottom:0}   /* the photos' own 44px headroom (for the hover enlarge) is the gap */
+.tm-h .credits__t{margin-bottom:0}
+/* Show more waits: it appears only after the pointer has stayed on the team for 6 seconds, and leaves at once */
+.team:hover .tm-x{transition-delay:6s}
+.tm-x:focus-within{transition-delay:0s}

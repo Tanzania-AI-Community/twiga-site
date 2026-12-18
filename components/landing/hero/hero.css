@@ -1,0 +1,52 @@
+/* hero */
+
+/* ---------- HERO ----------
+   The classroom in a sky frame from the first screen, with the headline in a cutout at its bottom left corner.
+   --ft clears the header, --fs is the frame's side and bottom (the stage's padding carries them so the script can read them).
+   With motion, the script draws frame and cutout as one shape on the video; the headline sits beneath it on the sky.
+   Without motion the frame is an inset and the cutout a sky box over the video. */
+.hero{position:relative;height:220vh}
+.hero__stage{--ft:84px;position:sticky;top:0;height:100vh;overflow:hidden;padding:var(--ft) var(--fs) var(--fs)}
+.hero__video{position:absolute;inset:0;overflow:hidden;background:var(--evergreen);clip-path:inset(var(--ft) var(--fs) var(--fs) round var(--r-card))}
+.hero__video video{width:100%;height:100%;object-fit:cover}
+.hero__video::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--dim,0);background:linear-gradient(180deg,rgba(10,38,28,0) 36%,rgba(10,38,28,.8)),linear-gradient(90deg,rgba(10,38,28,.4),rgba(10,38,28,0) 62%)}
+.hero__video::after{content:"";position:absolute;inset:0;background:rgba(10,38,28,.4);opacity:var(--dim,0)}
+.hero__head{position:absolute;z-index:2;left:calc(var(--fs) + 4vw);top:calc(var(--ft) + 10vh)}
+.hero__cta{position:absolute;z-index:3;right:var(--fs);bottom:var(--fs);display:flex;gap:12px;align-items:center;padding:14px 0 0 14px}
+.hero__line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--lake);stroke-width:1.5;stroke-linecap:round}
+html.js:not(.rm) .hero__cta{pointer-events:none}
+html.js:not(.rm) .hero__cta .btn{opacity:0}
+html:not(.js) .hero__cta,html.rm .hero__cta{position:static;justify-content:flex-end;padding:14px var(--fs) 0}
+.hero__watch{gap:10px;padding-left:8px}
+.hero__play{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--evergreen);transition:transform var(--d-fast) var(--ease)}
+.hero__play svg{width:14px;height:14px;fill:currentColor}
+.hero__watch:hover .hero__play{transform:scale(1.08)}
+.hero__shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,38,28,.72),rgba(10,38,28,0) 55%)}
+.hero__mark{position:absolute;left:0;right:0;top:56%;bottom:0;pointer-events:none}
+html.js:not(.rm) .hero__video{z-index:1}
+html.js:not(.rm) .hero__belief{z-index:2}
+.hero__bq .hero__bt{text-indent:-.42em}
+.hero__belief{position:absolute;left:var(--pad);bottom:13vh;max-width:880px;color:var(--sky)}
+.hero__t{font:600 min(10vh,7vw)/.98 var(--font);letter-spacing:-.035em;color:var(--sky);margin-left:-.04em}
+.ln{display:block;overflow:hidden;padding:.02em .06em .12em;margin-bottom:-.1em}
+.ln>span{display:block}
+.hero__t .ln>span{display:inline-block}
+.hero__sub{max-width:24em;margin-top:3.6vh;font:400 clamp(17px,1.4vw,20px)/1.5 var(--font);color:var(--pencil)}
+
+/* static hero: no JS or reduced motion */
+html:not(.js) .hero,html.rm .hero{height:auto}
+html:not(.js) .hero__stage,html.rm .hero__stage{position:relative;height:auto;overflow:visible;padding:0}
+html:not(.js) .hero__video,html.rm .hero__video{position:relative;inset:auto;height:100vh;height:100svh;clip-path:inset(var(--ft) var(--fs) var(--fs) round var(--r-card))}
+html:not(.js) .hero__belief,html.rm .hero__belief{position:relative;left:auto;bottom:auto;margin:var(--s9) auto var(--s8);padding:0 var(--pad);color:var(--pencil)}
+html:not(.js) .hero__bt,html.rm .hero__bt{color:var(--evergreen)}
+html:not(.js) .hero__mark,html.rm .hero__mark{position:static;height:0}
+
+@media (max-width:760px){
+  .hero__stage{--ft:72px}
+  .hero__t{font-size:min(9vh,11.5vw)}
+  .hero__head{left:calc(var(--fs) + 20px);right:calc(var(--fs) + 20px)}
+  .hero__cta{gap:8px}.hero__cta .btn{font-size:14px}
+  .hero__watch{width:48px;padding:0;gap:0;justify-content:center}
+  .hero__wl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .hero__belief{right:var(--pad)}
+}

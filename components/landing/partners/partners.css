@@ -1,0 +1,18 @@
+/* partners */
+
+/* partners: big logos standing alone on the page, each with its name, what it does for Twiga and its role */
+.credits{padding:var(--s9) var(--pad)}
+.credits__t{max-width:20em;margin:0 auto var(--s8);text-align:center;text-wrap:balance}
+.pt{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s7) var(--s6)}
+.pt li{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pt__logo{display:flex;align-items:center;height:96px;margin-bottom:var(--s4)}
+.pt__logo img{height:60px;width:auto;max-width:240px;object-fit:contain;transition:opacity var(--d-fast) var(--ease)}
+.pt__logo img.tall{height:96px}
+.pt__logo img.wordy{width:200px;height:auto} /* Aalto and KTH: the same width, side by side */
+.pt__logo:hover img{opacity:.75}
+.pt__logo:focus-visible{outline:2px solid var(--lake);outline-offset:6px;border-radius:8px}
+.pt__n{font:600 19px/1.3 var(--font);color:var(--head)}
+.pt__d{margin-top:var(--s1);font-size:15px;line-height:1.5;color:var(--fg-2);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* one line per partner */
+.pt__r{margin-top:var(--s2);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--evergreen)}
+/* phones: one partner per row; logo, name, a one-line description and role */
+@media (max-width:760px){.credits{padding-top:var(--s8);padding-bottom:var(--s7)}.credits__t{margin-bottom:var(--s6)}.pt{grid-template-columns:1fr;gap:var(--s6)}.pt__logo{height:60px;margin-bottom:var(--s2)}.pt__logo img{height:38px;max-width:180px}.pt__logo img.tall{height:60px}.pt__logo img.wordy{width:150px}.pt__n{font-size:16px}.pt__d{font-size:13px}.pt__r{font-size:12px}}

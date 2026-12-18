@@ -1,0 +1,253 @@
+/* conditions */
+
+.gaps__t{max-width:12em}
+.gaps__p{margin-top:var(--s4);max-width:30em}
+.gaps__s{font:600 clamp(20px,1.8vw,30px)/1.25 var(--font);letter-spacing:-.015em;color:var(--head)}
+
+/* the problems: what Twiga itself has seen, under each national figure */
+.ch__tw{margin-top:var(--s3);padding-left:var(--s3);border-left:2px solid var(--acacia);font-size:15px;line-height:1.5;color:var(--pencil)}
+.ch__tw span{display:block;margin-top:2px;font-size:12px;color:var(--fg-2)}
+
+/* conditions: the headline and line pin; one condition at a time comes up under them, its data on the right (map first). Phones: no pinning, each condition with its chart. */
+.cn{--ha:160px;--hb:140px;--lift:0px;--hw:0px;--step:50vh;padding:0 var(--pad) var(--s8)}
+.cn__l{padding-top:var(--lift)}
+/* the headline, the line and the condition in view pin as one full-screen layer; it lets go at the same moment as the data, so the section leaves like a page */
+.cn__head{position:sticky;top:0;z-index:3;height:100vh;display:flex;flex-direction:column;width:max-content;max-width:calc(100vw - 2 * var(--pad));pointer-events:none}
+.cn__t{padding-top:var(--s8);transition:padding-top var(--d-slow) var(--ease)}
+/* once the conditions start, the headline steps down to a smaller size so the data has room under it; it grows back on the way up */
+.cn .gaps__t{transition:font-size var(--d-slow) var(--ease)}
+.cn.docked .gaps__t{font-size:clamp(34px,3.3vw,52px)}
+.cn.docked .cn__t{padding-top:var(--s6)}
+.cn__g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6)}
+.cn__lede{padding-top:var(--s2);padding-bottom:var(--s2);max-width:var(--lw)}
+/* the steps only give the scroll its length: half a screen per condition */
+.cn__steps{list-style:none;margin:0;padding:0}
+.cn__st{height:var(--step)}
+.cn__st>.gaps__s,.ch--in{display:none}
+/* one condition at a time, all in the same place under the line */
+/* the conditions sit low on the left; script lines each one up with where its data ends */
+.cn__pts{display:grid;align-items:end;width:var(--lw);margin-top:auto}
+.cn__pt{align-self:end}
+/* where you are: one mark per condition, bottom centre of the screen; it rides the pinned data column, so it shows from the first screen and leaves with the section */
+.cn__ind{position:absolute;left:calc(50vw - var(--rx));bottom:var(--s6);transform:translateX(-50%);display:flex;gap:var(--s2);align-items:center}
+.cn__ind i{display:block;width:20px;height:3px;border-radius:2px;background:var(--pencil);opacity:.18;transition:width var(--d-base) var(--ease),opacity var(--d-base) var(--ease),background-color var(--d-base) var(--ease)}
+.cn__ind i.done{opacity:.45}
+.cn__ind{transition:opacity var(--d-base) var(--ease)}
+.cn__ind.off{opacity:0}
+.cn__ind i.on{width:44px;opacity:1;background:var(--evergreen)}
+.cn__pt{grid-area:1/1;max-width:min(15em,100%);margin:0;font-size:clamp(26px,2.5vw,40px);line-height:1.2;opacity:0}
+
+/* the stage: the map first, then the data for the condition in view, all in the same place */
+.cn__r{position:sticky;top:0;align-self:start;height:100vh;display:grid;align-items:center}
+.cn__r>[data-i]{grid-area:1/1;opacity:0;pointer-events:none}
+.cn__r>.on{pointer-events:auto}
+/* the map and the charts stay clear of the headline: they start where it ends */
+/* the data starts level with the condition, under the headline and the line */
+.cn__r>.ch{transform-origin:100% 0;transition:scale var(--d-slow) var(--ease)}
+.cn__r>.ch{width:min(100%,680px,calc(100vw - 2 * var(--pad) - var(--hw) - var(--s6)));justify-self:end;align-self:start;margin:calc(var(--ha) + var(--hb) + var(--s6)) 0 0}
+.cn__r>.cmap{width:min(100%,760px,calc(100vw - 2 * var(--pad) - var(--hw) - var(--s6)))}
+.cn__r .cmap svg{max-height:calc(100vh - 220px)}
+
+/* the data draws itself when its condition arrives */
+.cn__r .bar i,.cn__r .split i{transform-origin:left;transition:transform .9s var(--ease) .25s}
+.cn__r .bar em,.cn__r .split__l,.cn__r .ref,.cn__r .tl__p,.cn__r .leg{transition:opacity .5s var(--ease) .8s}
+.cn__r .ch:not(.on) .bar i,.cn__r .ch:not(.on) .split i{transform:scaleX(0)}
+.cn__r .ch:not(.on) .bar em,.cn__r .ch:not(.on) .split__l,.cn__r .ch:not(.on) .ref,.cn__r .ch:not(.on) .tl__p,.cn__r .ch:not(.on) .leg{opacity:0}
+.cn__r .tl__p:nth-child(2){transition-delay:1s}
+.cn__r .tl__p:nth-child(3){transition-delay:1.2s}
+.cn__r .split i+i{transition-delay:.45s}
+
+.cmap{position:relative;margin:0;justify-self:end;width:min(100%,760px)}
+.cmap__m{position:relative}
+.cmap svg{display:block;width:calc(100% - 210px);height:auto;max-height:64vh;overflow:visible}
+.cmap path{stroke:var(--sky);stroke-width:1.2;stroke-linejoin:round}
+.cmap path.nd{fill:var(--evergreen-10)}
+.cmap path.on{fill:var(--acacia)!important}
+.cmap .pin circle.dot{fill:var(--acacia);stroke:var(--evergreen);stroke-width:2}
+.cmap .pin circle.ring{fill:none;stroke:var(--evergreen);stroke-width:1}
+.cmap .pin line{stroke:var(--evergreen);stroke-width:1}
+.cmap__call{position:absolute;width:190px;font:500 15px/1.4 var(--font);color:var(--head)}
+.cmap__call b{display:block;font-weight:600}
+.cmap__tip{position:absolute;pointer-events:none;background:var(--evergreen);color:var(--sky);font:500 13px/1.35 var(--font);padding:6px 10px;border-radius:var(--r-control);white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity var(--d-fast);z-index:2}
+.cmap__tip.show{opacity:1}
+.cmap__tip b{display:block;font-weight:600;margin-bottom:2px}
+.cmap__tip span{display:block;color:var(--sky-85)}
+.cmap__tip em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--sky);display:inline-block;min-width:2.4em}
+
+.cmap .cmap__cap{margin-left:auto;max-width:none;text-align:right}
+
+.ch__t{font:600 17px/1.35 var(--font);color:var(--head);margin-bottom:var(--s5)}
+.ch__c{margin-top:var(--s5);max-width:36em;font:400 14px/1.5 var(--font);color:var(--fg-2)}
+.ch__c+.ch__c{margin-top:var(--s2)}
+.bars__gap{height:18px;margin-left:calc(var(--lab) + var(--gap));border-left:1.5px dotted var(--line-strong)}
+/* horizontal bars, as in the research page */
+.bars{--lab:8.5em;--gap:12px;position:relative}
+.bar{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);gap:var(--gap);align-items:center;height:24px;font:400 14px/1 var(--font)}
+.bar>span{text-align:right;color:var(--fg-2);white-space:nowrap}
+.bar>div{position:relative;height:100%}
+.bar i{position:absolute;left:0;top:6px;height:12px;background:var(--lake);border-radius:0 3px 3px 0;opacity:.85}
+.bar em{position:absolute;top:5px;padding-left:6px;font:500 13px/1 var(--font);font-style:normal;font-variant-numeric:tabular-nums;color:var(--fg)}
+.bar.hi>span,.bar.hi em{color:var(--head);font-weight:600}
+.bar.hi i{background:var(--evergreen);opacity:1}
+.bar.ok i{opacity:.35}
+.bars__grp{font:600 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--fg-2);margin:var(--s3) 0 var(--s2) calc(var(--lab) + var(--gap))}
+.bars__grp:first-child{margin-top:0}
+.ref{position:absolute;top:-6px;bottom:-4px;width:0;border-left:1.5px dashed var(--pencil);left:calc(var(--lab) + var(--gap) + (100% - var(--lab) - var(--gap)) * var(--x))}
+.ref__l{position:absolute;bottom:100%;left:0;transform:translateX(-50%);padding-bottom:4px;font:500 12px/1 var(--font);color:var(--fg);white-space:nowrap}
+.bars--ref{padding-top:30px}
+
+/* paired bars: two years */
+.duo .bar{height:36px}
+.duo .bar i{height:10px;top:5px}
+.duo .bar i.b{top:19px;opacity:1;background:var(--evergreen)}
+.duo .bar i.a{opacity:.45}
+.duo .bar em{top:3px}
+.duo .bar em.b{top:17px;font-weight:600;color:var(--head)}
+.leg{display:flex;gap:var(--s4);margin-top:var(--s3);font:400 13px/1 var(--font);color:var(--fg-2);padding-left:calc(8.5em + 12px)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:block;width:14px;height:10px;border-radius:2px}
+
+/* one whole, split */
+.split{display:flex;height:40px;border-radius:3px;overflow:hidden}
+.split i{display:block;height:100%}
+.split__l{display:flex;margin-top:var(--s2);font:400 14px/1.4 var(--font);color:var(--fg-2)}
+.split__l b{display:block;font:600 18px/1.2 var(--font);color:var(--head);font-variant-numeric:tabular-nums}
+.split+.split__l+.split{margin-top:var(--s5)}
+
+/* school years: one cell a year, the switch to English and the Form 2 exam marked */
+.yrs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));column-gap:4px}
+.yrs__g{margin:0 0 var(--s2);font:400 13px/1.35 var(--font);color:var(--fg-2)}
+.yrs__g b{display:block;font:600 15px/1.3 var(--font);color:var(--head)}
+.yrs__g+.yrs__g{padding-left:var(--s2);border-left:1.5px solid var(--head)}
+.yrs__c,.yrs__n{grid-column:1/12;display:grid;grid-template-columns:subgrid}
+.yrs__c i{display:block;height:28px;border-radius:3px;background:color-mix(in srgb,var(--lake) 28%,transparent);transform-origin:left}
+.yrs__c i.e{background:var(--lake)}
+.yrs__c i.x{background:var(--evergreen)}
+.yrs__n span{padding-top:6px;text-align:center;font:400 12px/1 var(--font);color:var(--fg-2);font-variant-numeric:tabular-nums}
+.yrs__x{grid-column:9/12;margin:var(--s3) 0 0;padding-left:var(--s2);border-left:1.5px solid var(--evergreen);font:400 13px/1.35 var(--font);color:var(--fg-2)}
+.yrs__x b{display:block;font:600 18px/1.2 var(--font);color:var(--head)}
+/* the years build one at a time: each block grows, then the next; its number comes with it; "English" arrives with Form 1, the Form 2 note once Form 2 is in */
+.cn__r .yrs{--step:.24s;--at:.75s}
+.cn__r .yrs__c i{transform:none!important;clip-path:inset(0 0 0 0 round 3px);transition:clip-path .45s var(--ease) calc(var(--at) + var(--n) * var(--step))}
+.cn__r .yrs__n span{transition:opacity .45s var(--ease) calc(var(--at) + var(--n) * var(--step))}
+.cn__r .yrs__g{transition:opacity .3s var(--ease) .05s}
+.cn__r .yrs__g+.yrs__g{transition-delay:calc(var(--at) + 7 * var(--step))}
+.cn__r .yrs__x{transition:opacity .4s var(--ease) calc(var(--at) + 9 * var(--step))}
+.cn__r .ch:not(.on) .yrs__x,.cn__r .ch:not(.on) .yrs__g,.cn__r .ch:not(.on) .yrs__n span{opacity:0;transition-delay:0s;transition-duration:.15s}
+.cn__r .ch:not(.on) .yrs__c i{clip-path:inset(0 100% 0 0 round 3px);transition-delay:0s;transition-duration:.15s}
+.cn__r .ch:not(.on) .yrs__c i{transform:scaleX(0)}
+
+/* short screens: the data tightens so it fits above the indicator */
+@media (min-width:861px) and (max-height:800px){
+  .cn.docked .cn__t{padding-top:var(--s5)}
+  .cn__r>.ch{margin-top:calc(var(--ha) + var(--hb) + var(--s5))}
+  .cn__r .ch__t{margin-bottom:var(--s3)}
+  .cn__r .ch__t+.bars--ref{margin-top:var(--s2)}
+  .cn__r .ch__c{margin-top:var(--s3);line-height:1.4}
+  .cn__r .bar{height:20px}.cn__r .bar i{top:4px}.cn__r .bar em{top:3px}
+  .cn__r .bars--ref{padding-top:22px}
+  .cn__r .split{height:28px}
+  .cn__r .ch__t[style]{margin-top:var(--s4)!important}
+  .cn__ind{bottom:var(--s4)}
+}
+
+@media (min-width:861px) and (max-height:680px){
+  .cn__r .bar{height:18px}.cn__r .bar i{top:4px;height:10px}.cn__r .bar em{top:2px}
+  .cn__r .ch__c{font-size:13px}
+}
+
+/* timeline */
+.tl{position:relative;height:118px;margin:0 var(--s4)}
+.tl::before{content:"";position:absolute;left:0;right:0;top:56px;border-top:1px solid var(--line-strong)}
+.tl__p{position:absolute;top:0;transform:translateX(-50%);width:11em;text-align:center;font:400 13px/1.35 var(--font);color:var(--fg-2)}
+.tl__p b{display:block;font:600 15px/1 var(--font);color:var(--head);margin-bottom:6px}
+.tl__p::after{content:"";position:absolute;left:50%;top:50px;width:11px;height:11px;margin-left:-6px;border-radius:50%;background:var(--sky);border:2px solid var(--lake)}
+.tl__p.hi::after{background:var(--lake)}
+.tl__p span{position:absolute;top:72px;left:0;right:0}
+.tl__p b{position:absolute;top:28px;left:0;right:0}
+
+
+@media (prefers-reduced-motion:reduce){
+  .cn__r *,.cn__ind i{transition:none!important}
+}
+
+/* phones: no pinning; the map, then each condition with its data under it */
+@media (max-width:860px){
+  .cn{padding-top:var(--s7)}
+  .cn__head{display:contents}
+  .cn__t{padding-top:0;order:0}
+  .cn__l{padding-top:0}
+  .cn__g{display:flex;flex-direction:column;gap:0}
+  .cn__l{display:contents}
+  .cn__lede{order:1;max-width:none}
+  .cn__r{position:static;order:2;height:auto;margin-top:var(--s6)}
+  .cn__r>.ch{display:none}
+  .cn__r>.cmap{opacity:1!important;transform:none!important}
+  .cn__steps{order:3;padding:0;margin:0}
+  .cn__st{height:auto;padding-top:var(--s8)}
+  .cn__st>.gaps__s{display:block;font-size:24px}
+  .cn__pts,.cn__ind{display:none}
+  .cn__r>.cmap{width:auto}
+  .ch--in{display:block;margin:var(--s5) 0 0}
+  .cmap{justify-self:stretch}
+  .cmap svg{width:calc(100% - 130px)}
+  .cmap__call{font-size:13px;width:120px;line-height:1.3}
+  .bars{--lab:6.5em;--gap:8px}
+  .bar{font-size:13px}
+  .leg{padding-left:calc(6.5em + 8px)}
+  .yrs__x{grid-column:1/12}
+  .tl{margin:0 var(--s5)}
+  .tl__p{width:8em;font-size:12px}
+}
+
+/* ---------- conditions section, from prototype v2 (proto/conditions_v2.py): 12-column layout, right-side footer with its transition, the bubblegum tracker ---------- */
+
+/* bubblegum indicator: the five marks become an even, quiet track; the active step is a drop (b.ib) drawn by script */
+@media (min-width:861px){
+  .cn__ind i,.cn__ind i.on{width:20px;background:var(--pencil);opacity:.18}
+  .cn__ind i.done{opacity:.35}
+  .cn__ind{padding:14px 10px;margin:-14px -10px;cursor:grab;touch-action:none;pointer-events:auto;z-index:5}
+  .cn__ind.drag{cursor:grabbing}
+  .cn__ind i{transition:opacity var(--d-base) var(--ease)}
+  .cn__ind:hover i,.cn__ind:focus-visible i,.cn__ind.drag i{opacity:.4}
+  .cn__ind:focus-visible{outline:2px solid var(--evergreen);outline-offset:2px;border-radius:var(--r-control)}
+  .ib{position:absolute;left:0;top:50%;width:28px;height:6px;border-radius:999px;background:var(--acacia);pointer-events:none;will-change:transform,width,height}
+}
+
+/* the section on the 12-column grid (desktop; phones stack as before): text cols 1-5, the right side cols 7-12,
+   and each infographic starts at the left edge of col 7 and fills to col 12. The map keeps its own size and place. */
+@media (min-width:861px){
+  .cn__g{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s4);row-gap:0}
+  .cn__l{grid-column:1/6}
+  .cn__r{grid-column:7/13}
+  .cn__r>.ch{justify-self:start;width:100%;transform-origin:0 0}
+}
+
+/* right-side footer: each chart's caption and Twiga note sit together in cols 7-12, starting on the first 8px line
+   below the problem sentences on the left (set by script as --fy), so all five footers share one level */
+@media (min-width:861px){
+  .cn__r>.ch{position:relative}
+  .ch__ft{position:absolute;left:0;right:0;top:var(--fy,auto);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4);align-items:start}
+  .ch__ft>*{position:relative;margin:0;padding-top:var(--s3)}
+  .ch__ft>*:only-child{grid-column:1/-1}   /* a caption on its own takes the full width */
+
+  /* footer transition: on arrival the hairline draws left to right, then the text rises 8px into place, the second
+     note a beat after the first; on leaving everything fades out quickly with no delay. Opacity and transform only. */
+  .ch__ft>*::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule);transform-origin:left;transform:scaleX(0);transition:transform .15s var(--ease)}
+  .ch__ft>*>*,.ch__ft .ch__c,.ch__ft .ch__tw{transition:opacity .15s var(--ease),transform .15s var(--ease)}
+  .ch:not(.on) .ch__ft .ch__c,.ch:not(.on) .ch__ft .ch__tw{opacity:0;transform:translateY(8px)}
+  .ch.on .ch__ft>*::before{transform:scaleX(1);transition:transform .7s var(--ease) .5s}
+  .ch.on .ch__ft .ch__c,.ch.on .ch__ft .ch__tw{opacity:1;transform:none;transition:opacity .6s var(--ease) .8s,transform .6s var(--ease) .8s}
+  .ch.on .ch__ft>*+*::before{transition-delay:.62s}
+  .ch.on .ch__ft>*+*{transition-delay:.95s}
+}
+@media (min-width:861px) and (prefers-reduced-motion:reduce){
+  .ch__ft>*::before{transform:none!important;transition:none!important}
+  .ch__ft .ch__c,.ch__ft .ch__tw{transition:opacity .2s linear!important;transform:none!important}
+}
+html.rm .ch__ft>*::before{transform:none!important;transition:none!important}
+html.rm .ch__ft .ch__c,html.rm .ch__ft .ch__tw{transform:none!important}
+@media (min-width:861px){
+  .ch__ft .ch__tw{border-left:0;padding-left:0;font-size:15px}
+  .ch__ft .ch__c{max-width:none}
+}
