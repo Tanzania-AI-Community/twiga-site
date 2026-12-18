@@ -47,22 +47,22 @@ export function AdminLogin({ loginFailed = false }: { loginFailed?: boolean }) {
     <div className="flex min-h-screen flex-col bg-twiga-cream px-5 text-twiga-text sm:px-10 lg:px-20">
       <svg aria-hidden className="hidden" dangerouslySetInnerHTML={{ __html: MARK_SYMBOL }} />
 
-      <main className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 content-center items-end gap-y-12 py-16 lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:col-span-6">
-          <a href="/" className="mb-10 flex items-center gap-5 text-twiga-forest">
-            <svg viewBox="0 0 1080 1080" className="h-24 w-24" aria-hidden>
+      <main className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 content-center items-end gap-y-10 py-12 sm:py-16 md:grid-cols-12 md:gap-x-8">
+        <div className="md:col-span-6">
+          <a href="/" className="mb-8 flex items-center gap-4 text-twiga-forest sm:mb-10 sm:gap-5">
+            <svg viewBox="0 0 1080 1080" className="h-16 w-16 sm:h-24 sm:w-24" aria-hidden>
               <use href="#twiga-mark" />
             </svg>
-            <span className="text-4xl font-semibold">Twiga</span>
+            <span className="text-2xl font-semibold sm:text-4xl">Twiga</span>
           </a>
-          <h1 className="text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] text-twiga-forest sm:text-6xl">
+          <h1 className="text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] text-twiga-forest sm:text-5xl lg:text-6xl">
             Welcome back.
           </h1>
         </div>
 
         <form
           action={handleSubmit}
-          className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8"
+          className="flex w-full max-w-md flex-col gap-6 md:col-span-6 md:col-start-7 md:max-w-none lg:col-span-5 lg:col-start-8"
         >
           <div className="flex flex-col gap-2">
             <Label htmlFor="username" className={label}>
