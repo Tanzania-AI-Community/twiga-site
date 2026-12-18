@@ -82,6 +82,7 @@ function hash(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
 function docCard(c){
   var rows='', n=c.rows||5, prose=c.layout==='prose';
   for(var i=0;i<n;i++){
+    if(c.lines&&c.lines[i]){rows+='<div class="doc__row doc__row--q"><div class="doc__lab"><b>'+esc(c.lines[i][0])+'</b></div><div class="doc__txt"><p>'+esc(c.lines[i][1])+'</p></div></div>';continue}
     var la=50+Math.round(hash(i*3+1)*24), a=78+Math.round(hash(i*3+2)*16), b=46+Math.round(hash(i*3+3)*26);
     rows+='<div class="doc__row">'+(prose?'':'<div class="doc__lab"><i style="width:'+la+'%"></i></div>')+'<div class="doc__txt"><i style="width:'+a+'%"></i><i style="width:'+b+'%"></i></div></div>';
   }

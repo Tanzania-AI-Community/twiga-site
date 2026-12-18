@@ -645,7 +645,14 @@ export const GUIDE={
      "title": "PRACTICE EXAM",
      "subtitle": "Geography · 100 marks · 7 pages",
      "badge": "PDF",
-     "rows": 5
+     "rows": 5,
+     "lines": [
+      ["1 (i)", "Which of the following best describes the primary factor that influences the distribution of major relief features such as mountains, plateaus, and plains on the continents?"],
+      ["1 (iii)", "Which of the following best describes the main reason why equatorial regions experience consistently high temperatures throughout the year?"],
+      ["2", "Match the major relief feature in List A with its corresponding description in List B."],
+      ["3 (a)", "Explain the significance of tectonic plate boundaries in shaping major relief features on the Earth’s surface."],
+      ["4 (a)", "Explain how latitude influences the distribution of temperature and solar insolation on Earth’s surface."]
+     ]
     },
     "typingStart": 15.2,
     "bubbleStart": 16.4,

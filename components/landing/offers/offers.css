@@ -74,6 +74,8 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .doc--prose .doc__txt{padding:11px 20px}
 .doc__txt i{height:7px;border-radius:2px;background:color-mix(in srgb,var(--pencil) 10%,var(--sky))}
 .doc__txt i+i{background:color-mix(in srgb,var(--pencil) 7%,var(--sky))}
+.doc__lab b{font-size:13px;font-weight:600;line-height:1.3;color:var(--evergreen)}
+.doc__txt p{margin:0;font-size:11.5px;line-height:1.35;color:var(--pencil);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 /* caption and arrows under the row */
 .fx__bar{display:grid;grid-template-columns:1fr auto;align-items:start;gap:var(--s3) var(--s5);padding:0 var(--pad);margin-top:var(--s4)}
