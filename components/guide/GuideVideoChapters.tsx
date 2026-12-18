@@ -114,7 +114,7 @@ function ChapterRail({
               onClick={() => seekToChapter(chapter.id)}
               aria-current={isActive ? "true" : undefined}
               className={cn(
-                "group relative block w-full rounded-lg py-3 pl-4 pr-4 text-left transition-colors",
+                "group relative block w-full py-3 pl-4 pr-4 text-left transition-colors",
                 isActive
                   ? "bg-lake-12/60"
                   : "hover:bg-evergreen-4/60",
