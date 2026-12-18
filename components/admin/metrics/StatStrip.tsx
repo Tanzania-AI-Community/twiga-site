@@ -1,8 +1,8 @@
 import { getUsers } from "@/lib/data";
 import { stateCounts, USER_TARGET, type StateCounts } from "@/lib/metrics";
 import { adminDashboardSearchParamsCache } from "@/lib/search-params";
-import { cn } from "@/lib/utils";
 import { MetricInfo } from "@/components/admin/MetricInfo";
+import { StateBar } from "@/components/admin/metrics/StateBar";
 import type { MetricInfoKey } from "@/lib/metric-info";
 
 type State = Exclude<keyof StateCounts, "total">;
@@ -58,46 +58,20 @@ export async function StatStrip() {
         <MetricInfo infoKey="stat_total" className="top-0 right-0" />
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
-        {counts.total > 0 ? (
-          <div className="flex h-3 w-full gap-px overflow-hidden rounded-md" role="img" aria-label={filtered ? "Filtered users by state" : `Users by state, against the target of ${USER_TARGET}`}>
-            {present.map((s) => (
-              <div
-                key={s.key}
-                className={cn("h-full min-w-[3px]", s.swatch)}
-                style={{ flexGrow: counts[s.key], flexBasis: 0 }}
-                title={`${s.label}: ${counts[s.key]}`}
-              />
-            ))}
-            {!filtered && toGo > 0 && (
-              <div
-                className="h-full bg-twiga-cream-dark"
-                style={{ flexGrow: toGo, flexBasis: 0 }}
-                title={`${toGo} to go to ${USER_TARGET}`}
-              />
-            )}
-          </div>
-        ) : (
-          <div className="h-3 w-full rounded-md bg-twiga-cream-dark" />
-        )}
-
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          {present.map((s) => (
-            <div key={s.key} className="group relative flex items-center gap-2 pr-6">
-              <span aria-hidden className={cn("h-2.5 w-2.5 flex-none rounded-sm", s.swatch)} />
-              <span className="text-twiga-text-muted">{s.label}</span>
-              <span className="font-semibold text-twiga-text">{counts[s.key]}</span>
-              <span className="text-twiga-text-muted">{share(counts[s.key], counts.total)}</span>
-              <MetricInfo infoKey={s.infoKey} className="top-1/2 right-0 -translate-y-1/2" />
-            </div>
-          ))}
-          {empty.length > 0 && (
-            <span className="text-xs text-twiga-text-muted">
-              No {orList(empty.map((s) => s.label.toLowerCase()))} users
-            </span>
-          )}
-        </div>
-      </div>
+      <StateBar
+        segments={present.map((s) => ({
+          key: s.key,
+          label: s.label,
+          count: counts[s.key],
+          share: share(counts[s.key], counts.total),
+          swatch: s.swatch,
+          infoKey: s.infoKey,
+        }))}
+        toGo={filtered ? 0 : toGo}
+        target={USER_TARGET}
+        ariaLabel={filtered ? "Filtered users by state" : `Users by state, against the target of ${USER_TARGET}`}
+        emptyNote={empty.length > 0 ? `No ${orList(empty.map((s) => s.label.toLowerCase()))} users` : undefined}
+      />
     </div>
   );
 }
