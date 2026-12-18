@@ -44,7 +44,7 @@ export default async function AdminDashboard({
     <div className="min-h-screen bg-twiga-cream">
       <AdminNav />
 
-      <div className="container mx-auto flex flex-col gap-4 px-4 py-6">
+      <div className="flex flex-col gap-4 px-4 pb-28 pt-6 sm:px-6 lg:px-10">
         {/* State counts */}
         <Suspense fallback={<StatStripSkeleton />}>
           <StatStrip />

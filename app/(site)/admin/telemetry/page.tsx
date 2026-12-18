@@ -109,7 +109,7 @@ export default async function TelemetryPage({
     <div className="min-h-screen bg-twiga-cream">
       <AdminNav active="telemetry" />
 
-      <div className="container mx-auto flex flex-col gap-4 px-4 py-6">
+      <div className="flex flex-col gap-4 px-4 pb-28 pt-6 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h1 className="text-xl font-semibold text-twiga-text">Telemetry</h1>

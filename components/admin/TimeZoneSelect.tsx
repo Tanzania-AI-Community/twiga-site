@@ -32,11 +32,11 @@ export function TimeZoneSelect() {
   }
 
   return (
-    <label className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input bg-twiga-cream px-2 text-sm text-twiga-text">
+    <label className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-twiga-cream/70 transition-colors focus-within:ring-2 focus-within:ring-twiga-cream hover:bg-twiga-cream/10 hover:text-twiga-cream">
       {pending ? (
-        <Loader2 className="h-4 w-4 flex-none animate-spin text-twiga-forest" />
+        <Loader2 className="h-4 w-4 flex-none animate-spin" />
       ) : (
-        <Globe2 className="h-4 w-4 flex-none text-twiga-forest" />
+        <Globe2 className="h-4 w-4 flex-none" />
       )}
       <span className="sr-only">Report time zone</span>
       <select
@@ -44,7 +44,7 @@ export function TimeZoneSelect() {
         onChange={onChange}
         disabled={pending}
         title="Time zone the admin pages count days in"
-        className="max-w-[9.5rem] bg-transparent outline-none max-sm:max-w-[6.5rem]"
+        className="max-w-[9.5rem] cursor-pointer bg-transparent outline-none max-sm:max-w-[6rem] [&>option]:text-twiga-text"
       >
         {choices.map((zone) => (
           <option key={zone} value={zone}>
