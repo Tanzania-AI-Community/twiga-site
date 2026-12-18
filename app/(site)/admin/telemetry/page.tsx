@@ -1,11 +1,10 @@
 import { Suspense } from "react";
 
 import { checkAdminAuth } from "@/lib/auth";
-import { capitalize, chartRangeLabel, isValidDay, parseAsOf, rangeLabel } from "@/lib/telemetry";
+import { chartRangeLabel, isValidDay, parseAsOf, rangeLabel } from "@/lib/telemetry";
 import { zonedDayEnd, zonedDayStart, zoneName } from "@/lib/time-zone";
 import { getReportingTimeZone } from "@/lib/time-zone-server";
 import { env } from "@/env.mjs";
-import { DateRangeFilter } from "@/components/admin/telemetry/DateRangeFilter";
 import {
   ChurnCard,
   ErrorsCard,
@@ -107,7 +106,7 @@ export default async function TelemetryPage({
 
   return (
     <div className="min-h-screen bg-twiga-cream">
-      <AdminNav active="telemetry" />
+      <AdminNav active="telemetry" range={{ from: fromDay, to: toDay }} />
 
       <div className="flex flex-col gap-4 px-4 pb-28 pt-6 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
@@ -122,13 +121,6 @@ export default async function TelemetryPage({
             {pinned ? "Pinned to " : "Data up to "}
             {moment(asOf, tz)} {zoneName(tz, "short")}
           </span>
-        </div>
-
-        <div className="sticky top-[53px] z-20 -mx-4 border-y border-twiga-forest-line bg-twiga-cream px-4 py-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <DateRangeFilter from={fromDay} to={toDay} />
-            <span className="text-xs font-medium text-twiga-text">Showing: {capitalize(range)}</span>
-          </div>
         </div>
 
         <Suspense fallback={<StatStripSkeleton />}>
