@@ -264,6 +264,7 @@ export const sw: LandingCopy = {
       { who: "Shule na jamii", link: "Leta Twiga shuleni kwako", href: "#support", line: "Waandae walimu wako pamoja." },
     ],
     copyright: "\u00a9 2026 Twiga. Programu huria chini ya leseni ya MIT.",
+    devGuide: "Mwongozo wa wasanidi",
     top: "Rudi juu",
   },
 };

@@ -15,7 +15,7 @@ pnpm dev               # http://localhost:3000
 See [WORKFLOW.md](WORKFLOW.md) for the full map. In short, each area has its own folders, so teams rarely touch the same files:
 
 - Landing page: `components/landing/<section>/` (component, CSS, behaviour together), words in `content/landing/en.ts` and `sw.ts`.
-- Guide: `app/(site)/guide/`, `components/guide/`, `lib/guide/`.
+- Guide: `app/(guide)/`, `components/guide/`, `lib/guide/`.
 - Admin: `app/(site)/admin/`, `components/admin/`, `lib/`, `db/`.
 
 ## Adding a landing page section

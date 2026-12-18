@@ -33,33 +33,9 @@
   --color-twiga-wa-dark: #128c7e;
   --color-twiga-wa-bubble: #dcf8c6;
   --color-twiga-footer: #0a261c;
-  --animate-twiga-fade-up: twiga-fade-up 0.6s ease both;
-  --animate-twiga-bounce-dot: twiga-bounce-dot 1.2s infinite;
 }
 
 @custom-variant dark (&:is(.dark *));
-
-@keyframes twiga-bounce-dot {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes twiga-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 :root {
   --background: #f4f8fb;
@@ -147,52 +123,4 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
-}
-
-/* Landing: hero entrance */
-.twiga-fade-up {
-  animation: twiga-fade-up 0.6s ease both;
-}
-.twiga-fade-up-delay-1 {
-  animation-delay: 0.1s;
-}
-.twiga-fade-up-delay-2 {
-  animation-delay: 0.25s;
-}
-.twiga-fade-up-delay-3 {
-  animation-delay: 0.4s;
-}
-.twiga-fade-up-delay-4 {
-  animation-delay: 0.55s;
-}
-
-/* Subtle paper grain (landing sections can add bg-twiga-texture) */
-.bg-twiga-texture {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-}
-
-.twiga-dot-bounce {
-  animation: twiga-bounce-dot 1.2s infinite;
-}
-.twiga-dot-bounce-delay-1 {
-  animation-delay: 0.2s;
-}
-.twiga-dot-bounce-delay-2 {
-  animation-delay: 0.4s;
-}
-
-/* Sponsors / partners carousel: per-card entrance (stagger via inline delay) */
-@keyframes twiga-sponsor-card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(1rem) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.twiga-sponsor-card-enter {
-  animation: twiga-sponsor-card-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

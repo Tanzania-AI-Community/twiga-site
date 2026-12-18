@@ -18,8 +18,8 @@ The site has three areas, each in its own route group with its own layout:
 
 | Area | Routes | Files |
 |---|---|---|
-| Landing page | `/`, `/sw` | `app/(landing)/`, `app/(landing-sw)/`, `components/landing/`, `content/landing/`, `styles/landing/`, `public/landing/` |
-| Guide | `/guide/*` | `app/(site)/guide/`, `components/guide/`, `lib/guide/` |
+| Landing page | `/`, `/sw`, `/gaps`, `/sw/gaps` | `app/(landing)/`, `app/(landing-sw)/`, `components/landing/`, `content/landing/`, `styles/landing/`, `public/landing/` |
+| Guide | `/guide/*` | `app/(guide)/`, `components/guide/`, `lib/guide/` |
 | Admin | `/admin/*` | `app/(site)/admin/`, `components/admin/`, `lib/`, `db/` |
 
 The landing page:

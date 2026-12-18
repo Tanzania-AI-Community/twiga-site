@@ -34,6 +34,7 @@ export function Footer({ t, home = "", other = t.other.href }: { t: LandingCopy;
         <p>{f.copyright}</p>
         <p className="foot__links">
           <a href={GITHUB} {...EXT}>GitHub</a>
+          <a href="/guide/developers">{f.devGuide}</a>
           <a href={SITE} {...EXT}>twiga.ai.or.tz</a>
           <a href={other} hrefLang={t.other.lang} lang={t.other.lang}>{t.other.name}</a>
         </p>

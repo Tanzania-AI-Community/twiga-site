@@ -264,6 +264,7 @@ export const en: LandingCopy = {
       { who: "Schools and communities", link: "Bring Twiga to your school", href: "#support", line: "Set your teachers up together." },
     ],
     copyright: "\u00a9 2026 Twiga. Open source under the MIT licence.",
+    devGuide: "Developer guide",
     top: "Back to top",
   },
 };

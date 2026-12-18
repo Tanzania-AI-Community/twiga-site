@@ -145,6 +145,8 @@ export type LandingCopy = {
     qrText: string;
     joins: { who: string; link: string; href: string; line: string }[];
     copyright: string;
+    /** Footer link to the developer guide. */
+    devGuide: string;
     top: string;
   };
 };
