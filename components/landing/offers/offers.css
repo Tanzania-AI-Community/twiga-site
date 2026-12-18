@@ -123,12 +123,12 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .hd__mk{width:40px;height:40px;flex:none}
 .hd__mk{border-radius:50%;background:var(--evergreen);color:var(--sky)}
 .hd__mk svg{width:100%;height:100%;display:block}
-.hd__t{padding:8px 14px;border-radius:var(--r-control);background:var(--sky);font:500 15px/1.2 var(--font);color:var(--head);opacity:0;transform:translateX(-6px);transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
+.hd__t{padding:8px 14px;border-radius:999px;background:var(--sky);font:500 15px/1.2 var(--font);color:var(--head);opacity:0;transform:translateX(-6px);transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
 .fx__s.is-on:hover .hd__t,.fx__s.is-on:focus-within .hd__t{opacity:1;transform:none}
 @media (hover:none){.fx__s.is-on .hd__t{opacity:1;transform:none}}
 /* the seek bar: shows when the pointer is over the chat in focus, as in the guide's player */
-.sk{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px 18px;
-  background:color-mix(in srgb,var(--evergreen) 16%,var(--sky));
+.sk{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:28px 18px 14px;
+  background:linear-gradient(to top,color-mix(in srgb,var(--evergreen) 16%,var(--sky)) 40%,transparent);
   opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
 .fx__s.is-on:hover .sk,.fx__s.is-on .sk:focus-within,.sk.is-drag{opacity:1;transform:none;pointer-events:auto}
 @media (hover:none){.fx__s.is-on .sk{opacity:1;transform:none;pointer-events:auto}}
