@@ -16,6 +16,21 @@ export const metricInfo = {
     what: "How many people are registered on Twiga, against the target of 1,000 users. Filters do not change this number; with filters on, the line under it says how many users match them.",
     how: "We count every account in the user list. The bar shows each status as a share, and with no filters on its empty part is the users still to come.",
   },
+  stat_used_7d: {
+    title: "Used in the last 7 days",
+    what: "Teachers who finished onboarding and sent Twiga a message in the 7 days up to the latest message anyone sent.",
+    how: "We take every onboarded account (status Active or Inactive) and look at when it last sent a message.",
+  },
+  stat_used_30d: {
+    title: "Used 8 to 30 days ago",
+    what: "Teachers who finished onboarding and last messaged Twiga between 8 and 30 days before the latest message anyone sent.",
+    how: "We take every onboarded account (status Active or Inactive) and look at when it last sent a message.",
+  },
+  stat_quiet: {
+    title: "Quiet for over 30 days",
+    what: "Teachers who finished onboarding but have not messaged Twiga in the 30 days up to the latest message anyone sent.",
+    how: "We take every onboarded account (status Active or Inactive) whose last message is older than 30 days, or who never sent one.",
+  },
   stat_active: {
     title: "Active",
     what: "Teachers who are currently using Twiga normally.",
