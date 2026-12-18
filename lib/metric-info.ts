@@ -13,8 +13,8 @@ export interface MetricInfoEntry {
 export const metricInfo = {
   stat_total: {
     title: "Total Users",
-    what: "How many people are registered on Twiga in total. If you have filters on, this counts only the people that match your filters.",
-    how: "We count every account in the user list.",
+    what: "How many people are registered on Twiga, against the target of 1,000 users. Filters do not change this number; with filters on, the line under it says how many users match them.",
+    how: "We count every account in the user list. The bar shows each status as a share, and with no filters on its empty part is the users still to come.",
   },
   stat_active: {
     title: "Active",

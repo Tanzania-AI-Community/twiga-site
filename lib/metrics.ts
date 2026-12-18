@@ -37,6 +37,9 @@ export interface StateCounts {
   in_review: number;
 }
 
+/** How many users Twiga is aiming for. */
+export const USER_TARGET = 1000;
+
 export function stateCounts(users: Pick<MetricUser, "state">[]): StateCounts {
   const counts: StateCounts = {
     total: users.length,
