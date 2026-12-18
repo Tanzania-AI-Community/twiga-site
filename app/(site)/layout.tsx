@@ -1,25 +1,10 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { lexend } from "@/components/landing/shared/font";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-fraunces",
-  weight: ["300", "400", "600"],
-  style: ["normal", "italic"],
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-plus-jakarta",
-  weight: ["300", "400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   title: "Twiga - AI Teaching Companion for Tanzanian Educators",
@@ -39,11 +24,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} scroll-smooth antialiased`}
+      className={`${lexend.variable} scroll-smooth antialiased`}
     >
       <body>
         <NuqsAdapter>{children}</NuqsAdapter>
-        <Toaster richColors position="top-center" />
+        <Toaster position="top-center" />
         <Analytics />
       </body>
     </html>

@@ -2,9 +2,15 @@
 @import "tw-animate-css";
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-weight-thin: 400;
+  --font-weight-extralight: 400;
+  --font-weight-light: 400;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
   /* Brand guide v1: evergreen, pencil, sky, lake and the acacia accent, with strengths of them; no other colours. */
   --color-twiga-cream: #f4f8fb;
   --color-twiga-cream-mid: color-mix(in srgb, #0a261c 4%, #f4f8fb);
@@ -63,14 +69,14 @@
   --popover-foreground: #2b2d2f;
   --primary: #0a261c;
   --primary-foreground: #f4f8fb;
-  --secondary: color-mix(in srgb, #0a261c 4%, #f4f8fb);
-  --secondary-foreground: #0a261c;
+  --secondary: color-mix(in srgb, #24527a 12%, #f4f8fb);
+  --secondary-foreground: #24527a;
   --muted: color-mix(in srgb, #0a261c 4%, #f4f8fb);
   --muted-foreground: color-mix(in srgb, #2b2d2f 85%, #f4f8fb);
   --accent: color-mix(in srgb, #24527a 12%, #f4f8fb);
   --accent-foreground: #0a261c;
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --destructive: #2b2d2f;
+  --destructive-foreground: #2b2d2f;
   --border: color-mix(in srgb, #2b2d2f 14%, transparent);
   --input: color-mix(in srgb, #2b2d2f 55%, transparent);
   --ring: #24527a;
@@ -79,7 +85,7 @@
   --chart-3: #f2b33d;
   --chart-4: color-mix(in srgb, #0a261c 55%, #f4f8fb);
   --chart-5: color-mix(in srgb, #24527a 55%, #f4f8fb);
-  --radius: 0.625rem;
+  --radius: 10px;
   --sidebar: color-mix(in srgb, #0a261c 4%, #f4f8fb);
   --sidebar-foreground: #2b2d2f;
   --sidebar-primary: #0a261c;
@@ -90,40 +96,6 @@
   --sidebar-ring: #24527a;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
-}
 
 @theme inline {
   --color-background: var(--background);
@@ -150,10 +122,13 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-xs: 6px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -166,7 +141,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground font-sans;
