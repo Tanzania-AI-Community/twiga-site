@@ -180,4 +180,11 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  html {
+    scroll-behavior: auto !important;
+  }
+  .top,
+  .top * {
+    transition: none !important;
+  }
 }

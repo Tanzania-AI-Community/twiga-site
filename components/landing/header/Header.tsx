@@ -15,15 +15,15 @@ export function Header({ t, home = "#top" }: { t: LandingCopy; home?: string }) 
       <div className="grain" aria-hidden="true" />
       <header className="top">
         <div className="top__bar">
-          <nav className="top__side top__side--l" aria-label="Twiga">
+          <nav className="top__side top__side--l" aria-label={h.navAria.left}>
             <a href={COMMUNITY} {...EXT}>{h.community}</a>
             <a href={GUIDE}>{h.guide}</a>
           </nav>
-          <a className="top__brand" href={home} aria-label={h.brandAria}>
+          <a className="top__brand" href={home} aria-label={home === "#top" ? h.brandAria : h.homeAria}>
             <svg className="top__mark" aria-hidden="true"><use href="#twiga-mark" /></svg>
             <span>Twiga</span>
           </a>
-          <nav className="top__side top__side--r" aria-label="Twiga">
+          <nav className="top__side top__side--r" aria-label={h.navAria.right}>
             <a href={WHATSAPP} {...EXT}>{h.joinWhatsApp}</a>
             <a href={GITHUB} {...EXT}>GitHub</a>
           </nav>

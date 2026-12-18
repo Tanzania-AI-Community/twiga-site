@@ -18,6 +18,10 @@ export type LandingCopy = {
     guide: string;
     joinWhatsApp: string;
     brandAria: string;
+    /** The mark's label when it leads to the home page from another page. */
+    homeAria: string;
+    /** Labels of the left and right link groups. */
+    navAria: { left: string; right: string };
   };
   rail: { aria: string; chapter: string; chapters: string[] };
   hero: {
@@ -30,6 +34,8 @@ export type LandingCopy = {
   conditions: {
     title: string;
     lede: string;
+    /** Label of the five-step tracker beside the charts. */
+    trackerAria: string;
     /** The five conditions, in order; each has a chart in `charts`. */
     items: string[];
     /** What Twiga itself has seen, under the chart of the same index. */

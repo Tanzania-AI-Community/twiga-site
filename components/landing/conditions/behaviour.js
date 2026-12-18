@@ -73,7 +73,7 @@ let cur=-1;
 const show=(k,dir)=>{cur=k;
   swap(pts,k,dir,36);swap(figs,k,dir,24);
   sec.classList.toggle('docked',k>0);
-  figs.forEach((f,i)=>f.classList.toggle('on',i===k));
+  figs.forEach((f,i)=>{f.classList.toggle('on',i===k);f.inert=innerWidth>860&&i!==k});
   marks.forEach((m,i)=>{m.classList.toggle('on',i+1===k);m.classList.toggle('done',i+1<k)});
   if(k===0)place();
   fit();clearTimeout(sizeT);sizeT=setTimeout(size,900)};
@@ -129,7 +129,7 @@ function initTracker(){
   scrollTo({top:start+innerHeight*.06+(i-1)*st+st*.42,behavior:RM?'auto':'smooth'})};          // lands mid-step, where the drop rests
  const near=x=>{let b=0,bd=1e9;marks.forEach((m,i)=>{const d=Math.abs(cx(i)-x);if(d<bd){bd=d;b=i}});return b};
  const lx=e=>e.clientX-ind.getBoundingClientRect().left;
- ind.setAttribute('role','slider');ind.tabIndex=0;ind.setAttribute('aria-label','Conditions');ind.setAttribute('aria-valuemin',1);ind.setAttribute('aria-valuemax',marks.length);
+ ind.removeAttribute('aria-hidden');ind.setAttribute('role','slider');ind.tabIndex=0;ind.setAttribute('aria-label',ind.dataset.label||'');ind.setAttribute('aria-valuemin',1);ind.setAttribute('aria-valuemax',marks.length);
  ind.addEventListener('pointerdown',e=>{e.preventDefault();ind.setPointerCapture(e.pointerId);drag={x:lx(e),x0:lx(e),dir:0};ind.classList.add('drag')});
  ind.addEventListener('pointermove',e=>{if(!drag)return;const x=lx(e);drag.dir=Math.sign(x-drag.x)||drag.dir;drag.x=x});
  const end=e=>{if(!drag)return;const i=near(drag.x);drag=null;ind.classList.remove('drag');goTo(i+1)};

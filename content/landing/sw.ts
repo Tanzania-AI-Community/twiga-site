@@ -18,6 +18,8 @@ export const sw: LandingCopy = {
     guide: "Mwongozo",
     joinWhatsApp: "Jiunge kwenye WhatsApp",
     brandAria: "Twiga, rudi juu",
+    homeAria: "Twiga, ukurasa wa mwanzo",
+    navAria: { left: "Jumuiya na mwongozo", right: "WhatsApp na GitHub" },
   },
   rail: {
     aria: "Sura",
@@ -35,6 +37,7 @@ export const sw: LandingCopy = {
   conditions: {
     title: "Mbali na mji, mapengo yanakua.",
     lede: "Kwa walimu wengi wa sekondari Tanzania, hii ndiyo wiki ya\u00a0kawaida.",
+    trackerAria: "Chagua hali",
     items: [
       "Walimu wa hisabati na sayansi ni wachache, hivyo wengi hufundisha zaidi ya madarasa mawili peke yao.",
       "Vitabu ni vichache, hivyo walimu hutafuta njia rahisi za kueleza kila wazo kwa kile darasa lilicho nacho.",

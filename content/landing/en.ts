@@ -18,6 +18,8 @@ export const en: LandingCopy = {
     guide: "Guide",
     joinWhatsApp: "Join on WhatsApp",
     brandAria: "Twiga, back to top",
+    homeAria: "Twiga home",
+    navAria: { left: "Community and guide", right: "WhatsApp and GitHub" },
   },
   rail: {
     aria: "Chapter progress",
@@ -35,6 +37,7 @@ export const en: LandingCopy = {
   conditions: {
     title: "The conditions teachers work in",
     lede: "For most Tanzanian secondary teachers, this is a normal\u00a0week.",
+    trackerAria: "Choose a condition",
     items: [
       "Maths and science teachers are hard to find, so many teach more than two classes on their own.",
       "Books are few, so teachers find simpler ways to explain each idea with what the class has.",

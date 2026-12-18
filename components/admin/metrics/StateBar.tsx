@@ -82,13 +82,12 @@ export function StateBar({
         {segments.map((s) => (
           <div
             key={s.key}
-            tabIndex={0}
             onMouseEnter={() => setHovered(s.key)}
             onMouseLeave={() => setHovered(null)}
             onFocus={() => setHovered(s.key)}
             onBlur={() => setHovered(null)}
             className={cn(
-              "group relative flex items-center gap-2 rounded-md py-1 pl-2 pr-7 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "group relative flex items-center gap-2 rounded-md py-1 pl-2 pr-7 transition-colors",
               hovered === s.key && "bg-twiga-acacia"
             )}
           >

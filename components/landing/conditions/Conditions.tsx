@@ -142,7 +142,7 @@ export function Conditions({ t }: { t: LandingCopy }) {
           </ol>
         </div>
         <div className="cn__r" id="cn-stage">
-          <div className="cn__ind" id="cn-ind" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+          <div className="cn__ind" id="cn-ind" aria-hidden="true" data-label={t.conditions.trackerAria}><i /><i /><i /><i /><i /></div>
           <figure className="cmap on" id="cn-cmap" data-i="0">
             <div className="cmap__m">
               <svg id="cn-svg" role="img" aria-label={k.mapAria} />
