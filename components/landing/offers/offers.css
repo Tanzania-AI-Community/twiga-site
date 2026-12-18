@@ -38,16 +38,16 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .sc__m{position:absolute;left:0;top:0;width:760px;visibility:hidden;pointer-events:none}
 .sc__m>div{display:flex;flex-direction:column}
 
-.bb{display:inline-block;max-width:760px;padding:18px 26px;border-radius:32px;font:400 29px/1.36 var(--font);letter-spacing:.1px;white-space:pre-wrap;text-align:left;word-break:break-word;will-change:transform,opacity}
+.bb{display:inline-block;max-width:760px;padding:18px 26px;border-radius:22px;font:400 29px/1.36 var(--font);letter-spacing:.1px;white-space:pre-wrap;text-align:left;word-break:break-word;will-change:transform,opacity}
 .bb--right{background:var(--evergreen);color:var(--sky);border-bottom-right-radius:10px}
 .bb--left{background:var(--sky);color:var(--pencil);border-bottom-left-radius:10px}
 .bb--long{font-size:21px;line-height:1.4}
 /* phones: the scene is shown smaller, so its text is drawn larger to stay readable (about 17px and 13px on a 390px screen) */
 .fx--phone .bb{font-size:calc(40px*var(--fxk,1));padding:20px 28px}.fx--phone .bb--long{font-size:calc(31px*var(--fxk,1))} /* --fxk: one size for every chat, the largest at which the longest message fits */.fx--phone .bb--type,.fx--phone .bb--card{font-size:29px}
 .fx--phone .ts{font-size:22px}
-.bb--card{padding:7px;border-radius:26px;white-space:normal}
+.bb--card{padding:7px;border-radius:22px;white-space:normal}
 .bb--type{padding:20px 26px;white-space:normal;line-height:0}
-.bb i{font-style:italic}.bb b{font-weight:600}.bb s{text-decoration:line-through}
+.bb i{font-style:normal}.bb b{font-weight:600}.bb s{text-decoration:line-through}
 .bb .bl{display:block}
 .bb .qt{display:block;border-left:4px solid var(--lake);padding-left:.75em;margin:.25em 0}
 .bb--right .qt{border-left-color:var(--sky)}
@@ -59,12 +59,12 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .sc__r--right .ts{padding:8px 10px 0 0}.sc__r--left .ts{padding:8px 0 0 10px}
 
 /* the document card, the guide's DocCard in brand colours */
-.doc{width:330px;height:418px;border-radius:16px;overflow:hidden;background:var(--sky);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pencil) 10%,transparent);display:flex;flex-direction:column}
+.doc{width:330px;height:418px;border-radius:20px;overflow:hidden;background:var(--sky);display:flex;flex-direction:column}
 .doc__h{height:62px;flex:0 0 62px;background:var(--evergreen);display:flex;align-items:center;padding:0 20px;color:var(--sky)}
 .doc__h>div{flex:1;min-width:0}
-.doc__t{font-size:16px;font-weight:700;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.doc__t{font-size:16px;font-weight:600;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 .doc__s{font-size:12px;opacity:.86;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-.doc__b{flex:0 0 auto;margin-left:10px;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--sky) 22%,transparent);font-size:11px;font-weight:700;letter-spacing:.6px;line-height:1.3}
+.doc__b{flex:0 0 auto;margin-left:10px;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--sky) 22%,transparent);font-size:11px;font-weight:600;letter-spacing:.6px;line-height:1.3}
 .doc__body{flex:1;display:flex;flex-direction:column}
 .doc__row{flex:1;display:flex;border-bottom:1px solid var(--evergreen-10)}
 .doc__row:last-child{border-bottom:0}
@@ -101,8 +101,8 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .fx__ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fx__go{justify-self:end}
 .fx__go .btn{white-space:nowrap}
-.fx__go .btn{background:var(--acacia);color:var(--evergreen);transition:transform var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)}
-.fx__go .btn:hover{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen));opacity:1}
+.fx__go .btn{background:var(--evergreen);color:var(--sky);transition:transform var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)}
+.fx__go .btn:hover{background:color-mix(in srgb,var(--evergreen) 85%,var(--sky));opacity:1}
 .fx__go .btn:active{transform:scale(1.03,.95)}
 @media (max-width:1280px){.fx__facts{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
@@ -123,12 +123,12 @@ html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);
 .hd__mk{width:40px;height:40px;flex:none}
 .hd__mk{border-radius:50%;background:var(--evergreen);color:var(--sky)}
 .hd__mk svg{width:100%;height:100%;display:block}
-.hd__t{padding:8px 14px;border-radius:999px;background:var(--sky);font:500 15px/1.2 var(--font);color:var(--head);opacity:0;transform:translateX(-6px);transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
+.hd__t{padding:8px 14px;border-radius:var(--r-control);background:var(--sky);font:500 15px/1.2 var(--font);color:var(--head);opacity:0;transform:translateX(-6px);transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
 .fx__s.is-on:hover .hd__t,.fx__s.is-on:focus-within .hd__t{opacity:1;transform:none}
 @media (hover:none){.fx__s.is-on .hd__t{opacity:1;transform:none}}
 /* the seek bar: shows when the pointer is over the chat in focus, as in the guide's player */
-.sk{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:28px 18px 14px;
-  background:linear-gradient(to top,color-mix(in srgb,var(--evergreen) 16%,var(--sky)) 40%,transparent);
+.sk{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px 18px;
+  background:color-mix(in srgb,var(--evergreen) 16%,var(--sky));
   opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
 .fx__s.is-on:hover .sk,.fx__s.is-on .sk:focus-within,.sk.is-drag{opacity:1;transform:none;pointer-events:auto}
 @media (hover:none){.fx__s.is-on .sk{opacity:1;transform:none;pointer-events:auto}}

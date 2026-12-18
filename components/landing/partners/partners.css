@@ -10,7 +10,7 @@
 .pt__logo img.tall{height:96px}
 .pt__logo img.wordy{width:200px;height:auto} /* Aalto and KTH: the same width, side by side */
 .pt__logo:hover img{opacity:.75}
-.pt__logo:focus-visible{outline:2px solid var(--lake);outline-offset:6px;border-radius:8px}
+.pt__logo:focus-visible{outline:2px solid var(--lake);outline-offset:6px;border-radius:var(--r-card)}
 .pt__n{font:600 19px/1.3 var(--font);color:var(--head)}
 .pt__d{margin-top:var(--s1);font-size:15px;line-height:1.5;color:var(--fg-2);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* one line per partner */
 .pt__r{margin-top:var(--s2);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--evergreen)}

@@ -47,7 +47,7 @@
 
 /* team: the first eight drift past as a marquee (styles above); "Show more" opens the rest as a still grid below it */
 .tm-x{display:flex;justify-content:center;margin-top:var(--s5)}
-.tm-x__b{font:600 15px/1 var(--font);color:var(--evergreen);background:none;border:1px solid var(--evergreen);border-radius:999px;padding:12px 22px;cursor:pointer;transition:background-color var(--d-base) var(--ease),color var(--d-base) var(--ease)}
+.tm-x__b{font:600 15px/1 var(--font);color:var(--evergreen);background:none;border:1px solid var(--evergreen);border-radius:var(--r-control);padding:12px 22px;cursor:pointer;transition:background-color var(--d-base) var(--ease),color var(--d-base) var(--ease)}
 .tm-x__b:hover{background:var(--evergreen);color:var(--sky)}
 .tm-x__b span{opacity:.6;margin-right:4px}
 .tm.tm-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:var(--s5) var(--s4);width:auto;margin-top:var(--s6);transform:none}

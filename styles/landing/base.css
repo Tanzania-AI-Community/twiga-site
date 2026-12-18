@@ -43,8 +43,6 @@ html.rm .vgrain{animation:none}
 .btn--primary:hover{opacity:.9}
 .btn--onDark{background:var(--sky);color:var(--evergreen)}
 .btn--onDark:hover{background:var(--evergreen-10)}
-.btn--accent{background:var(--acacia);color:var(--evergreen)}
-.btn--accent:hover,.btn--accent:active{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen))}
 .btn{transition:background-color var(--d-fast) var(--ease),color var(--d-fast) var(--ease),transform var(--d-fast) var(--ease)}
 .btn:active{transform:translateY(1px)}
 .btn--primary:hover{background:color-mix(in srgb,var(--evergreen) 85%,var(--sky));opacity:1}
@@ -61,6 +59,7 @@ html.rm .vgrain{animation:none}
 .srci__b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--lake-12);font:600 12px/1 var(--font);color:var(--pencil-85);letter-spacing:0}
 .srci__b:hover{color:var(--pencil)}
 .srci__tip{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:5;width:max-content;max-width:260px;padding:10px 14px;border-radius:var(--r-control);background:var(--pencil);color:var(--sky);font:400 14px/1.5 var(--font);letter-spacing:0;transform:translate(-50%,4px);opacity:0;visibility:hidden;transition:opacity var(--d-fast) var(--ease),transform var(--d-fast) var(--ease),visibility 0s .2s}
+.srci__tip i{font-style:normal}
 .srci__tip a{color:var(--sky)}
 .srci:hover .srci__tip,.srci:focus-within .srci__tip,.srci.open .srci__tip{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity var(--d-fast) var(--ease),transform var(--d-fast) var(--ease)}
 

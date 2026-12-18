@@ -48,7 +48,7 @@ export function initRailDrop(){
    const g=Math.max(0,Math.min(1,s.G.x));
    d.style.width=Math.max(2,s.W.x).toFixed(2)+'px';d.style.height=Math.max(2,s.L.x).toFixed(2)+'px';
    d.style.transform=`translate3d(0,${s.O.x.toFixed(2)}px,0)`;
-   d.style.background=`color-mix(in srgb,var(--acacia) ${(g*100).toFixed(1)}%,currentColor)`;
+   d.style.background=`color-mix(in srgb,var(--on) ${(g*100).toFixed(1)}%,currentColor)`;
    d.style.opacity=(.35+g*.65).toFixed(3);
    // the water-drop head: as the pill leans, its leading end swells into a round head, then shrinks back as it lands
    const q=i===own&&!RM?ee:0;   // a teardrop, not a knob: the leading end swells and rounds, the trailing end tapers

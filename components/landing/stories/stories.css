@@ -13,5 +13,5 @@
 .st__d{margin-top:var(--s1);font-size:16px;line-height:1.5;color:var(--fg-2)}
 .st__go{margin-top:var(--s3);font-weight:600;font-size:15px;color:var(--evergreen);text-decoration:none}
 .st__go:hover{text-decoration:underline}
-.st__go:focus-visible{outline:2px solid var(--lake);outline-offset:3px;border-radius:4px}
+.st__go:focus-visible{outline:2px solid var(--lake);outline-offset:3px;border-radius:var(--r-control)}
 @media (max-width:760px){.st__l{grid-template-columns:1fr}.st__k b{display:block}}

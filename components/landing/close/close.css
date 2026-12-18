@@ -24,7 +24,7 @@
 }
 .sup__l{margin-top:var(--s4);margin-bottom:var(--s2);font-size:15px;font-weight:600;color:var(--pencil)}
 .sup__l:first-child{margin-top:0}
-.sup__i{font:400 16px/1.5 var(--font);color:var(--pencil);background:color-mix(in srgb,var(--evergreen) 4%,var(--sky));border:1px solid color-mix(in srgb,var(--pencil) 14%,transparent);border-radius:10px;padding:14px 16px;transition:border-color var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)} /* brand: evergreen 4% panel, pencil 14% line, 10px like cards */
+.sup__i{font:400 16px/1.5 var(--font);color:var(--pencil);background:color-mix(in srgb,var(--evergreen) 4%,var(--sky));border:1px solid var(--line-strong);border-radius:var(--r-control);padding:14px 16px;transition:border-color var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)} /* brand: evergreen 4% panel, pencil 55% edge, 6px like controls */
 .sup__i:focus{outline:2px solid var(--lake);outline-offset:-1px;border-color:var(--lake);background:var(--sky)}
 .sup__m{resize:vertical;min-height:132px}
 .sup__go{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4)}
@@ -78,5 +78,5 @@
 /* Send sits at the right edge of the form, the note before it on the left */
 .sup__go{justify-content:space-between}
 .sup__go .btn{order:2;flex:none}
-.sup__go .btn{background:var(--acacia);color:var(--evergreen);border-color:var(--acacia)}   /* acacia Send, evergreen text */
-.sup__go .btn:hover{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen))}
+.sup__go .btn{background:var(--evergreen);color:var(--sky);border-color:var(--evergreen)}
+.sup__go .btn:hover{background:color-mix(in srgb,var(--evergreen) 85%,var(--sky))}
