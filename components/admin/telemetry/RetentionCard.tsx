@@ -38,7 +38,7 @@ export async function RetentionCard({ asOf, from = "" }: { asOf: string; from?: 
               {rows.map((c) => (
                 <tr key={c.month} className="border-b last:border-0">
                   <td className={td}>{monthLabel(c.month)}</td>
-                  <td className={`${td} text-right font-semibold text-slate-900`}>{c.teachers}</td>
+                  <td className={`${td} text-right font-semibold text-twiga-text`}>{c.teachers}</td>
                   <td className={`${td} text-right`}>
                     {c.okW2 ? <Ratio kept={c.w2} of={c.teachers} min={1} /> : <TooRecent />}
                   </td>
@@ -48,9 +48,9 @@ export async function RetentionCard({ asOf, from = "" }: { asOf: string; from?: 
                 </tr>
               ))}
             </tbody>
-            <tfoot className="sticky bottom-0 bg-green-50">
+            <tfoot className="sticky bottom-0 bg-twiga-forest-pale">
               <tr className="border-t">
-                <td className={`${td} font-semibold text-slate-900`}>All finished groups</td>
+                <td className={`${td} font-semibold text-twiga-text`}>All finished groups</td>
                 <td className={td} />
                 <td className={`${td} text-right`}>
                   <Ratio kept={week2.kept} of={week2.of} min={1} />

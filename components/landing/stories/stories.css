@@ -1,0 +1,17 @@
+/* stories */
+
+/* stories: two cards side by side, photo on top; one per row on phones */
+.st{padding:var(--s8) var(--pad) var(--s9)}
+.st__l{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--s6) var(--s5)}
+.st__c{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.st__p{width:100%;margin-bottom:var(--s4)}
+.st__p picture{display:block;border-radius:var(--r-card);overflow:hidden;aspect-ratio:16/9}
+.st__p img{width:100%;height:100%;object-fit:cover}
+.st__k{font-size:14px;line-height:1.5;color:var(--fg-2)}
+.st__k b{color:var(--pencil);font-weight:600;margin-right:.5em}
+.st__t{margin-top:var(--s2);font:600 clamp(20px,1.8vw,26px)/1.25 var(--font);letter-spacing:-.01em;color:var(--head)}
+.st__d{margin-top:var(--s1);font-size:16px;line-height:1.5;color:var(--fg-2)}
+.st__go{margin-top:var(--s3);font-weight:600;font-size:15px;color:var(--evergreen);text-decoration:none}
+.st__go:hover{text-decoration:underline}
+.st__go:focus-visible{outline:2px solid var(--lake);outline-offset:3px;border-radius:var(--r-control)}
+@media (max-width:760px){.st__l{grid-template-columns:1fr}.st__k b{display:block}}

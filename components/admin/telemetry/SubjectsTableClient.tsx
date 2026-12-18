@@ -16,7 +16,7 @@ const NO_EXTRA: Extra = { textbooks: 0, exams: 0, runs: 0, failedRuns: 0 };
 function Measures({ r, x, strong }: { r: SubjectRow | GradeRow; x: Extra; strong?: boolean }) {
   return (
     <>
-      <td className={cn(td, "text-right", strong ? "font-semibold text-slate-900" : "text-slate-700")}>
+      <td className={cn(td, "text-right", strong ? "font-semibold text-twiga-text" : "text-twiga-text")}>
         {r.teachers}
       </td>
       <td className={`${td} text-right`}>
@@ -31,14 +31,14 @@ function Measures({ r, x, strong }: { r: SubjectRow | GradeRow; x: Extra; strong
       <td className={`${td} text-right`}>{r.usingTeachers}</td>
       <td className={`${td} text-right`}>{r.sessions}</td>
       <td className={`${td} text-right`}>{formatMinutes(r.longestMin)}</td>
-      <td className={cn(td, "text-right", x.textbooks === 0 && "text-red-600")}>{x.textbooks}</td>
+      <td className={cn(td, "text-right", x.textbooks === 0 && "text-twiga-text")}>{x.textbooks}</td>
       <td className={`${td} text-right`}>{x.exams}</td>
       <td className={`${td} text-right`}>
         {x.failedRuns === 0 ? (
           <span className="text-muted-foreground">{x.runs ? `0 of ${x.runs}` : "–"}</span>
         ) : (
           <span className="whitespace-nowrap">
-            <span className="font-semibold text-red-600">{x.failedRuns}</span>
+            <span className="font-semibold text-twiga-text">{x.failedRuns}</span>
             <span className="text-muted-foreground"> of {x.runs}</span>
           </span>
         )}
@@ -99,7 +99,7 @@ export function SubjectsTableClient({
         <button
           type="button"
           onClick={() => setOpen(allOpen ? new Set() : new Set(rows.map((r) => r.subject)))}
-          className="rounded px-1.5 py-0.5 text-[11px] font-medium text-green-700 hover:bg-green-50"
+          className="rounded px-1.5 py-0.5 text-[11px] font-medium text-twiga-forest hover:bg-twiga-forest-pale"
         >
           {allOpen ? "Collapse all" : "Expand all grades"}
         </button>
@@ -129,12 +129,12 @@ export function SubjectsTableClient({
               <React.Fragment key={s.subject}>
                 <tr
                   className={cn(
-                    "cursor-pointer border-b hover:bg-green-50/50",
-                    isOpen && "border-b-0 bg-green-50/60"
+                    "cursor-pointer border-b hover:bg-twiga-forest-pale/50",
+                    isOpen && "border-b-0 bg-twiga-forest-pale/60"
                   )}
                   onClick={() => toggle(s.subject)}
                 >
-                  <td className={`${td} font-semibold text-slate-900`}>
+                  <td className={`${td} font-semibold text-twiga-text`}>
                     <button
                       type="button"
                       aria-expanded={isOpen}
@@ -146,13 +146,13 @@ export function SubjectsTableClient({
                       }}
                     >
                       <ChevronRight
-                        className={cn("h-3.5 w-3.5 flex-none text-green-700 transition-transform", isOpen && "rotate-90")}
+                        className={cn("h-3.5 w-3.5 flex-none text-twiga-forest transition-transform", isOpen && "rotate-90")}
                       />
                       {subjectLabel(s.subject)}
                     </button>
                   </td>
                   <td className={`${td} text-muted-foreground`}>
-                    {s.grades.length ? gradeRange(s.grades) : <span className="text-red-600">none active</span>}
+                    {s.grades.length ? gradeRange(s.grades) : <span className="text-twiga-text">none active</span>}
                   </td>
                   <Measures r={s} x={extra.bySubj.get(s.subject) ?? NO_EXTRA} strong />
                 </tr>
@@ -160,16 +160,16 @@ export function SubjectsTableClient({
                   subGrades.map((g, i) => (
                     <tr
                       key={`${s.subject}-${g.grade}`}
-                      className={cn("bg-green-50/60", i === subGrades.length - 1 ? "border-b" : "")}
+                      className={cn("bg-twiga-forest-pale/60", i === subGrades.length - 1 ? "border-b" : "")}
                     >
                       <td className={`${td} pl-8`}>
-                        <span className="border-l-2 border-green-300 pl-2 text-slate-700">{gradeLabel(g.grade)}</span>
+                        <span className="border-l-2 border-twiga-forest-line pl-2 text-twiga-text">{gradeLabel(g.grade)}</span>
                       </td>
                       <td className={td}>
                         {g.active ? (
-                          <span className="text-[11px] text-green-700">active</span>
+                          <span className="text-[11px] text-twiga-forest">active</span>
                         ) : (
-                          <span className="rounded bg-gray-100 px-1.5 py-px text-[10.5px] text-muted-foreground">
+                          <span className="rounded bg-twiga-cream-mid px-1.5 py-px text-[10.5px] text-muted-foreground">
                             switched off
                           </span>
                         )}

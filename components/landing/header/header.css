@@ -1,0 +1,74 @@
+/* header: the mark at the centre, links either side */
+
+/* ---------- header: the mark at the centre, two short lines beside it, links either side ----------
+   Links show on hover, on tap of the mark (touch: .open), or for a while after the page starts (.peek).
+   Each state only sets sizes on .top__bar: --mk mark scale, --ln line length, --lg line gap, --lo line opacity.
+   Once the page has scrolled (html.scrolled) the header condenses onto a capsule. */
+.top{position:fixed;top:0;left:0;right:0;z-index:80;height:84px;pointer-events:none}
+.top__bar{--mk:1;--ln:26px;--lg:16px;--lo:.55;--cap:var(--sky);--tc:var(--evergreen);position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(800px,100vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:start;column-gap:64px;padding-top:12px;pointer-events:auto;color:var(--tc);transition:color var(--d-slow) var(--ease),opacity var(--d-base),column-gap var(--d-base) var(--ease)}
+html.tone-dark .top__bar{--cap:var(--evergreen);--tc:var(--sky)}
+html:not(.past-hero) .top__bar{--tc:var(--evergreen)}
+.top__brand{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit}
+.top__mark{width:44px;height:44px;transform:scale(var(--mk));transition:transform var(--d-base) var(--ease)}
+.top__brand span{font:600 12px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;margin-right:-.24em;transition:opacity var(--d-base) var(--ease)}
+.top__brand::before,.top__brand::after{content:"";position:absolute;top:21.5px;width:var(--ln);height:1px;background:currentColor;opacity:var(--lo);pointer-events:none;transition:width .45s var(--ease),opacity .45s var(--ease),transform .45s var(--ease),left .5s var(--ease),right .5s var(--ease),top .25s var(--ease) .4s}
+.top__brand::before{right:calc(100% + var(--lg))}
+.top__brand::after{left:calc(100% + var(--lg))}
+.top__side{display:flex;align-items:center;gap:24px;height:44px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s .55s}
+.top__side--l{justify-content:flex-end;transform:translateX(16px)}
+.top__side--r{justify-content:flex-start;transform:translateX(-16px)}
+.top__side a{font:600 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--d-base) var(--ease)}
+.top__side a:hover,.top__side a:focus-visible{background-size:100% 1px}
+/* pressed: the link text turns acacia gold to show it was touched, then eases back on release */
+.top__side a{transition:background-size var(--d-base) var(--ease),color var(--d-fast) var(--ease)}
+.top__side a:active{color:var(--acacia);transition:none}
+.top__bar.open .top__side,.top__bar.peek .top__side,.top__bar:focus-within .top__side{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.top__bar.open,.top__bar.peek,.top__bar:focus-within{--mk:1.08;--ln:14px;--lo:.9}
+html.scrolled .top__bar{--mk:.8;--ln:16px;--lg:3px;column-gap:40px}
+html.scrolled .top__bar.open,html.scrolled .top__bar.peek,html.scrolled .top__bar:focus-within{--mk:.86;--ln:10px;--lo:.9}
+@media (hover:hover){
+  .top__bar:hover .top__side{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+  .top__bar:hover{--mk:1.08;--ln:14px;--lo:.9}
+  html.scrolled .top__bar:hover{--mk:.86;--ln:10px;--lo:.9}
+}
+html.brand-off .top__bar{opacity:0;pointer-events:none}
+/* capsule: a 48px pill (the one rounded control the guide allows for the nav); when the links show it widens to hold them (--cap-l, --cap-w from site.js) */
+.top__bar::before{content:"";position:absolute;z-index:-1;top:10px;left:calc(50% - 56px);width:112px;height:48px;border-radius:24px;background:var(--cap);opacity:0;pointer-events:none;transition:opacity var(--d-base) var(--ease),left .55s var(--ease),width .55s var(--ease),background-color var(--d-slow) var(--ease)}
+html.tone-dark .top__bar::before{}
+html.scrolled .top__bar::before{opacity:1}
+html.scrolled .top__brand span{opacity:0}
+.top__bar.open::before,.top__bar.peek::before,.top__bar:focus-within::before{left:var(--cap-l,calc(50% - 56px));width:var(--cap-w,112px)}
+html.scrolled .top__side{transition:opacity .25s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+html.scrolled .top__bar::before{transition:opacity var(--d-base) var(--ease),left .5s var(--ease) .2s,width .5s var(--ease) .2s,background-color var(--d-slow) var(--ease)}
+html.scrolled .top__bar.open .top__side,html.scrolled .top__bar.peek .top__side,html.scrolled .top__bar:focus-within .top__side{transition:opacity .35s var(--ease) .4s,transform .45s var(--ease) .4s,visibility 0s .4s}
+html.scrolled .top__bar.open::before,html.scrolled .top__bar.peek::before,html.scrolled .top__bar:focus-within::before{transition:opacity var(--d-base) var(--ease),left .55s var(--ease),width .55s var(--ease),background-color var(--d-slow) var(--ease)}
+@media (hover:hover){
+  html.scrolled .top__bar:hover .top__side{transition:opacity .35s var(--ease) .4s,transform .45s var(--ease) .4s,visibility 0s .4s}
+  html.scrolled .top__bar:hover::before{transition:opacity var(--d-base) var(--ease),left .55s var(--ease),width .55s var(--ease),background-color var(--d-slow) var(--ease)}
+}
+@media (hover:hover) and (min-width:761px){
+  .top__bar:hover::before{left:var(--cap-l,calc(50% - 56px));width:var(--cap-w,112px)}
+  .top__side a{background:none}
+  .top__bar .top__brand.tr-l::before{top:calc(21.5px + var(--dy-l));width:var(--lw-l);opacity:.9;transform:translateX(var(--dx-l));transition:top .25s var(--ease),transform .5s var(--ease) .2s,width .5s var(--ease) .2s,opacity .3s}
+  .top__bar .top__brand.tr-r::after{top:calc(21.5px + var(--dy-r));width:var(--lw-r);opacity:.9;transform:translateX(var(--dx-r));transition:top .25s var(--ease),transform .5s var(--ease) .2s,width .5s var(--ease) .2s,opacity .3s}
+  .top__bar .top__brand.go-l::before,.top__bar .top__brand.go-r::after{transition:top .25s var(--ease),transform .45s var(--ease),width .45s var(--ease),opacity .3s}
+}
+@media (max-width:760px){
+  .top__bar{width:100vw;grid-template-columns:1fr;justify-items:center;padding-bottom:var(--s2)}
+  .top__brand{grid-row:1}
+  .top__side{grid-column:1;flex-direction:column;align-items:stretch;gap:0;height:auto;width:min(calc(100vw - 40px),420px);text-align:center}
+  .top__side--l{grid-row:2;transform:translateY(-6px);margin-top:var(--s3)}
+  .top__side--r{grid-row:3;transform:translateY(-6px)}
+  .top__side a{padding:16px 0;border-top:1px solid var(--line-strong);background:none}
+  html.tone-dark .top__side a{border-top-color:var(--line-dark)}
+  html.scrolled .top__bar.open{--mk:1.08;--ln:14px;--lg:16px}
+  .top__bar.open::before{top:0;left:0;width:100%;height:100%;border-radius:0;opacity:1}
+  .top__bar.open .top__brand span{opacity:1}
+  .top::after{content:"";position:fixed;inset:0;z-index:-1;background:color-mix(in srgb,var(--pencil) 30%,transparent);opacity:0;visibility:hidden;transition:opacity var(--d-base) var(--ease),visibility 0s .4s}
+  html.menu-open .top::after{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--d-base) var(--ease)}
+}
+@media (hover:hover) and (max-width:760px){
+  .top__bar:hover::before{top:0;left:0;width:100%;height:100%;border-radius:0;opacity:1}
+  html.scrolled .top__bar:hover{--mk:1.08;--ln:14px;--lg:16px}
+  .top__bar:hover .top__brand span{opacity:1}
+}

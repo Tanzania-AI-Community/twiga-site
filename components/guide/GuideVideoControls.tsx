@@ -105,7 +105,7 @@ export default function GuideVideoControls({
   };
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-twiga-text/70 via-twiga-text/35 to-transparent px-3 pb-2.5 pt-10 sm:px-4">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-3 pb-2.5 pt-2.5 sm:px-4">
       {/* One pill per chapter. The track is continuous and the gaps are
           transparent borders drawn inside each pill, so pointer position maps
           linearly onto the timeline with no gap correction. */}
@@ -128,7 +128,7 @@ export default function GuideVideoControls({
           else return;
           event.preventDefault();
         }}
-        className="group/track pointer-events-auto flex h-5 w-full cursor-pointer touch-none items-center outline-none"
+        className="group/track pointer-events-auto flex h-5 w-full cursor-pointer touch-none items-center outline-none focus-visible:outline-2 focus-visible:outline-sky"
       >
         {video.chapters.map((chapter, index) => {
           const end = chapterEnd(video, index);
@@ -141,7 +141,7 @@ export default function GuideVideoControls({
               title={chapter.title}
               style={{ width: `${(span / video.durationInFrames) * 100}%` }}
               className={cn(
-                "h-[6px] overflow-hidden rounded-full bg-white/35 transition-[height] duration-150 group-hover/track:h-[9px] group-focus-visible/track:h-[9px]",
+                "h-[6px] overflow-hidden rounded-full bg-sky/35 transition-[height] duration-150 group-hover/track:h-[9px] group-focus-visible/track:h-[9px]",
                 !isLast && "border-r-4 border-transparent bg-clip-padding",
               )}
             >
@@ -150,7 +150,7 @@ export default function GuideVideoControls({
                 ref={(node) => {
                   fillRefs.current[index] = node;
                 }}
-                className="block h-full w-0 rounded-full bg-twiga-red-light"
+                className="block h-full w-0 rounded-full bg-acacia"
               />
             </span>
           );
@@ -180,9 +180,9 @@ export default function GuideVideoControls({
           )}
         </ControlButton>
 
-        <span className="ml-1.5 text-xs font-medium tabular-nums text-white/90">
+        <span className="ml-1.5 text-xs font-medium tabular-nums text-sky/90">
           <span ref={timeRef}>{formatFrames(0, video.fps)}</span>
-          <span className="text-white/50">
+          <span className="text-sky/50">
             {" / "}
             {formatFrames(video.durationInFrames, video.fps)}
           </span>
@@ -220,7 +220,7 @@ function ControlButton({
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="flex size-8 items-center justify-center rounded-md text-white transition-colors hover:bg-white/15 focus-visible:bg-white/15 focus-visible:outline-none"
+      className="flex size-8 items-center justify-center rounded-md text-sky transition-colors hover:bg-sky/15 focus-visible:bg-sky/15 focus-visible:outline-2 focus-visible:outline-sky"
     >
       {children}
     </button>

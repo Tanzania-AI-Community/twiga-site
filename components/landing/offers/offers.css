@@ -1,0 +1,147 @@
+/* how Twiga helps you teach */
+
+/* What Twiga offers teachers, prototype.
+   Each chat is the guide's chat engine (twiga-site/remotion/shared/ChatScene.tsx + motion.ts), ported frame for frame:
+   a 1920x1080 scene, the same scripts, timings, curves, camera and depth. Brand changes only: Lexend, brand colours, no blur, no shadows.
+   Added on top, kept small: squash and stretch on each bubble's arrival, anticipation on the typing pill, and a carousel that
+   pulls back, travels and settles. One position value drives every slide, so nothing is rebuilt mid-move. */
+.fx{padding:var(--s8) 0 var(--s7);overflow:hidden;--panel:color-mix(in srgb,var(--evergreen) 10%,var(--sky))}
+.fx__t{padding:0 var(--pad);margin:0 auto var(--s6);max-width:22em;text-align:center;text-wrap:balance;font:600 clamp(28px,2.8vw,40px)/1.15 var(--font);letter-spacing:-.02em;color:var(--head)}
+
+.fx__car{position:relative}
+/* like the film: on wider screens the browser's own gentle snap (html is already scroll-snap-type:y proximity) settles the section at the top
+   when scrolling comes to rest near it, so the whole carousel is in view and the first chat starts playing */
+@media (min-width:861px){.fx{scroll-snap-align:start;scroll-margin-top:var(--fx-top,0px)}}
+/* arrival (anticipation, then follow-through): as the section comes up from below, its heading leans in as a cue;
+   when it lands, the parts rise one after another, stretching a touch as they rise and passing their mark a few px before settling */
+html.js .fx:not(.fx--in) :is(.fx__t,.fx__car,.fx__prog,.fx__bar,.fx__foot){opacity:0;transform:translateY(32px)}
+html.js .fx.fx--near:not(.fx--in) .fx__t{opacity:.35;transform:translateY(16px);transition:opacity var(--d-slow) var(--ease),transform var(--d-slow) var(--ease)}
+.fx--in :is(.fx__t,.fx__car,.fx__prog,.fx__bar,.fx__foot){animation:fx-arrive .9s cubic-bezier(.22,1,.36,1) both}
+.fx--in .fx__car{animation-delay:.12s}.fx--in .fx__prog{animation-delay:.26s}.fx--in .fx__bar{animation-delay:.34s}.fx--in .fx__foot{animation-delay:.46s}
+@keyframes fx-arrive{0%{opacity:0;transform:translateY(32px) scale(1,.985)}55%{opacity:1;transform:translateY(-4px) scale(1,1.008)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.js .fx:not(.fx--in) :is(.fx__t,.fx__car,.fx__prog,.fx__bar,.fx__foot){opacity:1;transform:none}.fx--in :is(.fx__t,.fx__car,.fx__prog,.fx__bar,.fx__foot){animation:none}}
+.fx__s{position:absolute;left:0;top:0;overflow:hidden;border-radius:var(--r-card);background:var(--panel);cursor:pointer;will-change:transform,width,height}
+.fx__s.is-on{cursor:default}
+.fx__s:focus-visible{outline:2px solid var(--lake);outline-offset:3px}
+
+/* the scene, 1920x1080, scaled to its slide */
+.sc{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--panel);transform-origin:50% 50%;font-family:var(--font)}
+.sc__fit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sc__cam{perspective:1600px;perspective-origin:50% 48%;transform-origin:50% 48%}
+.sc__rig{position:relative;width:900px;height:1080px;transform-style:preserve-3d}
+.sc__col{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;padding:0 70px;transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform}
+.sc__r{display:flex;flex-direction:column;width:100%;clip-path:inset(0 -60px);transform-style:preserve-3d;flex:none}
+.sc__r>:first-child{margin-top:30px} /* the guide's 30px row gap, placed above so a stretching bubble has headroom;
+   rows clip only top and bottom (the guide's overflow:hidden), so a full-width bubble can squash wider without being cut */
+.sc__r--right{align-items:flex-end}.sc__r--left{align-items:flex-start}
+.sc__ov{position:absolute;inset:0;background:var(--panel);pointer-events:none}
+.sc__m{position:absolute;left:0;top:0;width:760px;visibility:hidden;pointer-events:none}
+.sc__m>div{display:flex;flex-direction:column}
+
+.bb{display:inline-block;max-width:760px;padding:18px 26px;border-radius:22px;font:400 29px/1.36 var(--font);letter-spacing:.1px;white-space:pre-wrap;text-align:left;word-break:break-word;will-change:transform,opacity}
+.bb--right{background:var(--evergreen);color:var(--sky);border-bottom-right-radius:10px}
+.bb--left{background:var(--sky);color:var(--pencil);border-bottom-left-radius:10px}
+.bb--long{font-size:21px;line-height:1.4}
+/* phones: the scene is shown smaller, so its text is drawn larger to stay readable (about 17px and 13px on a 390px screen) */
+.fx--phone .bb{font-size:calc(40px*var(--fxk,1));padding:20px 28px}.fx--phone .bb--long{font-size:calc(31px*var(--fxk,1))} /* --fxk: one size for every chat, the largest at which the longest message fits */.fx--phone .bb--type,.fx--phone .bb--card{font-size:29px}
+.fx--phone .ts{font-size:22px}
+.bb--card{padding:7px;border-radius:22px;white-space:normal}
+.bb--type{padding:20px 26px;white-space:normal;line-height:0}
+.bb i{font-style:normal}.bb b{font-weight:600}.bb s{text-decoration:line-through}
+.bb .bl{display:block}
+.bb .qt{display:block;border-left:4px solid var(--lake);padding-left:.75em;margin:.25em 0}
+.bb--right .qt{border-left-color:var(--sky)}
+.dots{display:flex;gap:10px;align-items:center;padding:2px}
+.dots span{width:19px;height:19px;border-radius:50%;display:inline-block}
+.bb--left .dots span{background:color-mix(in srgb,var(--pencil) 55%,var(--sky))}
+.bb--right .dots span{background:color-mix(in srgb,var(--sky) 70%,var(--evergreen))}
+.ts{font-size:15px;line-height:1.2;letter-spacing:.2px;color:color-mix(in srgb,var(--pencil) 55%,var(--sky))}
+.sc__r--right .ts{padding:8px 10px 0 0}.sc__r--left .ts{padding:8px 0 0 10px}
+
+/* the document card, the guide's DocCard in brand colours */
+.doc{width:330px;height:418px;border-radius:20px;overflow:hidden;background:var(--sky);display:flex;flex-direction:column}
+.doc__h{height:62px;flex:0 0 62px;background:var(--evergreen);display:flex;align-items:center;padding:0 20px;color:var(--sky)}
+.doc__h>div{flex:1;min-width:0}
+.doc__t{font-size:16px;font-weight:600;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.doc__s{font-size:12px;opacity:.86;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.doc__b{flex:0 0 auto;margin-left:10px;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--sky) 22%,transparent);font-size:11px;font-weight:600;letter-spacing:.6px;line-height:1.3}
+.doc__body{flex:1;display:flex;flex-direction:column}
+.doc__row{flex:1;display:flex;border-bottom:1px solid var(--evergreen-10)}
+.doc__row:last-child{border-bottom:0}
+.doc__lab{width:104px;flex:0 0 104px;border-right:1px solid var(--evergreen-10);padding:11px 14px;display:flex;align-items:center}
+.doc__lab i{height:8px;border-radius:2px;background:color-mix(in srgb,var(--pencil) 14%,var(--sky))}
+.doc__txt{flex:1;padding:11px 16px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.doc--prose .doc__txt{padding:11px 20px}
+.doc__txt i{height:7px;border-radius:2px;background:color-mix(in srgb,var(--pencil) 10%,var(--sky))}
+.doc__txt i+i{background:color-mix(in srgb,var(--pencil) 7%,var(--sky))}
+.doc--page{height:auto}
+.doc__pg{width:100%;height:auto;aspect-ratio:720/1018;display:block}
+
+/* caption and arrows under the row */
+.fx__bar{display:grid;grid-template-columns:1fr auto;align-items:start;gap:var(--s3) var(--s5);padding:0 var(--pad);margin-top:var(--s4)}
+.fx__cap{transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
+.fx__cap.is-swap{opacity:0;transform:translateY(8px)}
+.fx__ct{font:500 clamp(20px,1.7vw,24px)/1.35 var(--font);letter-spacing:-.01em;color:var(--head);max-width:34em;min-height:2.7em} /* always two lines of room, so a one-line caption never shifts what is below */
+.fx__nav{display:flex;gap:var(--s2)}
+.fx__btn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--evergreen);color:var(--sky);transition:background-color var(--d-fast) var(--ease),color var(--d-fast) var(--ease),transform var(--d-fast) var(--ease)}
+.fx__btn svg{width:20px;height:20px}
+.fx__btn--prev svg{transform:scaleX(-1)}
+.fx__btn:hover{color:var(--acacia)} /* acacia on evergreen, as the brand allows */
+.fx__btn:active{transform:scale(1.03,.95)}
+.fx__btn:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+.fx__ctl{display:flex;align-items:center;justify-content:center;gap:10px;width:min(240px,60vw);margin:var(--s3) auto 0}
+.fx__prog{flex:1;display:flex;gap:6px}
+.fx__btn--sm{display:none}
+.fx__prog i{flex:1;height:3px;border-radius:2px;background:var(--line);cursor:pointer;position:relative}
+.fx__prog i::before{content:"";position:absolute;inset:-8px 0} /* a taller hit area than the 3px line */
+.fx__prog b{position:absolute;inset:0;border-radius:2px;background:var(--evergreen);transform:scaleX(0);transform-origin:0 50%}
+
+.fx__foot{margin:var(--s7) var(--pad) 0;border-top:1px solid var(--line);padding-top:var(--s5);display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--s4) var(--s6)}
+.fx__facts{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s4);list-style:none}
+.fx__facts li{display:flex;align-items:center;gap:14px;font-size:16px;line-height:1.4;color:var(--fg)}
+.fx__ic{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--evergreen);color:var(--acacia)}
+.fx__ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fx__go{justify-self:end}
+.fx__go .btn{white-space:nowrap}
+.fx__go .btn{background:var(--acacia);color:var(--evergreen);transition:transform var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)}
+.fx__go .btn:hover{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen));opacity:1}
+.fx__go .btn:active{transform:scale(1.03,.95)}
+@media (max-width:1280px){.fx__facts{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  .fx__nav{display:none}
+  /* phones: the arrows sit snug at both ends of a shorter indicator row */
+  .fx__ctl{width:auto;gap:12px}
+  .fx__prog{flex:0 0 132px;gap:4px}
+  .fx__btn--sm{display:grid;width:34px;height:34px}
+  .fx__btn--sm svg{width:15px;height:15px}
+  .fx__ct{min-height:5.4em} /* four lines of room on phones */
+  .fx__foot{grid-template-columns:1fr}
+  .fx__facts{grid-template-columns:1fr}
+  .fx__go{justify-self:stretch}.fx__go .btn{width:100%;justify-content:center}
+}
+/* the chat in focus carries the Twiga mark at its top left; hovering adds what the chat shows, with the seek bar */
+.hd{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:10px;opacity:0;transition:opacity var(--d-base) var(--ease);pointer-events:none}
+.fx__s.is-on .hd{opacity:1}
+.hd__mk{width:40px;height:40px;flex:none}
+.hd__mk{border-radius:50%;background:var(--evergreen);color:var(--sky)}
+.hd__mk svg{width:100%;height:100%;display:block}
+.hd__t{padding:8px 14px;border-radius:999px;background:var(--sky);font:500 15px/1.2 var(--font);color:var(--head);opacity:0;transform:translateX(-6px);transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
+.fx__s.is-on:hover .hd__t,.fx__s.is-on:focus-within .hd__t{opacity:1;transform:none}
+@media (hover:none){.fx__s.is-on .hd__t{opacity:1;transform:none}}
+/* the seek bar: shows when the pointer is over the chat in focus, as in the guide's player */
+.sk{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:28px 18px 14px;
+  background:linear-gradient(to top,color-mix(in srgb,var(--evergreen) 16%,var(--sky)) 40%,transparent);
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--d-base) var(--ease),transform var(--d-base) var(--ease)}
+.fx__s.is-on:hover .sk,.fx__s.is-on .sk:focus-within,.sk.is-drag{opacity:1;transform:none;pointer-events:auto}
+@media (hover:none){.fx__s.is-on .sk{opacity:1;transform:none;pointer-events:auto}}
+.sk__pp{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--evergreen);color:var(--sky);transition:color var(--d-fast) var(--ease)}
+.sk__pp:hover{color:var(--acacia)}
+.sk__pp svg{width:14px;height:14px;fill:currentColor}
+.sk__pp:focus-visible,.sk__tr:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+.sk__tr{flex:1;display:flex;align-items:center;gap:4px;height:22px;cursor:pointer;touch-action:none}
+.sk__tr i{position:relative;height:6px;border-radius:3px;background:color-mix(in srgb,var(--pencil) 18%,var(--sky));overflow:hidden;transition:height var(--d-fast) var(--ease)}
+.sk__tr:hover i,.sk.is-drag i{height:9px;border-radius:5px}
+.sk__tr b{position:absolute;inset:0;background:var(--evergreen);transform:scaleX(0);transform-origin:0 50%}
+.sk__tm{flex:none;font:500 13px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--pencil)}
+.sk__tm span{color:color-mix(in srgb,var(--pencil) 55%,var(--sky))}
+@media (prefers-reduced-motion:reduce){.fx__cap,.fx__btn,.fx__go .btn,.sk,.sk__tr i,.hd,.hd__t{transition:none}}

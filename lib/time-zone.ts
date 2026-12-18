@@ -15,23 +15,12 @@ export const DEFAULT_TIME_ZONE = "Africa/Dar_es_Salaam";
 /** Cookie holding the admin's chosen zone. */
 export const TIME_ZONE_COOKIE = "admin_time_zone";
 
-/** Zones offered in the picker. A valid zone outside this list still works. */
+/** Zones offered in the picker, one per offset UTC+0 to UTC+3 (none of them changes for summer time). A valid zone outside this list still works. */
 export const TIME_ZONE_CHOICES: readonly string[] = [
-  "Africa/Dar_es_Salaam",
-  "Africa/Nairobi",
-  "Africa/Kampala",
-  "Africa/Kigali",
-  "Africa/Johannesburg",
-  "Africa/Lagos",
-  "Africa/Cairo",
   "UTC",
-  "Europe/London",
-  "Europe/Berlin",
-  "Europe/Helsinki",
-  "Asia/Dubai",
-  "Asia/Kolkata",
-  "America/New_York",
-  "America/Los_Angeles",
+  "Africa/Lagos",
+  "Africa/Johannesburg",
+  "Africa/Dar_es_Salaam",
 ];
 
 const formatters = new Map<string, Intl.DateTimeFormat>();
@@ -133,6 +122,13 @@ export function zonedDayEnd(day: string, timeZone: string): Date {
 export function zoneName(timeZone: string, style: "long" | "short"): string {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: style }).formatToParts(new Date());
   return parts.find((p) => p.type === "timeZoneName")?.value ?? timeZone;
+}
+
+/** "Africa/Dar_es_Salaam" -> "UTC+3", "UTC" -> "UTC+0". */
+export function utcOffset(timeZone: string): string {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" }).formatToParts(new Date());
+  const gmt = parts.find((p) => p.type === "timeZoneName")?.value ?? "GMT";
+  return gmt === "GMT" ? "UTC+0" : gmt.replace("GMT", "UTC");
 }
 
 /** "Africa/Dar_es_Salaam" -> "Dar es Salaam", for the picker. */

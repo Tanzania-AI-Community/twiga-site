@@ -1,0 +1,20 @@
+/* Brand guide v1: four colours plus acacia, Lexend, 8px spacing, calm motion. Sections use these; they add no new colours. */
+
+:root{
+  --evergreen:#0A261C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;--acacia:#F2B33D;
+  --pencil-85:color-mix(in srgb,var(--pencil) 85%,var(--sky));
+  --sky-85:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
+  --evergreen-4:color-mix(in srgb,var(--evergreen) 4%,var(--sky));
+  --evergreen-10:color-mix(in srgb,var(--evergreen) 10%,var(--sky));
+  --lake-12:color-mix(in srgb,var(--lake) 12%,var(--sky));
+  --line:color-mix(in srgb,var(--pencil) 14%,transparent);
+  --line-strong:color-mix(in srgb,var(--pencil) 55%,transparent);
+  --line-dark:color-mix(in srgb,var(--sky) 20%,transparent);
+  --font:var(--font-lexend),"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:128px;
+  --r-control:6px;--r-card:10px;
+  --ease:cubic-bezier(.22,1,.36,1);--d-fast:.2s;--d-base:.4s;--d-slow:.7s;
+  --pad:clamp(20px,5vw,80px);
+  --fs:clamp(12px,1.9vw,28px);
+  --fg:var(--pencil);--fg-2:var(--pencil-85);--head:var(--evergreen);--rule:var(--line);
+}

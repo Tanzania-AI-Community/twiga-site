@@ -1,0 +1,15 @@
+/* questions */
+
+/* questions */
+.faq{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s4);padding:var(--s9) var(--pad)}
+.faq__head{grid-column:1/5}
+.faq__l{grid-column:6/13}
+.faq__i{padding:var(--s4) 0;border-top:1px solid var(--line)}
+.faq__i:last-child{border-bottom:1px solid var(--line)}
+.faq__a{margin-top:var(--s2);color:var(--pencil-85);max-width:38em}
+
+@media (max-width:900px){
+  .faq{grid-template-columns:1fr}
+  .faq__head,.faq__l{grid-column:1;grid-row:auto}
+  .faq__l{margin-top:var(--s5)}
+}

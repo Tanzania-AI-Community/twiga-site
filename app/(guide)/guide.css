@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* The guide in the brand colours. Values come from styles/landing/tokens.css; Tailwind only names them. */
+@theme inline {
+  --font-sans: var(--font);
+  --color-evergreen: var(--evergreen);
+  --color-evergreen-4: var(--evergreen-4);
+  --color-evergreen-10: var(--evergreen-10);
+  --color-pencil: var(--pencil);
+  --color-pencil-85: var(--pencil-85);
+  --color-sky: var(--sky);
+  --color-lake: var(--lake);
+  --color-lake-12: var(--lake-12);
+  --color-acacia: var(--acacia);
+  --color-line: var(--line);
+  --radius-xs: 6px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
+  /* WhatsApp's own greens, for the chat samples and WhatsApp buttons. */
+  --color-wa: #25d366;
+  --color-wa-dark: #128c7e;
+  --color-wa-bubble: #dcf8c6;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  body {
+    background: var(--sky);
+    color: var(--pencil);
+    font-family: var(--font);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Guide (/guide) — documentation typography.
+   Scoped with :where() so specificity stays at 0 and anything inside a
+   .not-prose wrapper (callouts, cards, chat samples) keeps its own styles.
+--------------------------------------------------------------------------- */
+
+.guide-prose {
+  @apply text-[0.975rem] font-normal leading-[1.75] text-pencil;
+}
+
+.guide-prose :where(h2):not(:where(.not-prose *)) {
+  @apply mb-3.5 mt-12 scroll-mt-24 border-b border-line pb-2.5 font-sans text-[1.4rem] font-semibold leading-snug tracking-tight text-evergreen;
+}
+
+.guide-prose :where(h3):not(:where(.not-prose *)) {
+  @apply mb-2.5 mt-8 scroll-mt-24 font-sans text-[1.125rem] font-semibold leading-snug tracking-tight text-evergreen;
+}
+
+.guide-prose :where(h4):not(:where(.not-prose *)) {
+  @apply mb-2 mt-6 scroll-mt-24 font-sans text-[0.95rem] font-semibold text-evergreen;
+}
+
+.guide-prose :where(p):not(:where(.not-prose *)) {
+  @apply my-[1.15rem];
+}
+
+.guide-prose :where(a):not(:where(.not-prose *)) {
+  @apply font-normal text-lake underline decoration-lake/40 underline-offset-[3px] transition-colors hover:decoration-lake;
+}
+
+.guide-prose :where(em, i) {
+  @apply not-italic;
+}
+
+.guide-prose :where(strong):not(:where(.not-prose *)) {
+  @apply font-semibold text-pencil;
+}
+
+.guide-prose :where(ul, ol):not(:where(.not-prose *)) {
+  @apply my-[1.15rem] space-y-2 pl-5;
+}
+
+.guide-prose :where(ul):not(:where(.not-prose *)) {
+  @apply list-disc marker:text-lake;
+}
+
+.guide-prose :where(ol):not(:where(.not-prose *)) {
+  @apply list-decimal marker:font-normal marker:text-pencil-85;
+}
+
+.guide-prose :where(li > ul, li > ol):not(:where(.not-prose *)) {
+  @apply my-2;
+}
+
+.guide-prose :where(code):not(:where(.not-prose *, pre *)) {
+  @apply rounded-md border border-line bg-evergreen-4 px-1.5 py-0.5 text-[0.85em] font-normal text-evergreen;
+}
+
+.guide-prose :where(pre):not(:where(.not-prose *)) {
+  @apply my-6 overflow-x-auto rounded-md bg-evergreen px-4 py-3.5 text-[0.8125rem] leading-relaxed text-sky;
+}
+
+.guide-prose :where(pre code):not(:where(.not-prose *)) {
+  @apply bg-transparent p-0 font-mono text-inherit;
+}
+
+.guide-prose :where(blockquote):not(:where(.not-prose *)) {
+  @apply my-6 border-l-2 border-lake pl-4 text-pencil-85;
+}
+
+/* Steps and callouts are .not-prose, so the rules above skip them. Code inside
+   them still needs to look like code. The inline chip is white rather than
+   cream here, so it sits on any of the three callout tints. */
+.guide-steps :where(code):not(:where(pre *)),
+.guide-callout :where(code):not(:where(pre *)) {
+  @apply rounded-md border border-line bg-sky px-1.5 py-0.5 text-[0.85em] font-normal text-evergreen;
+}
+
+.guide-steps :where(pre),
+.guide-callout :where(pre) {
+  @apply my-3 overflow-x-auto rounded-md bg-evergreen px-3.5 py-3 text-[0.8125rem] leading-relaxed text-sky;
+}
+
+.guide-steps :where(pre code),
+.guide-callout :where(pre code) {
+  @apply border-0 bg-transparent p-0 font-mono text-inherit;
+}
+
+.guide-prose :where(hr):not(:where(.not-prose *)) {
+  @apply my-10 border-line;
+}
+
+.guide-prose :where(img):not(:where(.not-prose *)) {
+  @apply my-6 h-auto max-w-full rounded-lg;
+}
+
+/* display:block lets wide tables scroll on their own instead of the page */
+.guide-prose :where(table):not(:where(.not-prose *)) {
+  @apply my-6 block w-full overflow-x-auto border-collapse text-sm;
+}
+
+.guide-prose :where(th):not(:where(.not-prose *)) {
+  @apply border-b border-line bg-evergreen-4 px-3 py-2.5 text-left font-semibold text-evergreen;
+}
+
+.guide-prose :where(td):not(:where(.not-prose *)) {
+  @apply border-b border-line px-3 py-2.5 align-top text-pencil-85;
+}
+
+/* Numbered steps used by <Steps> / <Step> */
+.guide-steps {
+  counter-reset: guide-step;
+}
+
+.guide-steps > li {
+  counter-increment: guide-step;
+}
+
+.guide-steps > li::before {
+  content: counter(guide-step);
+  @apply absolute left-0 top-0 flex size-7 items-center justify-center rounded-full bg-lake-12 font-sans text-[0.8125rem] font-semibold text-lake;
+}
+
+.guide-steps > li:not(:last-child)::after {
+  content: "";
+  @apply absolute bottom-[-1.25rem] left-[0.84rem] top-8 w-px bg-evergreen-10;
+}
+
+/* The site header is fixed over the top of the page; the shell starts below it and the sticky rails hold under it. */
+.guide-shell {
+  --guide-header-h: 84px;
+  padding-top: var(--guide-header-h);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-shell,
+  .guide-shell *,
+  .guide-shell *::before,
+  .guide-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+  .top,
+  .top * {
+    transition: none !important;
+  }
+}

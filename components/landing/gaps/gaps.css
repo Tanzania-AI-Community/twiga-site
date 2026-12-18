@@ -1,0 +1,31 @@
+/* The conditions page at /gaps: heading, one row per condition, the national figures, the WhatsApp button. */
+.gp{padding:calc(var(--s9) + 48px) var(--pad) var(--s6);max-width:1240px}
+.gp .gaps__t{max-width:12em}
+.gp .gaps__p{margin-top:var(--s4);max-width:30em}
+.gp__cta{padding:var(--s7) var(--pad) var(--s9)}
+
+.rows{padding:var(--s8) var(--pad);display:grid;gap:var(--s8)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s4);align-items:center}
+.row__photo{grid-column:1/8;aspect-ratio:4/3;border-radius:var(--r-card);overflow:hidden;background:var(--evergreen-10)}
+.row__photo picture,.row__photo video{width:100%;height:100%;object-fit:cover}
+.row__txt{grid-column:9/13}
+.row--flip .row__photo{grid-column:6/13;grid-row:1}
+.row--flip .row__txt{grid-column:1/5;grid-row:1}
+.row__p{margin-top:var(--s4)}
+
+.facts{background:var(--evergreen-4);padding:var(--s8) var(--pad)}
+.facts__t{max-width:20em}
+.facts__l{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);margin:var(--s6) 0 var(--s5)}
+.facts__l li{border-top:1px solid var(--line-strong);padding-top:var(--s4)}
+.facts__p{margin-top:var(--s3);max-width:16em}
+.facts__src{max-width:48em}
+
+@media (max-width:900px){
+  .row{grid-template-columns:1fr}
+  .row__photo,.row--flip .row__photo,.row__txt,.row--flip .row__txt{grid-column:1;grid-row:auto}
+  .row__txt{margin-top:var(--s4)}
+}
+@media (max-width:760px){
+  .facts__l{grid-template-columns:1fr}
+  .row__photo{aspect-ratio:4/5}
+}
