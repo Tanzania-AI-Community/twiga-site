@@ -41,43 +41,43 @@ interface UserDetailDialogProps {
 // Same soft pills as the user table, so the dialog reads as one system.
 const STATE_BADGES: Record<string, { pill: string; dot: string }> = {
   active: {
-    pill: "border-green-200 bg-green-50 text-green-700",
-    dot: "bg-green-500",
+    pill: "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest",
+    dot: "bg-twiga-forest",
   },
   approved: {
-    pill: "border-blue-200 bg-blue-50 text-blue-700",
-    dot: "bg-blue-500",
+    pill: "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest-mid",
+    dot: "bg-twiga-forest-mid",
   },
   onboarding: {
-    pill: "border-sky-200 bg-sky-50 text-sky-700",
-    dot: "bg-sky-500",
+    pill: "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest-mid",
+    dot: "bg-twiga-forest-mid",
   },
   blocked: {
-    pill: "border-red-200 bg-red-50 text-red-700",
-    dot: "bg-red-500",
+    pill: "border-twiga-text/55 bg-twiga-cream text-twiga-text",
+    dot: "bg-twiga-text",
   },
   rate_limited: {
-    pill: "border-yellow-200 bg-yellow-50 text-yellow-700",
-    dot: "bg-yellow-500",
+    pill: "border-twiga-text/55 bg-twiga-cream text-twiga-text",
+    dot: "bg-twiga-text",
   },
   inactive: {
-    pill: "border-gray-200 bg-gray-50 text-gray-600",
-    dot: "bg-gray-400",
+    pill: "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted",
+    dot: "bg-twiga-text-muted",
   },
   in_review: {
-    pill: "border-purple-200 bg-purple-50 text-purple-700",
-    dot: "bg-purple-500",
+    pill: "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest-mid",
+    dot: "bg-twiga-forest-mid",
   },
 };
 
 function StateBadge({ state }: { state: string }) {
   const badge = STATE_BADGES[state] ?? {
-    pill: "border-gray-200 bg-gray-50 text-gray-600",
-    dot: "bg-gray-400",
+    pill: "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted",
+    dot: "bg-twiga-text-muted",
   };
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${badge.pill}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium capitalize ${badge.pill}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${badge.dot}`} aria-hidden />
       {state.replace("_", " ")}
@@ -88,10 +88,10 @@ function StateBadge({ state }: { state: string }) {
 function RolePill({ role }: { role: string }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium capitalize ${
+      className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium capitalize ${
         role === "admin"
-          ? "border-purple-200 bg-purple-50 text-purple-700"
-          : "border-gray-200 bg-gray-50 text-gray-600"
+          ? "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest-mid"
+          : "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted"
       }`}
     >
       {role}
@@ -101,7 +101,7 @@ function RolePill({ role }: { role: string }) {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="pb-1 pt-4 text-[10px] font-bold uppercase tracking-wider text-muted-foreground first:pt-0">
+    <p className="pb-1 pt-4 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground first:pt-0">
       {children}
     </p>
   );
@@ -117,7 +117,7 @@ function Row({
   return (
     <div className="flex items-baseline justify-between gap-4 py-2">
       <span className="flex-none text-xs text-muted-foreground">{label}</span>
-      <span className="min-w-0 text-right text-sm text-slate-900">
+      <span className="min-w-0 text-right text-sm text-twiga-text">
         {children}
       </span>
     </div>
@@ -185,7 +185,7 @@ export function UserDetailDialog({
     <div>
       {/* Identity block */}
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-base font-semibold text-slate-900">
+        <h3 className="text-base font-semibold text-twiga-text">
           {user.name || "Unnamed user"}
         </h3>
         <StateBadge state={user.state} />
@@ -227,7 +227,7 @@ export function UserDetailDialog({
                     classes.map((className) => (
                       <span
                         key={className}
-                        className="rounded border bg-gray-50 px-1.5 py-px text-xs text-slate-700"
+                        className="rounded border bg-twiga-cream-mid px-1.5 py-px text-xs text-twiga-text"
                       >
                         {className}
                       </span>

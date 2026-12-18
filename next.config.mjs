@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       // The track chooser that used to sit at /guide is gone — both guides are

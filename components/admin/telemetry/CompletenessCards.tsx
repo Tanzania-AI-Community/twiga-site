@@ -28,7 +28,7 @@ function Stat({ label, value, sub }: { label: string; value: React.ReactNode; su
   return (
     <div className="min-w-0">
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</div>
-      <div className="text-xl font-bold leading-tight text-slate-900">{value}</div>
+      <div className="text-xl font-semibold leading-tight text-twiga-text">{value}</div>
       {sub && <div className="text-[11px] text-muted-foreground">{sub}</div>}
     </div>
   );
@@ -77,7 +77,7 @@ export async function StuckCard({ asOf, from = "" }: { asOf: string; from?: stri
             <tbody>
               {stuck.map((r) => (
                 <tr key={`${r.stoppedAt}-${r.accountState}`} className="border-b last:border-0">
-                  <td className={`${td} text-slate-900`}>{STAGE[r.stoppedAt] ?? r.stoppedAt}</td>
+                  <td className={`${td} text-twiga-text`}>{STAGE[r.stoppedAt] ?? r.stoppedAt}</td>
                   <td className={`${td} capitalize`}>{r.accountState.replace(/_/g, " ")}</td>
                   <td className={`${td} text-right`}>
                     <Ratio kept={r.teachers} of={total} min={1} />
@@ -87,7 +87,7 @@ export async function StuckCard({ asOf, from = "" }: { asOf: string; from?: stri
             </tbody>
           </table>
           <p className="mt-auto pt-3 text-[11.5px]">
-            <UnfinishedTeachersLink asOf={asOf} from={from} className="font-medium text-green-700">
+            <UnfinishedTeachersLink asOf={asOf} from={from} className="font-medium text-twiga-forest">
               {`Open the list of all ${total} to follow up`}
             </UnfinishedTeachersLink>
           </p>
@@ -128,8 +128,8 @@ export async function ChurnCard({ asOf, from = "" }: { asOf: string; from?: stri
           <tbody>
             {rows.map(({ label, r }) => (
               <tr key={label} className="border-b last:border-0">
-                <td className={`${td} text-slate-900`}>{label}</td>
-                <td className={`${td} text-right font-semibold text-slate-900`}>{r?.teachers ?? 0}</td>
+                <td className={`${td} text-twiga-text`}>{label}</td>
+                <td className={`${td} text-right font-semibold text-twiga-text`}>{r?.teachers ?? 0}</td>
                 <td className={`${td} text-right`}>
                   <Ratio kept={r?.cameBack ?? 0} of={r?.teachers ?? 0} min={1} />
                 </td>
@@ -165,21 +165,21 @@ export async function RegionsCard({ asOf, from = "" }: { asOf: string; from?: st
         <EmptyState title="No registrations in this range" hint="Regions appear once teachers register." />
       ) : (
         <div className="flex flex-col gap-2">
-          <div className="grid grid-cols-[120px_1fr_110px] gap-2.5 text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+          <div className="grid grid-cols-[120px_1fr_110px] gap-2.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
             <span>Region</span>
             <span>Teachers</span>
             <span className="text-right">Finished onboarding</span>
           </div>
           {top.map((r) => (
             <div key={r.region} className="grid grid-cols-[120px_1fr_110px] items-center gap-2.5">
-              <span className="truncate text-xs text-slate-900" title={r.region}>
+              <span className="truncate text-xs text-twiga-text" title={r.region}>
                 {r.region}
               </span>
               <div className="flex h-4 items-center gap-1.5">
-                <div className="h-full overflow-hidden rounded border bg-gray-50" style={{ width: `${(r.teachers / max) * 100}%`, minWidth: 4 }}>
-                  <div className="h-full bg-green-600" style={{ width: `${(r.finished / Math.max(r.teachers, 1)) * 100}%` }} />
+                <div className="h-full overflow-hidden rounded border bg-twiga-cream-mid" style={{ width: `${(r.teachers / max) * 100}%`, minWidth: 4 }}>
+                  <div className="h-full bg-twiga-forest" style={{ width: `${(r.finished / Math.max(r.teachers, 1)) * 100}%` }} />
                 </div>
-                <span className="text-xs font-semibold text-slate-900">{r.teachers}</span>
+                <span className="text-xs font-semibold text-twiga-text">{r.teachers}</span>
               </div>
               <span className="text-right text-xs">
                 <Ratio kept={r.finished} of={r.teachers} min={1} />
@@ -244,11 +244,11 @@ export async function UsageTimingCard({ asOf, from = "" }: { asOf: string; from?
       ) : (
         <div className="grid gap-4 md:grid-cols-[1fr_1.6fr]">
           <div>
-            <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">By weekday</div>
+            <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">By weekday</div>
             <MonthlyBars data={dayData} series={[{ key: "messages", name: "Messages", color: CHART_COLORS.primary }]} height={180} />
           </div>
           <div>
-            <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+            <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
               By hour · busiest {busiest?.label}
             </div>
             <MonthlyBars data={hourData} series={[{ key: "messages", name: "Messages", color: CHART_COLORS.primary }]} height={180} />
@@ -292,7 +292,7 @@ export async function ReplySpeedCard({ asOf, from = "" }: { asOf: string; from?:
               sub={`${r.noReplyLast} left without an answer`}
             />
           </div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+          <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
             Per month · {chartRangeLabel(from, asOf, tz)}
           </div>
           <MonthlyLines
@@ -336,9 +336,9 @@ export async function ErrorsCard({ asOf, from = "" }: { asOf: string; from?: str
             <tbody>
               {errors.map((e, i) => (
                 <tr key={`${e.tool}-${i}`} className="border-b last:border-0">
-                  <td className={`${td} whitespace-nowrap font-medium text-slate-900`}>{TOOL_LABELS[e.tool] ?? e.tool}</td>
-                  <td className={`${td} font-mono text-[11px] text-slate-600`}>{errorLabel(e.message)}</td>
-                  <td className={`${td} text-right font-semibold text-red-600`}>{e.count}</td>
+                  <td className={`${td} whitespace-nowrap font-medium text-twiga-text`}>{TOOL_LABELS[e.tool] ?? e.tool}</td>
+                  <td className={`${td} font-mono text-[11px] text-twiga-text-muted`}>{errorLabel(e.message)}</td>
+                  <td className={`${td} text-right font-semibold text-twiga-text`}>{e.count}</td>
                   <td className={`${td} whitespace-nowrap text-right text-muted-foreground`}>{dayLabel(e.firstSeen)}</td>
                   <td className={`${td} whitespace-nowrap text-right text-muted-foreground`}>{dayLabel(e.lastSeen)}</td>
                 </tr>
@@ -378,7 +378,7 @@ export async function ScienceDemandCard({ asOf, from = "" }: { asOf: string; fro
           <Stat label="Said they couldn't find it" value={d.askedMissing} sub={`${d.eitherOnboarded} of the ${d.either} are onboarded`} />
         </div>
         <div>
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+          <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-twiga-text-muted">
             Teachers per month · {chartRangeLabel(from, asOf, tz)}
           </div>
           {data.length === 0 ? (

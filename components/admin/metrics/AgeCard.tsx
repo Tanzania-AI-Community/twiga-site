@@ -19,7 +19,7 @@ export async function AgeCard() {
 
   return (
     <div className="group relative flex h-full flex-col bg-card p-4">
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-twiga-text">
         <User className="h-4 w-4" />
         Age distribution
       </h2>
@@ -29,7 +29,7 @@ export async function AgeCard() {
 
       {known === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-1 py-6 text-center">
-          <p className="text-sm font-medium text-slate-600">
+          <p className="text-sm font-medium text-twiga-text-muted">
             No birthdays shared yet
           </p>
           <p className="text-xs text-muted-foreground">
@@ -44,11 +44,11 @@ export async function AgeCard() {
               className="flex h-full flex-1 flex-col items-center justify-end gap-1"
               title={`${band.label}: ${band.count} teachers`}
             >
-              <span className="text-[11px] font-semibold text-slate-900">
+              <span className="text-[11px] font-semibold text-twiga-text">
                 {band.count}
               </span>
               <div
-                className="w-full max-w-9 rounded-t-md bg-green-600 transition-colors hover:bg-green-700"
+                className="w-full max-w-9 rounded-t-md bg-twiga-forest transition-colors hover:bg-twiga-forest"
                 style={{
                   height: `${Math.max((band.count / max) * 100, 2)}%`,
                 }}

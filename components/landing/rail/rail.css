@@ -1,0 +1,43 @@
+/* chapter rail */
+
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:2px;color:var(--evergreen);transition:color var(--d-slow) var(--ease)}
+html.tone-dark .rail{color:var(--sky)}
+.rail>a{display:grid;place-items:center;width:20px;height:18px}
+.rail i{display:block;width:4px;height:4px;background:currentColor;opacity:.35;transition:height .5s var(--ease),opacity var(--d-base)}
+.rail>a.on i{height:22px;width:2px;opacity:1}
+.rail>a:hover i{opacity:.9}
+.rail::before{content:"";position:absolute;top:-24px;bottom:-24px;right:-22px;width:64px}
+.rail__pop{position:absolute;right:calc(100% + 14px);top:50%;width:280px;padding:var(--s1) 0;background:var(--sky);color:var(--pencil);border-radius:var(--r-card);visibility:hidden;opacity:0;transform:translate(8px,-50%);transition:opacity .3s var(--ease),transform var(--d-base) var(--ease),visibility 0s .4s}
+.rail__pop::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:16px}
+.rail:hover .rail__pop{visibility:visible;opacity:1;transform:translate(0,-50%);transition:opacity .3s var(--ease),transform var(--d-base) var(--ease)}
+.rail__pop a{display:flex;gap:14px;padding:12px 20px;font:500 16px/1.3 var(--font);text-decoration:none;border-bottom:1px solid var(--line)}
+.rail__pop li:last-child a{border-bottom:0}
+.rail__pop a span{font:600 12px/1.6 var(--font);letter-spacing:.06em;color:var(--pencil-85)}
+.rail__pop a:hover,.rail__pop a.on{background:var(--evergreen-10)}
+.rail__pop a.on span{color:var(--evergreen)}
+html.js .rail{opacity:0;transition:opacity .6s,color var(--d-slow) var(--ease)}
+html.js.past-hero .rail{opacity:1}
+
+/* chapter rail: the same bubblegum drop as the conditions tracker, vertical. The dots stay even; the active chapter is an
+   acacia drop (b.rb) drawn by script that stretches toward the next chapter and springs onto it; it can be dragged */
+.rail>a.on i{height:4px;width:4px}
+.rb{position:absolute;left:50%;top:0;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--acacia);pointer-events:none;will-change:transform,width,height}
+.rail.drag,.rail.drag *{cursor:grabbing}
+/* rail panel: on hover (and while dragging) a panel appears behind the dots only, coloured like the navbar capsule:
+   sky over light sections, evergreen over dark ones */
+.rail{--cap:var(--sky)}
+html.tone-dark .rail{--cap:var(--evergreen)}
+.rail::after{content:"";position:absolute;left:-4px;right:-4px;top:-10px;bottom:-10px;z-index:-1;border-radius:var(--r-card);background:var(--cap);opacity:0;transition:opacity var(--d-base) var(--ease),background-color var(--d-slow) var(--ease);pointer-events:none}
+.rail:hover::after,.rail.drag::after,.rail:focus-within::after{opacity:1}
+/* rail dots: round, and driven by the drop's script (it sets their scale and opacity every frame) */
+.rail i{border-radius:50%;transition:none;will-change:transform,opacity}
+.rb{will-change:transform}
+.rail i,.rail>a.on i{width:5px;height:5px;border-radius:50%}   /* dots are circles */
+/* rail v2: the dots themselves are the indicator (script sets size, offset and colour every frame); no separate drop */
+.rb{display:none}
+.rail i,.rail>a.on i{border-radius:999px;transition:none;will-change:transform,width,height}
+.rail i{position:relative}
+.rail i::after{content:"";position:absolute;left:50%;top:var(--ht,auto);bottom:var(--hb,auto);width:calc(100% + var(--h,0px));height:calc(100% * 0 + var(--h,0px) + 4px);transform:translateX(-50%);border-radius:50%;background:inherit;opacity:min(1,calc(var(--h,0px) / 1px))}
+.rail i::after{display:none}
+
+@media (max-width:900px){.rail{display:none}}

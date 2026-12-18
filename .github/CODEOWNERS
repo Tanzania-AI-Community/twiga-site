@@ -1,0 +1,20 @@
+# Who reviews each area. Replace OWNER with a GitHub user or a Tanzania-AI-Community team,
+# then remove the leading "# " from the line. Until then no reviews are requested automatically.
+
+# Landing page
+# /components/landing/ OWNER
+# /content/landing/ OWNER
+# /styles/landing/ OWNER
+# /public/landing/ OWNER
+# /app/(landing)/ OWNER
+# /app/(landing-sw)/ OWNER
+
+# Guide
+# /app/(guide)/ OWNER
+# /components/guide/ OWNER
+# /lib/guide/ OWNER
+
+# Admin
+# /app/(site)/admin/ OWNER
+# /components/admin/ OWNER
+# /db/ OWNER

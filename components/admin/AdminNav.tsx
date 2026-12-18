@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Activity, LayoutDashboard, LogOut, Users } from "lucide-react";
+import { Activity, LayoutDashboard, LogOut } from "lucide-react";
 
 import { adminLogout } from "@/lib/actions";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { FilterPopover } from "@/components/admin/FilterPopover";
+import { DateRangeFilter } from "@/components/admin/telemetry/DateRangeFilter";
 import { TimeZoneSelect } from "@/components/admin/TimeZoneSelect";
 
 type AdminPage = "dashboard" | "telemetry";
@@ -14,52 +14,59 @@ const PAGES: { key: AdminPage; href: string; label: string; icon: typeof Activit
   { key: "telemetry", href: "/admin/telemetry", label: "Telemetry", icon: Activity },
 ];
 
+const dockItem =
+  "inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-twiga-cream/70 transition-colors hover:bg-twiga-cream/10 hover:text-twiga-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-twiga-cream";
+
 /**
- * Slim sticky admin nav: brand and page links on the left, grouped actions on
- * the right. Filters live behind a popover and only apply to the dashboard;
- * the time zone picker applies to every admin page.
+ * Floating admin dock pinned at the bottom centre: page switch, time zone, the
+ * page's filters (dashboard filters or the telemetry date range) and sign out. The pages run edge to edge behind it.
  */
-export function AdminNav({ active = "dashboard" }: { active?: AdminPage }) {
+export function AdminNav({
+  active = "dashboard",
+  range,
+}: {
+  active?: AdminPage;
+  /** Telemetry only: the page's ?from= and ?to= days. */
+  range?: { from: string; to: string };
+}) {
   return (
-    <header className="sticky top-0 z-30 border-b border-green-100 bg-white">
-      <div className="container mx-auto flex items-center gap-3 px-4 py-2.5">
-        <div className="flex items-center gap-2.5">
-          <div className="grid h-8 w-8 flex-none place-items-center rounded-full bg-green-100">
-            <Users className="h-4 w-4 text-green-600" />
-          </div>
-          <h1 className="whitespace-nowrap text-lg font-bold text-green-700 max-sm:hidden">
-            Twiga Admin
-          </h1>
-        </div>
-        <nav className="ml-1 flex items-center gap-1 sm:ml-3" aria-label="Admin pages">
-          {PAGES.map(({ key, href, label, icon: Icon }) => (
-            <Link
-              key={key}
-              href={href}
-              aria-current={active === key ? "page" : undefined}
-              className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition-colors",
-                active === key
-                  ? "bg-green-100 text-green-800"
-                  : "text-slate-600 hover:bg-green-50 hover:text-green-700"
-              )}
-            >
-              <Icon className="h-4 w-4" />
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <TimeZoneSelect />
-          {active === "dashboard" && <FilterPopover />}
-          <form action={adminLogout}>
-            <Button variant="outline" className="gap-2 rounded-md">
-              <LogOut className="h-4 w-4" />
-              <span className="max-sm:hidden">Sign Out</span>
-            </Button>
-          </form>
-        </div>
+    <nav
+      aria-label="Admin"
+      className="fixed inset-x-0 bottom-4 z-30 flex justify-center px-4 sm:bottom-6"
+    >
+      <div className="flex max-w-full items-center gap-1 rounded-full bg-twiga-forest p-1.5">
+        {PAGES.map(({ key, href, label, icon: Icon }) => (
+          <Link
+            key={key}
+            href={href}
+            aria-current={active === key ? "page" : undefined}
+            className={cn(dockItem, active === key && "bg-twiga-cream/15 text-twiga-cream")}
+          >
+            <Icon className="h-4 w-4 flex-none" />
+            <span className="max-sm:sr-only">{label}</span>
+          </Link>
+        ))}
+        <span aria-hidden className="mx-1 h-5 w-px flex-none bg-twiga-cream/20" />
+        <TimeZoneSelect triggerClassName={dockItem} />
+        {active === "dashboard" && (
+          <>
+            <FilterPopover triggerClassName={dockItem} />
+            <span aria-hidden className="mx-1 h-5 w-px flex-none bg-twiga-cream/20" />
+          </>
+        )}
+        {active === "telemetry" && range && (
+          <>
+            <DateRangeFilter from={range.from} to={range.to} triggerClassName={dockItem} />
+            <span aria-hidden className="mx-1 h-5 w-px flex-none bg-twiga-cream/20" />
+          </>
+        )}
+        <form action={adminLogout}>
+          <button type="submit" className={dockItem} title="Sign out">
+            <LogOut className="h-4 w-4 flex-none" />
+            <span className="sr-only">Sign out</span>
+          </button>
+        </form>
       </div>
-    </header>
+    </nav>
   );
 }
