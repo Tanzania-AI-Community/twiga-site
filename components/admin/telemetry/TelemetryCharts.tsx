@@ -22,12 +22,12 @@ import { cn } from "@/lib/utils";
 // Same chart styling as the dashboard's registrations chart.
 const tooltipStyle: React.CSSProperties = {
   borderRadius: 6,
-  border: "1px solid #e4ebe0",
+  border: "1px solid #d8dcde",
   fontSize: 12,
   boxShadow: "0 4px 12px rgb(0 0 0 / 0.08)",
 };
 // Chart chrome (axes, grid, tooltip text), same as the dashboard charts.
-const INK = { strong: "#0f172a", body: "#334155", muted: "#475569", axis: "#8a988e", grid: "#eef2ec" } as const;
+const INK = { strong: "#0a261c", body: "#2b2d2f", muted: "#494c4e", axis: "#494c4e", grid: "#dde3e5" } as const;
 const axisTick = { fontSize: 11, fill: INK.axis } as const;
 const legendStyle: React.CSSProperties = { fontSize: 11, paddingTop: 4 };
 
@@ -146,7 +146,7 @@ export function ToolTrend({
             onClick={() => setTool(t.key)}
             className={cn(
               "h-7 rounded-md px-2.5 text-xs",
-              tool === t.key && "border-green-600 bg-green-600 text-white hover:bg-green-700 hover:text-white"
+              tool === t.key && "border-twiga-forest bg-twiga-forest text-twiga-cream hover:bg-twiga-forest hover:text-twiga-cream"
             )}
           >
             {t.label}
@@ -196,7 +196,7 @@ export function RegistrationsWithFollowUp({
         Click a month to see who didn&apos;t finish, or{" "}
         <button
           type="button"
-          className="font-medium text-green-700 underline decoration-dotted underline-offset-2 hover:decoration-solid"
+          className="font-medium text-twiga-forest underline decoration-dotted underline-offset-2 hover:decoration-solid"
           onClick={() => {
             setMonth(null);
             setOpen(true);

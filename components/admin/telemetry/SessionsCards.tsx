@@ -25,42 +25,42 @@ export async function SessionStrip({ asOf, from = "" }: { asOf: string; from?: s
       label: "Sessions",
       value: String(s.sessions),
       sub: `${s.sessions30} in the last 30 days`,
-      icon: <MessagesSquare className="h-4 w-4 flex-none text-blue-500" />,
+      icon: <MessagesSquare className="h-4 w-4 flex-none text-twiga-forest-mid" />,
       infoKey: "tel_sessions",
     },
     {
       label: "Teachers with a session",
       value: String(s.teachers),
       sub: `${s.teachers30} in the last 30 days`,
-      icon: <Users className="h-4 w-4 flex-none text-blue-500" />,
+      icon: <Users className="h-4 w-4 flex-none text-twiga-forest-mid" />,
       infoKey: "tel_sessions",
     },
     {
       label: "Typical length",
       value: duration(s.medianMin),
       sub: `median · last 30d ${duration(s.medianMin30)}`,
-      icon: <Timer className="h-4 w-4 flex-none text-green-500" />,
+      icon: <Timer className="h-4 w-4 flex-none text-twiga-forest" />,
       infoKey: "tel_session_length",
     },
     {
       label: "Long sessions",
       value: duration(s.p90Min),
       sub: `1 in 10 last longer · max ${duration(s.maxMin)}`,
-      icon: <Hourglass className="h-4 w-4 flex-none text-green-500" />,
+      icon: <Hourglass className="h-4 w-4 flex-none text-twiga-forest" />,
       infoKey: "tel_session_length",
     },
     {
       label: "Messages per session",
       value: s.avgMessages.toFixed(1),
       sub: "teacher messages, on average",
-      icon: <Clock className="h-4 w-4 flex-none text-green-500" />,
+      icon: <Clock className="h-4 w-4 flex-none text-twiga-forest" />,
       infoKey: "tel_sessions",
     },
     {
       label: "Used a textbook tool",
       value: `${s.withTools} of ${s.sessions}`,
       sub: `last 30d: ${s.withTools30} of ${s.sessions30}${pct(s.withTools30, s.sessions30)}`,
-      icon: <Wrench className="h-4 w-4 flex-none text-purple-500" />,
+      icon: <Wrench className="h-4 w-4 flex-none text-twiga-forest-mid" />,
       infoKey: "tel_session_activity",
     },
     {
@@ -78,8 +78,8 @@ export async function SessionStrip({ asOf, from = "" }: { asOf: string; from?: s
         <div key={t.label} className="group relative flex gap-2.5 bg-card px-3.5 py-3">
           <div className="pt-0.5">{t.icon}</div>
           <div className="min-w-0">
-            <div className="truncate text-xs font-medium text-slate-600">{t.label}</div>
-            <div className="text-xl font-bold leading-tight whitespace-nowrap text-slate-900">{t.value}</div>
+            <div className="truncate text-xs font-medium text-twiga-text-muted">{t.label}</div>
+            <div className="text-xl font-bold leading-tight whitespace-nowrap text-twiga-text">{t.value}</div>
             <div className="truncate text-[11px] text-muted-foreground">{t.sub}</div>
           </div>
           <MetricInfo infoKey={t.infoKey} />
@@ -104,14 +104,14 @@ function HBars({
       </div>
       {rows.map((r) => (
         <div key={r.label} className="grid grid-cols-[170px_1fr_120px] items-center gap-2.5">
-          <span className="truncate text-xs text-slate-900" title={r.note}>
+          <span className="truncate text-xs text-twiga-text" title={r.note}>
             {r.label}
           </span>
-          <div className="h-4 overflow-hidden rounded border bg-gray-50">
-            <div className="h-full rounded-r bg-green-600" style={{ width: `${(r.value / max) * 100}%` }} />
+          <div className="h-4 overflow-hidden rounded border bg-twiga-cream-mid">
+            <div className="h-full rounded-r bg-twiga-forest" style={{ width: `${(r.value / max) * 100}%` }} />
           </div>
           <span className="text-right text-xs">
-            <span className="font-semibold text-slate-900">{r.value}</span>
+            <span className="font-semibold text-twiga-text">{r.value}</span>
             <span className="text-muted-foreground"> · {r.recent}</span>
           </span>
         </div>

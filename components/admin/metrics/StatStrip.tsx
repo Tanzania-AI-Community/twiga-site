@@ -26,30 +26,30 @@ const TILES: Tile[] = [
   {
     key: "total",
     label: "Total Users",
-    numberClass: "text-slate-900",
+    numberClass: "text-twiga-text",
     infoKey: "stat_total",
-    icon: <Users className="h-4 w-4 flex-none text-blue-500" />,
+    icon: <Users className="h-4 w-4 flex-none text-twiga-forest-mid" />,
   },
   {
     key: "active",
     label: "Active",
-    numberClass: "text-green-600",
+    numberClass: "text-twiga-forest",
     infoKey: "stat_active",
-    icon: <Check className="h-4 w-4 flex-none text-green-500" />,
+    icon: <Check className="h-4 w-4 flex-none text-twiga-forest" />,
   },
   {
     key: "onboarding",
     label: "Onboarding",
-    numberClass: "text-blue-600",
+    numberClass: "text-twiga-forest-mid",
     infoKey: "stat_onboarding",
-    icon: <Clock className="h-4 w-4 flex-none text-blue-500" />,
+    icon: <Clock className="h-4 w-4 flex-none text-twiga-forest-mid" />,
   },
   {
     key: "approved",
     label: "Approved",
-    numberClass: "text-blue-600",
+    numberClass: "text-twiga-forest-mid",
     infoKey: "stat_approved",
-    icon: <Check className="h-4 w-4 flex-none text-blue-500" />,
+    icon: <Check className="h-4 w-4 flex-none text-twiga-forest-mid" />,
   },
   {
     key: "blocked",
@@ -61,23 +61,23 @@ const TILES: Tile[] = [
   {
     key: "rate_limited",
     label: "Rate Limited",
-    numberClass: "text-yellow-600",
+    numberClass: "text-twiga-text",
     infoKey: "stat_rate_limited",
-    icon: <AlertTriangle className="h-4 w-4 flex-none text-yellow-500" />,
+    icon: <AlertTriangle className="h-4 w-4 flex-none text-twiga-text" />,
   },
   {
     key: "inactive",
     label: "Inactive",
-    numberClass: "text-gray-500",
+    numberClass: "text-twiga-text-muted",
     infoKey: "stat_inactive",
-    icon: <UserMinus className="h-4 w-4 flex-none text-gray-400" />,
+    icon: <UserMinus className="h-4 w-4 flex-none text-twiga-text-muted" />,
   },
   {
     key: "in_review",
     label: "In Review",
-    numberClass: "text-purple-600",
+    numberClass: "text-twiga-forest-mid",
     infoKey: "stat_in_review",
-    icon: <Eye className="h-4 w-4 flex-none text-purple-500" />,
+    icon: <Eye className="h-4 w-4 flex-none text-twiga-forest-mid" />,
   },
 ];
 
@@ -100,7 +100,7 @@ export async function StatStrip() {
         >
           {tile.icon}
           <div className="min-w-0">
-            <div className="truncate text-xs font-medium text-slate-600">
+            <div className="truncate text-xs font-medium text-twiga-text-muted">
               {tile.label}
             </div>
             <div className={`text-lg font-bold leading-tight ${tile.numberClass}`}>

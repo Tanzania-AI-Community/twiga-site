@@ -32,11 +32,11 @@ export function TimeZoneSelect() {
   }
 
   return (
-    <label className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input bg-white px-2 text-sm text-slate-700">
+    <label className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input bg-twiga-cream px-2 text-sm text-twiga-text">
       {pending ? (
-        <Loader2 className="h-4 w-4 flex-none animate-spin text-green-600" />
+        <Loader2 className="h-4 w-4 flex-none animate-spin text-twiga-forest" />
       ) : (
-        <Globe2 className="h-4 w-4 flex-none text-green-600" />
+        <Globe2 className="h-4 w-4 flex-none text-twiga-forest" />
       )}
       <span className="sr-only">Report time zone</span>
       <select

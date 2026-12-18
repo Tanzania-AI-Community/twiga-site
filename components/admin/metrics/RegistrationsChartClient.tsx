@@ -34,8 +34,8 @@ import type { MetricInfoKey } from "@/lib/metric-info";
 
 type Mode = "bars" | "line" | "cumulative";
 
-const GREEN = "#16a34a";
-const GREEN_DARK = "#15803d";
+const LAKE = "#24527a";
+const EVERGREEN = "#0a261c";
 
 function ToggleButton({
   active,
@@ -56,7 +56,7 @@ function ToggleButton({
       className={cn(
         "h-8 gap-1.5 rounded-md px-3 text-xs",
         active &&
-          "border-green-600 bg-green-600 text-white hover:bg-green-700 hover:text-white"
+          "border-twiga-forest bg-twiga-forest text-twiga-cream hover:bg-twiga-forest hover:text-twiga-cream"
       )}
     >
       {children}
@@ -66,12 +66,12 @@ function ToggleButton({
 
 const tooltipStyle: React.CSSProperties = {
   borderRadius: 6,
-  border: "1px solid #e4ebe0",
+  border: "1px solid #d8dcde",
   fontSize: 12,
   boxShadow: "0 4px 12px rgb(0 0 0 / 0.08)",
 };
 
-const axisTick = { fontSize: 11, fill: "#8a988e" } as const;
+const axisTick = { fontSize: 11, fill: "#494c4e" } as const;
 
 /**
  * Interactive registrations chart: Day/Week/Month granularity and
@@ -115,7 +115,7 @@ export function RegistrationsChartClient({
     <div className="group relative flex flex-col rounded-md border bg-card p-4 shadow-xs">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-[15px] font-semibold text-slate-900">
+          <h2 className="flex items-center gap-2 text-[15px] font-semibold text-twiga-text">
             <BarChart3 className="h-4 w-4" />
             {title}
           </h2>
@@ -156,8 +156,8 @@ export function RegistrationsChartClient({
       <div className="h-[240px]">
         {!hasData ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-            <CalendarX2 className="h-8 w-8 text-slate-300" />
-            <p className="text-sm font-medium text-slate-600">
+            <CalendarX2 className="h-8 w-8 text-twiga-text-muted" />
+            <p className="text-sm font-medium text-twiga-text-muted">
               {emptyTitle}
             </p>
             <p className="text-xs text-muted-foreground">{emptyHint}</p>
@@ -166,7 +166,7 @@ export function RegistrationsChartClient({
           <ResponsiveContainer width="100%" height="100%">
             {mode === "bars" ? (
               <BarChart data={data} margin={{ top: 4, right: 4, left: -18, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#eef2ec" />
+                <CartesianGrid vertical={false} stroke="#dde3e5" />
                 <XAxis
                   dataKey="label"
                   tickLine={false}
@@ -177,11 +177,11 @@ export function RegistrationsChartClient({
                 />
                 <YAxis tickLine={false} axisLine={false} tick={axisTick} allowDecimals={false} />
                 <Tooltip cursor={{ fill: "rgba(22,163,74,0.06)" }} contentStyle={tooltipStyle} />
-                <Bar dataKey="count" name={seriesName} fill={GREEN} radius={[3, 3, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="count" name={seriesName} fill={LAKE} radius={[3, 3, 0, 0]} maxBarSize={36} />
               </BarChart>
             ) : mode === "line" ? (
               <LineChart data={data} margin={{ top: 4, right: 4, left: -18, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#eef2ec" />
+                <CartesianGrid vertical={false} stroke="#dde3e5" />
                 <XAxis
                   dataKey="label"
                   tickLine={false}
@@ -196,15 +196,15 @@ export function RegistrationsChartClient({
                   type="monotone"
                   dataKey="count"
                   name={seriesName}
-                  stroke={GREEN}
+                  stroke={LAKE}
                   strokeWidth={2.5}
-                  dot={{ r: 2.5, fill: GREEN_DARK, strokeWidth: 0 }}
+                  dot={{ r: 2.5, fill: EVERGREEN, strokeWidth: 0 }}
                   activeDot={{ r: 4 }}
                 />
               </LineChart>
             ) : (
               <AreaChart data={data} margin={{ top: 4, right: 4, left: -18, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#eef2ec" />
+                <CartesianGrid vertical={false} stroke="#dde3e5" />
                 <XAxis
                   dataKey="label"
                   tickLine={false}
@@ -219,9 +219,9 @@ export function RegistrationsChartClient({
                   type="monotone"
                   dataKey="cumulative"
                   name="Total"
-                  stroke={GREEN}
+                  stroke={LAKE}
                   strokeWidth={2.5}
-                  fill={GREEN}
+                  fill={LAKE}
                   fillOpacity={0.1}
                 />
               </AreaChart>

@@ -102,7 +102,7 @@ export default function GuideShell({ children }: { children: ReactNode }) {
           {/* The video sits flush at the top of <main> and spans its full
               width; the document proper starts below it, in the reading
               column. */}
-          <main className="min-w-0 flex-1 border-line bg-white xl:border-r">
+          <main className="min-w-0 flex-1 border-line bg-sky xl:border-r">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}

@@ -5,29 +5,27 @@
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  --color-twiga-cream: #faf8f3;
-  --color-twiga-cream-mid: #f2ede3;
-  --color-twiga-cream-dark: #e8e0d2;
-  --color-twiga-forest: #1a3d2b;
-  --color-twiga-forest-mid: #2d6a4f;
-  --color-twiga-forest-light: #4a9b72;
-  --color-twiga-forest-pale: #eaf4ee;
-  --color-twiga-forest-line: #bfe3cd;
-  /* The accent is the red from the Twiga logo mark. `red` is the mark itself,
-     used for solid shapes; `red-dark` is the text tone, since the mark only
-     reaches 4.2:1 on cream and small text needs 4.5:1. */
-  --color-twiga-red: #d6431e;
-  --color-twiga-red-dark: #b3371a;
-  --color-twiga-red-light: #ef7f5c;
-  --color-twiga-red-pale: #fdefea;
-  --color-twiga-red-line: #f3c9bb;
-  --color-twiga-text: #1c1a17;
-  --color-twiga-text-muted: #7a7568;
-  --color-twiga-text-light: #a8a296;
+  /* Brand guide v1: evergreen, pencil, sky, lake and the acacia accent, with strengths of them; no other colours. */
+  --color-twiga-cream: #f4f8fb;
+  --color-twiga-cream-mid: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --color-twiga-cream-dark: color-mix(in srgb, #0a261c 10%, #f4f8fb);
+  --color-twiga-forest: #0a261c;
+  --color-twiga-forest-mid: #24527a;
+  --color-twiga-forest-light: #24527a;
+  --color-twiga-forest-pale: color-mix(in srgb, #24527a 12%, #f4f8fb);
+  --color-twiga-forest-line: color-mix(in srgb, #24527a 30%, #f4f8fb);
+  --color-twiga-red: #f2b33d;
+  --color-twiga-red-dark: #24527a;
+  --color-twiga-red-light: #f2b33d;
+  --color-twiga-red-pale: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --color-twiga-red-line: color-mix(in srgb, #2b2d2f 14%, #f4f8fb);
+  --color-twiga-text: #2b2d2f;
+  --color-twiga-text-muted: color-mix(in srgb, #2b2d2f 85%, #f4f8fb);
+  --color-twiga-text-light: color-mix(in srgb, #2b2d2f 85%, #f4f8fb);
   --color-twiga-wa: #25d366;
   --color-twiga-wa-dark: #128c7e;
   --color-twiga-wa-bubble: #dcf8c6;
-  --color-twiga-footer: #1c1a17;
+  --color-twiga-footer: #0a261c;
   --animate-twiga-fade-up: twiga-fade-up 0.6s ease both;
   --animate-twiga-bounce-dot: twiga-bounce-dot 1.2s infinite;
 }
@@ -57,39 +55,39 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #f4f8fb;
+  --foreground: #2b2d2f;
+  --card: #f4f8fb;
+  --card-foreground: #2b2d2f;
+  --popover: #f4f8fb;
+  --popover-foreground: #2b2d2f;
+  --primary: #0a261c;
+  --primary-foreground: #f4f8fb;
+  --secondary: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --secondary-foreground: #0a261c;
+  --muted: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --muted-foreground: color-mix(in srgb, #2b2d2f 85%, #f4f8fb);
+  --accent: color-mix(in srgb, #24527a 12%, #f4f8fb);
+  --accent-foreground: #0a261c;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --border: color-mix(in srgb, #2b2d2f 14%, transparent);
+  --input: color-mix(in srgb, #2b2d2f 55%, transparent);
+  --ring: #24527a;
+  --chart-1: #0a261c;
+  --chart-2: #24527a;
+  --chart-3: #f2b33d;
+  --chart-4: color-mix(in srgb, #0a261c 55%, #f4f8fb);
+  --chart-5: color-mix(in srgb, #24527a 55%, #f4f8fb);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --sidebar-foreground: #2b2d2f;
+  --sidebar-primary: #0a261c;
+  --sidebar-primary-foreground: #f4f8fb;
+  --sidebar-accent: color-mix(in srgb, #24527a 12%, #f4f8fb);
+  --sidebar-accent-foreground: #0a261c;
+  --sidebar-border: color-mix(in srgb, #2b2d2f 14%, transparent);
+  --sidebar-ring: #24527a;
 }
 
 .dark {

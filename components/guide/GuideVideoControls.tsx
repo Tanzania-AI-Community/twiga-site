@@ -141,7 +141,7 @@ export default function GuideVideoControls({
               title={chapter.title}
               style={{ width: `${(span / video.durationInFrames) * 100}%` }}
               className={cn(
-                "h-[6px] overflow-hidden rounded-full bg-white/35 transition-[height] duration-150 group-hover/track:h-[9px] group-focus-visible/track:h-[9px]",
+                "h-[6px] overflow-hidden rounded-full bg-sky/35 transition-[height] duration-150 group-hover/track:h-[9px] group-focus-visible/track:h-[9px]",
                 !isLast && "border-r-4 border-transparent bg-clip-padding",
               )}
             >
@@ -180,9 +180,9 @@ export default function GuideVideoControls({
           )}
         </ControlButton>
 
-        <span className="ml-1.5 text-xs font-medium tabular-nums text-white/90">
+        <span className="ml-1.5 text-xs font-medium tabular-nums text-sky/90">
           <span ref={timeRef}>{formatFrames(0, video.fps)}</span>
-          <span className="text-white/50">
+          <span className="text-sky/50">
             {" / "}
             {formatFrames(video.durationInFrames, video.fps)}
           </span>
@@ -220,7 +220,7 @@ function ControlButton({
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="flex size-8 items-center justify-center rounded-md text-white transition-colors hover:bg-white/15 focus-visible:bg-white/15 focus-visible:outline-none"
+      className="flex size-8 items-center justify-center rounded-md text-sky transition-colors hover:bg-sky/15 focus-visible:bg-sky/15 focus-visible:outline-none"
     >
       {children}
     </button>

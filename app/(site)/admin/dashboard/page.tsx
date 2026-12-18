@@ -41,7 +41,7 @@ export default async function AdminDashboard({
   adminDashboardSearchParamsCache.parse(await searchParams);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-twiga-forest-pale to-twiga-cream">
       <AdminNav />
 
       <div className="container mx-auto flex flex-col gap-4 px-4 py-6">

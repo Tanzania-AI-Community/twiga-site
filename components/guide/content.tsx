@@ -134,7 +134,7 @@ export function GuideCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-md border border-line bg-white px-4 py-4 transition-all hover:-translate-y-px hover:border-lake hover:bg-lake-12/40"
+      className="group flex flex-col rounded-md border border-line bg-sky px-4 py-4 transition-all hover:-translate-y-px hover:border-lake hover:bg-lake-12/40"
     >
       <span className="flex items-center gap-1.5 font-sans text-[0.95rem] font-semibold tracking-tight text-evergreen">
         {title}

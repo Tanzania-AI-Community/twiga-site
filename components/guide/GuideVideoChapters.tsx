@@ -63,7 +63,7 @@ function Heading({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        "mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-pencil-60",
+        "mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-pencil-85",
         className,
       )}
     >
@@ -136,7 +136,7 @@ function ChapterRail({
               <span
                 className={cn(
                   "block text-[0.6875rem] font-semibold tabular-nums tracking-wide",
-                  isActive ? "text-lake" : "text-pencil-60",
+                  isActive ? "text-lake" : "text-pencil-85",
                 )}
               >
                 {formatFrames(chapter.from, video.fps)}
@@ -278,7 +278,7 @@ function ChapterWheel({
                 <span
                   className={cn(
                     "block text-[0.6875rem] font-semibold tabular-nums tracking-wide",
-                    isActive ? "text-lake" : "text-pencil-60",
+                    isActive ? "text-lake" : "text-pencil-85",
                   )}
                 >
                   {formatFrames(chapter.from, video.fps)}

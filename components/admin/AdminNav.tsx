@@ -21,13 +21,13 @@ const PAGES: { key: AdminPage; href: string; label: string; icon: typeof Activit
  */
 export function AdminNav({ active = "dashboard" }: { active?: AdminPage }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-green-100 bg-white">
+    <header className="sticky top-0 z-30 border-b border-twiga-forest-line bg-twiga-cream">
       <div className="container mx-auto flex items-center gap-3 px-4 py-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="grid h-8 w-8 flex-none place-items-center rounded-full bg-green-100">
-            <Users className="h-4 w-4 text-green-600" />
+          <div className="grid h-8 w-8 flex-none place-items-center rounded-full bg-twiga-forest-pale">
+            <Users className="h-4 w-4 text-twiga-forest" />
           </div>
-          <h1 className="whitespace-nowrap text-lg font-bold text-green-700 max-sm:hidden">
+          <h1 className="whitespace-nowrap text-lg font-bold text-twiga-forest max-sm:hidden">
             Twiga Admin
           </h1>
         </div>
@@ -40,8 +40,8 @@ export function AdminNav({ active = "dashboard" }: { active?: AdminPage }) {
               className={cn(
                 "inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition-colors",
                 active === key
-                  ? "bg-green-100 text-green-800"
-                  : "text-slate-600 hover:bg-green-50 hover:text-green-700"
+                  ? "bg-twiga-forest-pale text-twiga-forest"
+                  : "text-twiga-text-muted hover:bg-twiga-forest-pale hover:text-twiga-forest"
               )}
             >
               <Icon className="h-4 w-4" />

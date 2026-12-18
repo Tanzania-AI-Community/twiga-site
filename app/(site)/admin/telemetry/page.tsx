@@ -64,9 +64,9 @@ function SectionTitle({
 }) {
   return (
     <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <h2 className="text-sm font-bold uppercase tracking-wider text-green-700">{children}</h2>
+      <h2 className="text-sm font-bold uppercase tracking-wider text-twiga-forest">{children}</h2>
       <p className="text-xs text-muted-foreground">{hint}</p>
-      <span className="rounded-full border border-green-200 bg-white px-2 py-px text-[11px] text-green-800">{range}</span>
+      <span className="rounded-full border border-twiga-forest-line bg-twiga-cream px-2 py-px text-[11px] text-twiga-forest">{range}</span>
     </div>
   );
 }
@@ -106,13 +106,13 @@ export default async function TelemetryPage({
   const range = rangeLabel(from, asOf, tz);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-twiga-forest-pale to-twiga-cream">
       <AdminNav active="telemetry" />
 
       <div className="container mx-auto flex flex-col gap-4 px-4 py-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h1 className="text-xl font-bold text-slate-900">Telemetry</h1>
+            <h1 className="text-xl font-bold text-twiga-text">Telemetry</h1>
             <p className="text-xs text-muted-foreground">
               Real teachers only: excluded accounts (tests, the Twiga team, partners)
               {env.TELEMETRY_PHONE_PREFIX ? ` and numbers not starting +${env.TELEMETRY_PHONE_PREFIX}` : ""} are left out.
@@ -124,10 +124,10 @@ export default async function TelemetryPage({
           </span>
         </div>
 
-        <div className="sticky top-[53px] z-20 -mx-4 border-y border-green-100 bg-white/95 px-4 py-2 backdrop-blur">
+        <div className="sticky top-[53px] z-20 -mx-4 border-y border-twiga-forest-line bg-twiga-cream/95 px-4 py-2 backdrop-blur">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <DateRangeFilter from={fromDay} to={toDay} />
-            <span className="text-xs font-medium text-slate-700">Showing: {capitalize(range)}</span>
+            <span className="text-xs font-medium text-twiga-text">Showing: {capitalize(range)}</span>
           </div>
         </div>
 

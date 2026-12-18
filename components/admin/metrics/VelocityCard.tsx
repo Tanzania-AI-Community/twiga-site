@@ -7,7 +7,7 @@ import { MetricInfo } from "@/components/admin/MetricInfo";
 
 function SourceChip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded border bg-gray-50 px-1.5 py-px font-mono text-[10px] font-medium normal-case tracking-normal text-muted-foreground">
+    <span className="rounded border bg-twiga-cream-mid px-1.5 py-px font-mono text-[10px] font-medium normal-case tracking-normal text-muted-foreground">
       {children}
     </span>
   );
@@ -21,7 +21,7 @@ function SectionLabel({
   chip: React.ReactNode;
 }) {
   return (
-    <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+    <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-twiga-text-muted">
       {children}
       {chip}
     </div>
@@ -34,7 +34,7 @@ function Stat({ cap, children }: { cap: string; children: React.ReactNode }) {
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
         {cap}
       </div>
-      <div className="text-2xl font-bold leading-tight text-slate-900">
+      <div className="text-2xl font-bold leading-tight text-twiga-text">
         {children}
       </div>
     </div>
@@ -63,7 +63,7 @@ export async function VelocityCard() {
 
   return (
     <div className="group relative flex h-full flex-col bg-card p-4">
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-twiga-text">
         <Clock className="h-4 w-4" />
         Velocity
       </h2>
@@ -94,7 +94,7 @@ export async function VelocityCard() {
             ) : (
               <span
                 className={`inline-flex items-center gap-0.5 text-base font-bold ${
-                  paceUp ? "text-green-600" : "text-red-600"
+                  paceUp ? "text-twiga-forest" : "text-red-600"
                 }`}
               >
                 <PaceArrow className="h-4 w-4" />
@@ -124,7 +124,7 @@ export async function VelocityCard() {
       )}
 
       <p className="mt-auto pt-3 text-[11px] leading-snug text-muted-foreground">
-        <span className="mr-1 inline-block h-2.5 w-0.5 translate-y-px bg-yellow-500" />
+        <span className="mr-1 inline-block h-2.5 w-0.5 translate-y-px bg-twiga-red" />
         Setup time is an estimate based on when each account was last changed.
       </p>
 

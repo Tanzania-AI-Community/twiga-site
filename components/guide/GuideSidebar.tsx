@@ -49,7 +49,7 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
       <div className="sticky top-0 z-10 bg-sky/95 px-4 pb-3 pt-4 lg:px-5">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-pencil-60"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-pencil-85"
             strokeWidth={1.75}
           />
           <input
@@ -58,14 +58,14 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={`Search ${track.shortTitle.toLowerCase()} docs`}
             aria-label={`Search the ${track.title} guide`}
-            className="h-10 w-full rounded-md border border-line bg-white/70 pl-9 pr-9 text-sm text-pencil placeholder:text-pencil-60 focus:border-lake focus:outline-none focus:ring-2 focus:ring-lake/20"
+            className="h-10 w-full rounded-md border border-line bg-sky pl-9 pr-9 text-sm text-pencil placeholder:text-pencil-85 focus:border-lake focus:outline-none focus:ring-2 focus:ring-lake/20"
           />
           {searching ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-pencil-60 transition-colors hover:bg-evergreen-4 hover:text-evergreen"
+              className="absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-pencil-85 transition-colors hover:bg-evergreen-4 hover:text-evergreen"
             >
               <X className="size-3.5" strokeWidth={2} />
             </button>
@@ -117,7 +117,7 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
                     </span>
                     <ChevronRight
                       className={cn(
-                        "size-3.5 shrink-0 text-pencil-60 transition-transform duration-200",
+                        "size-3.5 shrink-0 text-pencil-85 transition-transform duration-200",
                         !isCollapsed && "rotate-90",
                       )}
                       strokeWidth={2.25}
@@ -145,7 +145,7 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
                                 {item.title}
                               </span>
                               {item.badge ? (
-                                <span className="shrink-0 rounded-full bg-lake-12 px-1.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-lake">
+                                <span className="shrink-0 rounded-md bg-lake-12 px-1.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-lake">
                                   {item.badge}
                                 </span>
                               ) : null}
@@ -193,14 +193,14 @@ function SearchResults({
             href={result.href}
             onClick={onNavigate}
             aria-current={result.page.href === pathname ? "page" : undefined}
-            className="group block rounded-md px-2.5 py-2 transition-colors hover:bg-white"
+            className="group block rounded-md px-2.5 py-2 transition-colors hover:bg-evergreen-4"
           >
             <span className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-evergreen">
                 {result.page.title}
               </span>
               <CornerDownLeft
-                className="size-3.5 shrink-0 text-pencil-60 opacity-0 transition-opacity group-hover:opacity-100"
+                className="size-3.5 shrink-0 text-pencil-85 opacity-0 transition-opacity group-hover:opacity-100"
                 strokeWidth={2}
               />
             </span>
@@ -211,7 +211,7 @@ function SearchResults({
               {result.headingText ? (
                 <>
                   <ChevronRight
-                    className="size-3 shrink-0 text-pencil-60"
+                    className="size-3 shrink-0 text-pencil-85"
                     strokeWidth={2.25}
                   />
                   <span className="min-w-0 flex-1 truncate text-lake">
@@ -221,7 +221,7 @@ function SearchResults({
               ) : null}
             </span>
             {result.snippet ? (
-              <span className="mt-1 line-clamp-2 text-xs font-light leading-relaxed text-pencil-60">
+              <span className="mt-1 line-clamp-2 text-xs font-light leading-relaxed text-pencil-85">
                 {highlightParts(result.snippet, tokens).map((part, index) =>
                   part.hit ? (
                     <mark

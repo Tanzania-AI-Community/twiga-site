@@ -23,7 +23,7 @@ const STOPPED_AT: Record<string, { label: string; className: string }> = {
   new: { label: STOPPED_AT_LABELS.new, className: "border-red-200 bg-red-50 text-red-700" },
   personal_info_submitted: {
     label: STOPPED_AT_LABELS.personal_info_submitted,
-    className: "border-yellow-200 bg-yellow-50 text-yellow-800",
+    className: "border-twiga-red-line bg-twiga-red-pale text-twiga-text",
   },
 };
 
@@ -103,15 +103,15 @@ export function UnfinishedTeachersPanel({
   }, [rows, month, stage, search]);
 
   const select =
-    "h-8 rounded-md border bg-white px-2 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-green-600/30";
+    "h-8 rounded-md border bg-twiga-cream px-2 text-xs text-twiga-text focus:outline-none focus:ring-2 focus:ring-twiga-forest/30";
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange} direction="right">
       <DrawerContent className="w-full data-[vaul-drawer-direction=right]:w-full data-[vaul-drawer-direction=right]:sm:max-w-5xl">
-        <DrawerHeader className="border-b border-green-100 pb-3">
+        <DrawerHeader className="border-b border-twiga-forest-line pb-3">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <DrawerTitle className="text-base font-bold text-slate-900">
+              <DrawerTitle className="text-base font-bold text-twiga-text">
                 Teachers who didn&apos;t finish onboarding
               </DrawerTitle>
               <DrawerDescription className="text-xs">
@@ -163,7 +163,7 @@ export function UnfinishedTeachersPanel({
               size="sm"
               disabled={!shown.length}
               onClick={() => downloadCsv(shown, month ?? "all-months", timeZone)}
-              className="h-8 gap-1.5 rounded-md bg-green-600 text-xs text-white hover:bg-green-700"
+              className="h-8 gap-1.5 rounded-md bg-twiga-forest text-xs text-twiga-cream hover:bg-twiga-forest"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV ({shown.length})
@@ -199,28 +199,28 @@ export function UnfinishedTeachersPanel({
                 {shown.map((r) => {
                   const s = STOPPED_AT[r.stoppedAt];
                   return (
-                    <tr key={r.id} className="border-b last:border-0 hover:bg-green-50/40">
+                    <tr key={r.id} className="border-b last:border-0 hover:bg-twiga-forest-pale/40">
                       <td className="px-2 py-2 align-top">
-                        <div className="text-xs font-semibold text-slate-900">{r.name || "No name given"}</div>
+                        <div className="text-xs font-semibold text-twiga-text">{r.name || "No name given"}</div>
                         <div className="text-[11px] text-muted-foreground">
                           {[r.school, r.region].filter(Boolean).join(" · ") || "No school or region"}
                         </div>
                       </td>
-                      <td className="px-2 py-2 align-top font-mono text-[11.5px] whitespace-nowrap text-slate-700">
+                      <td className="px-2 py-2 align-top font-mono text-[11.5px] whitespace-nowrap text-twiga-text">
                         {formatPhone(r.waId)}
                       </td>
-                      <td className="px-2 py-2 align-top text-xs whitespace-nowrap text-slate-700">{r.registered}</td>
+                      <td className="px-2 py-2 align-top text-xs whitespace-nowrap text-twiga-text">{r.registered}</td>
                       <td className="px-2 py-2 align-top">
                         <span
                           className={cn(
                             "rounded-full border px-2 py-0.5 text-[10.5px] whitespace-nowrap",
-                            s?.className ?? "border-gray-200 bg-gray-50 text-slate-600"
+                            s?.className ?? "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted"
                           )}
                         >
                           {s?.label ?? r.stoppedAt}
                         </span>
                       </td>
-                      <td className="px-2 py-2 text-right align-top text-xs text-slate-700">{r.messages}</td>
+                      <td className="px-2 py-2 text-right align-top text-xs text-twiga-text">{r.messages}</td>
                       <td className="px-2 py-2 align-top text-xs whitespace-nowrap text-muted-foreground">
                         {r.lastMessage ?? "–"}
                       </td>
@@ -233,7 +233,7 @@ export function UnfinishedTeachersPanel({
         </div>
 
         <div className="flex items-center gap-1.5 border-t px-4 py-2 text-[11px] text-muted-foreground">
-          <ShieldAlert className="h-3.5 w-3.5 text-yellow-600" />
+          <ShieldAlert className="h-3.5 w-3.5 text-twiga-text" />
           Contains teachers&apos; names and phone numbers. Use it only for follow-up and don&apos;t share the export.
         </div>
       </DrawerContent>
@@ -261,7 +261,7 @@ export function UnfinishedTeachersLink({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "underline decoration-dotted underline-offset-2 hover:text-green-700 hover:decoration-solid",
+          "underline decoration-dotted underline-offset-2 hover:text-twiga-forest hover:decoration-solid",
           className
         )}
       >

@@ -161,7 +161,7 @@ export function FilterPopover() {
           className={cn(
             "relative rounded-md",
             isPending && "opacity-70",
-            hasActiveFilters && "border-green-600 text-green-700"
+            hasActiveFilters && "border-twiga-forest text-twiga-forest"
           )}
         >
           <Filter className="h-4 w-4" />
@@ -169,7 +169,7 @@ export function FilterPopover() {
           {hasActiveFilters && (
             <span
               aria-hidden
-              className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-green-600 ring-2 ring-white"
+              className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-twiga-forest ring-2 ring-twiga-cream"
             />
           )}
         </Button>
@@ -178,8 +178,8 @@ export function FilterPopover() {
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Filter className="h-3.5 w-3.5 text-slate-600" />
-              <h3 className="text-sm font-semibold text-slate-900">Filters</h3>
+              <Filter className="h-3.5 w-3.5 text-twiga-text-muted" />
+              <h3 className="text-sm font-semibold text-twiga-text">Filters</h3>
             </div>
             {hasActiveFilters && (
               <Button
@@ -195,7 +195,7 @@ export function FilterPopover() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-twiga-text-muted">
               Search
             </label>
             <Input
@@ -206,7 +206,7 @@ export function FilterPopover() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-twiga-text-muted">
               Status
             </label>
             <Select value={status} onValueChange={setStatus}>
@@ -224,7 +224,7 @@ export function FilterPopover() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-twiga-text-muted">
               Registration Date Range
             </label>
             <Button
@@ -234,7 +234,7 @@ export function FilterPopover() {
               className={cn(
                 "w-full justify-start rounded-md text-left font-normal",
                 !hasAppliedDates && "text-muted-foreground",
-                hasAppliedDates && "border-green-600/50 text-slate-900"
+                hasAppliedDates && "border-twiga-forest/50 text-twiga-text"
               )}
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
@@ -293,7 +293,7 @@ export function FilterPopover() {
                     </Button>
                     <Button
                       size="sm"
-                      className="h-7 bg-green-600 px-3 text-xs text-white hover:bg-green-700"
+                      className="h-7 bg-twiga-forest px-3 text-xs text-twiga-cream hover:bg-twiga-forest"
                       onClick={applyDateRange}
                       disabled={!draftRange?.from || Boolean(draftMatchesApplied)}
                     >

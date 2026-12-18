@@ -8,7 +8,6 @@
   --color-evergreen-10: var(--evergreen-10);
   --color-pencil: var(--pencil);
   --color-pencil-85: var(--pencil-85);
-  --color-pencil-60: color-mix(in srgb, var(--pencil) 60%, var(--sky));
   --color-sky: var(--sky);
   --color-lake: var(--lake);
   --color-lake-12: var(--lake-12);
@@ -74,7 +73,7 @@
 }
 
 .guide-prose :where(ol):not(:where(.not-prose *)) {
-  @apply list-decimal marker:font-normal marker:text-pencil-60;
+  @apply list-decimal marker:font-normal marker:text-pencil-85;
 }
 
 .guide-prose :where(li > ul, li > ol):not(:where(.not-prose *)) {
@@ -102,7 +101,7 @@
    cream here, so it sits on any of the three callout tints. */
 .guide-steps :where(code):not(:where(pre *)),
 .guide-callout :where(code):not(:where(pre *)) {
-  @apply rounded-[3px] border border-line/70 bg-white/70 px-1.5 py-0.5 text-[0.85em] font-normal text-evergreen;
+  @apply rounded-[3px] border border-line bg-sky px-1.5 py-0.5 text-[0.85em] font-normal text-evergreen;
 }
 
 .guide-steps :where(pre),

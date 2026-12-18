@@ -53,7 +53,7 @@ export function DateRangeFilter({ from, to }: { from: string; to: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <CalendarRange className="h-4 w-4 text-green-700" />
+      <CalendarRange className="h-4 w-4 text-twiga-forest" />
       <div className="flex flex-wrap gap-1" role="group" aria-label="Date range">
         {PRESETS.map((p) => (
           <button
@@ -64,8 +64,8 @@ export function DateRangeFilter({ from, to }: { from: string; to: string }) {
             className={cn(
               "h-8 rounded-md border px-2.5 text-xs font-medium transition-colors",
               active === p.key
-                ? "border-green-600 bg-green-600 text-white"
-                : "bg-white text-slate-700 hover:bg-green-50"
+                ? "border-twiga-forest bg-twiga-forest text-twiga-cream"
+                : "bg-twiga-cream text-twiga-text hover:bg-twiga-forest-pale"
             )}
           >
             {p.label}
@@ -74,8 +74,8 @@ export function DateRangeFilter({ from, to }: { from: string; to: string }) {
       </div>
       <form
         className={cn(
-          "flex items-center gap-1 rounded-md border bg-white px-1.5 py-0.5",
-          active === "custom" && "border-green-600 ring-1 ring-green-600/30"
+          "flex items-center gap-1 rounded-md border bg-twiga-cream px-1.5 py-0.5",
+          active === "custom" && "border-twiga-forest ring-1 ring-twiga-forest/30"
         )}
         onSubmit={(e) => {
           e.preventDefault();
@@ -88,7 +88,7 @@ export function DateRangeFilter({ from, to }: { from: string; to: string }) {
           value={custom.from}
           max={custom.to || zoneDay(timeZone)}
           onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))}
-          className="h-7 bg-transparent text-xs text-slate-700 focus:outline-none"
+          className="h-7 bg-transparent text-xs text-twiga-text focus:outline-none"
         />
         <span className="text-xs text-muted-foreground">to</span>
         <input
@@ -98,17 +98,17 @@ export function DateRangeFilter({ from, to }: { from: string; to: string }) {
           min={custom.from || undefined}
           max={zoneDay(timeZone)}
           onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))}
-          className="h-7 bg-transparent text-xs text-slate-700 focus:outline-none"
+          className="h-7 bg-transparent text-xs text-twiga-text focus:outline-none"
         />
         <button
           type="submit"
           disabled={!valid}
-          className="h-7 rounded px-2 text-xs font-semibold text-green-700 hover:bg-green-50 disabled:text-muted-foreground"
+          className="h-7 rounded px-2 text-xs font-semibold text-twiga-forest hover:bg-twiga-forest-pale disabled:text-muted-foreground"
         >
           Apply
         </button>
       </form>
-      {pending && <Loader2 className="h-4 w-4 animate-spin text-green-700" aria-label="Loading" />}
+      {pending && <Loader2 className="h-4 w-4 animate-spin text-twiga-forest" aria-label="Loading" />}
     </div>
   );
 }

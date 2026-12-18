@@ -20,7 +20,7 @@ export default function GuideBreadcrumbs() {
 
   return (
     <nav aria-label="Breadcrumb" className="mb-4">
-      <ol className="flex flex-wrap items-center gap-1 text-xs font-medium text-pencil-60">
+      <ol className="flex flex-wrap items-center gap-1 text-xs font-medium text-pencil-85">
         <li>
           <Link
             href={track.href}

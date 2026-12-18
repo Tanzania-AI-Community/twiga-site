@@ -40,39 +40,39 @@ interface UserTableProps {
 // Soft pill badge per user state, consistent with the metric-card pills.
 const STATE_BADGES: Record<string, { pill: string; dot: string }> = {
   active: {
-    pill: "border-green-200 bg-green-50 text-green-700",
-    dot: "bg-green-500",
+    pill: "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest",
+    dot: "bg-twiga-forest",
   },
   approved: {
-    pill: "border-blue-200 bg-blue-50 text-blue-700",
-    dot: "bg-blue-500",
+    pill: "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest-mid",
+    dot: "bg-twiga-forest-mid",
   },
   onboarding: {
-    pill: "border-sky-200 bg-sky-50 text-sky-700",
-    dot: "bg-sky-500",
+    pill: "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest-mid",
+    dot: "bg-twiga-forest-mid",
   },
   blocked: {
     pill: "border-red-200 bg-red-50 text-red-700",
     dot: "bg-red-500",
   },
   rate_limited: {
-    pill: "border-yellow-200 bg-yellow-50 text-yellow-700",
-    dot: "bg-yellow-500",
+    pill: "border-twiga-red-line bg-twiga-red-pale text-twiga-text",
+    dot: "bg-twiga-red",
   },
   inactive: {
-    pill: "border-gray-200 bg-gray-50 text-gray-600",
-    dot: "bg-gray-400",
+    pill: "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted",
+    dot: "bg-twiga-text-muted",
   },
   in_review: {
-    pill: "border-purple-200 bg-purple-50 text-purple-700",
-    dot: "bg-purple-500",
+    pill: "border-twiga-forest-line bg-twiga-forest-pale text-twiga-forest-mid",
+    dot: "bg-twiga-forest-mid",
   },
 };
 
 function StateBadge({ state }: { state: string }) {
   const badge = STATE_BADGES[state] ?? {
-    pill: "border-gray-200 bg-gray-50 text-gray-600",
-    dot: "bg-gray-400",
+    pill: "border-twiga-cream-dark bg-twiga-cream-mid text-twiga-text-muted",
+    dot: "bg-twiga-text-muted",
   };
   return (
     <span
@@ -125,8 +125,8 @@ export function UserTable({ users }: UserTableProps) {
   if (users.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center gap-1 py-12 text-center">
-        <Users className="mb-2 h-8 w-8 text-slate-300" />
-        <p className="text-sm font-medium text-slate-600">No users found</p>
+        <Users className="mb-2 h-8 w-8 text-twiga-text-muted" />
+        <p className="text-sm font-medium text-twiga-text-muted">No users found</p>
         <p className="text-xs text-muted-foreground">
           Users appear here when they join the platform, or when you clear
           your filters.
@@ -138,7 +138,7 @@ export function UserTable({ users }: UserTableProps) {
   return (
     <>
       <div className="mb-4 flex items-center justify-between">
-        <p className="text-sm font-medium text-slate-600">
+        <p className="text-sm font-medium text-twiga-text-muted">
           {users.length} user{users.length !== 1 ? "s" : ""} found
         </p>
         <ColumnToggle
@@ -193,37 +193,37 @@ export function UserTable({ users }: UserTableProps) {
             {users.map((user) => (
               <TableRow
                 key={user.id}
-                className="cursor-pointer hover:bg-gray-50/80"
+                className="cursor-pointer hover:bg-twiga-cream-mid/80"
                 onClick={() => handleUserClick(user)}
               >
                 {columnVisibility.name && (
-                  <TableCell className="py-2.5 font-medium text-slate-900">
+                  <TableCell className="py-2.5 font-medium text-twiga-text">
                     {user.name || "—"}
                   </TableCell>
                 )}
                 {columnVisibility.wa_id && (
-                  <TableCell className="py-2.5 font-mono text-xs text-slate-600">
+                  <TableCell className="py-2.5 font-mono text-xs text-twiga-text-muted">
                     {user.wa_id}
                   </TableCell>
                 )}
                 {columnVisibility.school_name && (
-                  <TableCell className="py-2.5 text-sm text-slate-700">
+                  <TableCell className="py-2.5 text-sm text-twiga-text">
                     {user.school_name || "—"}
                   </TableCell>
                 )}
                 {columnVisibility.region && (
-                  <TableCell className="py-2.5 text-sm text-slate-700">
+                  <TableCell className="py-2.5 text-sm text-twiga-text">
                     {user.region || "—"}
                   </TableCell>
                 )}
                 {columnVisibility.role && (
                   <TableCell className="py-2.5">
                     {user.role === "admin" ? (
-                      <span className="inline-flex items-center rounded-full border border-purple-200 bg-purple-50 px-2 py-0.5 text-xs font-semibold capitalize text-purple-700">
+                      <span className="inline-flex items-center rounded-full border border-twiga-forest-line bg-twiga-forest-pale px-2 py-0.5 text-xs font-semibold capitalize text-twiga-forest-mid">
                         {user.role}
                       </span>
                     ) : (
-                      <span className="text-sm capitalize text-slate-600">
+                      <span className="text-sm capitalize text-twiga-text-muted">
                         {user.role}
                       </span>
                     )}
@@ -235,12 +235,12 @@ export function UserTable({ users }: UserTableProps) {
                   </TableCell>
                 )}
                 {columnVisibility.onboarding_state && (
-                  <TableCell className="py-2.5 text-xs text-slate-600">
+                  <TableCell className="py-2.5 text-xs text-twiga-text-muted">
                     {user.onboarding_state || "—"}
                   </TableCell>
                 )}
                 {columnVisibility.class_info && (
-                  <TableCell className="py-2.5 text-xs text-slate-600">
+                  <TableCell className="py-2.5 text-xs text-twiga-text-muted">
                     {user.class_info ? (
                       <div
                         className="max-w-32 truncate"

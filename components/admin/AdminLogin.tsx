@@ -36,16 +36,16 @@ export function AdminLogin({ loginFailed = false }: { loginFailed?: boolean }) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-b from-twiga-forest-pale to-twiga-cream flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="mx-auto w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
-            <Lock className="w-6 h-6 text-green-600" />
+          <div className="mx-auto w-12 h-12 bg-twiga-forest-pale rounded-full flex items-center justify-center mb-4">
+            <Lock className="w-6 h-6 text-twiga-forest" />
           </div>
-          <CardTitle className="text-2xl font-bold text-green-700">
+          <CardTitle className="text-2xl font-bold text-twiga-forest">
             Twiga Admin
           </CardTitle>
-          <p className="text-slate-600">
+          <p className="text-twiga-text-muted">
             Sign in to access the admin dashboard
           </p>
         </CardHeader>

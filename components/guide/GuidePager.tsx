@@ -21,7 +21,7 @@ export default function GuidePager() {
           href={previous.href}
           className="group flex flex-col gap-1 rounded-md border border-line px-4 py-3.5 transition-colors hover:border-lake hover:bg-lake-12/50"
         >
-          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-pencil-60">
+          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-pencil-85">
             <ArrowLeft className="size-3.5" strokeWidth={2} />
             Previous
           </span>
@@ -38,7 +38,7 @@ export default function GuidePager() {
           href={next.href}
           className="group flex flex-col items-end gap-1 rounded-md border border-line px-4 py-3.5 text-right transition-colors hover:border-lake hover:bg-lake-12/50 sm:col-start-2"
         >
-          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-pencil-60">
+          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-pencil-85">
             Next
             <ArrowRight className="size-3.5" strokeWidth={2} />
           </span>

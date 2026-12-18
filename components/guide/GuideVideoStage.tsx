@@ -56,7 +56,7 @@ export default function GuideVideoStage() {
           href={whatsappLink(video.whatsappCta.message)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-wa-dark py-2.5 pl-4 pr-3.5 text-sm font-semibold text-white shadow-[0_6px_18px_-8px_rgba(18,140,126,0.9)] transition-colors hover:bg-wa"
+          className="group inline-flex shrink-0 items-center gap-2.5 rounded-md bg-evergreen py-2.5 pl-4 pr-3.5 text-sm font-semibold text-sky transition-colors hover:bg-lake"
         >
           <WhatsAppIcon className="size-[18px]" />
           {video.whatsappCta.label}
