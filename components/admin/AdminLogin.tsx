@@ -49,11 +49,11 @@ export function AdminLogin({ loginFailed = false }: { loginFailed?: boolean }) {
 
       <main className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 content-center items-end gap-y-12 py-16 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-6">
-          <a href="/" className="mb-8 flex items-center gap-3 text-twiga-forest">
-            <svg viewBox="0 0 1080 1080" className="h-10 w-10" aria-hidden>
+          <a href="/" className="mb-8 flex items-center gap-4 text-twiga-forest">
+            <svg viewBox="0 0 1080 1080" className="h-16 w-16" aria-hidden>
               <use href="#twiga-mark" />
             </svg>
-            <span className="text-lg font-semibold">Twiga</span>
+            <span className="text-2xl font-semibold">Twiga</span>
           </a>
           <h1 className="text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] text-twiga-forest sm:text-6xl">
             Welcome back.
