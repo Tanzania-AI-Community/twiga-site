@@ -23,8 +23,8 @@ import { guidePages } from "@/lib/guide/navigation";
 // Type only — importing the module itself would pull in the JSON this script
 // is here to write.
 import type { GuideSearchRecord } from "@/lib/guide/search";
-import DevelopersIndexPage from "@/app/(site)/guide/developers/page";
-import TeachersIndexPage from "@/app/(site)/guide/teachers/page";
+import DevelopersIndexPage from "@/app/(guide)/guide/developers/page";
+import TeachersIndexPage from "@/app/(guide)/guide/teachers/page";
 
 const OUTPUT = fileURLToPath(
   new URL("../lib/guide/search-index.json", import.meta.url),

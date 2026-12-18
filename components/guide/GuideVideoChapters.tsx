@@ -63,7 +63,7 @@ function Heading({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        "mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-twiga-text-light",
+        "mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-pencil-60",
         className,
       )}
     >
@@ -116,8 +116,8 @@ function ChapterRail({
               className={cn(
                 "group relative block w-full py-3 pl-4 pr-4 text-left transition-colors",
                 isActive
-                  ? "bg-twiga-forest-pale/60"
-                  : "hover:bg-twiga-cream-mid/60",
+                  ? "bg-lake-12/60"
+                  : "hover:bg-evergreen-4/60",
               )}
             >
               {/* A rounded bar standing at the left of a square block —
@@ -127,8 +127,8 @@ function ChapterRail({
                 className={cn(
                   "absolute inset-y-1 left-0 w-1 rounded-full transition-colors",
                   isActive
-                    ? "bg-twiga-red"
-                    : "bg-transparent group-hover:bg-twiga-forest-light",
+                    ? "bg-acacia"
+                    : "bg-transparent group-hover:bg-lake",
                 )}
               />
 
@@ -136,7 +136,7 @@ function ChapterRail({
               <span
                 className={cn(
                   "block text-[0.6875rem] font-semibold tabular-nums tracking-wide",
-                  isActive ? "text-twiga-red-dark" : "text-twiga-text-light",
+                  isActive ? "text-lake" : "text-pencil-60",
                 )}
               >
                 {formatFrames(chapter.from, video.fps)}
@@ -145,19 +145,19 @@ function ChapterRail({
                 className={cn(
                   "mt-1 block text-[0.8125rem] leading-snug",
                   isActive
-                    ? "font-semibold text-twiga-forest"
-                    : "font-medium text-twiga-text-muted",
+                    ? "font-semibold text-evergreen"
+                    : "font-medium text-pencil-85",
                 )}
               >
                 {chapter.title}
               </span>
-              <span className="mt-1 block text-[0.75rem] font-light leading-snug text-twiga-text-muted">
+              <span className="mt-1 block text-[0.75rem] font-light leading-snug text-pencil-85">
                 {chapter.description}
               </span>
               <span
                 aria-hidden
                 className={cn(
-                  "mt-2.5 block h-0.5 overflow-hidden rounded-full bg-twiga-cream-dark transition-opacity",
+                  "mt-2.5 block h-0.5 overflow-hidden rounded-full bg-evergreen-10 transition-opacity",
                   isActive ? "opacity-100" : "opacity-0",
                 )}
               >
@@ -165,7 +165,7 @@ function ChapterRail({
                   ref={(node) => {
                     fillRefs.current[index] = node;
                   }}
-                  className="block h-full w-0 rounded-full bg-twiga-red"
+                  className="block h-full w-0 rounded-full bg-acacia"
                 />
               </span>
             </button>
@@ -278,7 +278,7 @@ function ChapterWheel({
                 <span
                   className={cn(
                     "block text-[0.6875rem] font-semibold tabular-nums tracking-wide",
-                    isActive ? "text-twiga-red-dark" : "text-twiga-text-light",
+                    isActive ? "text-lake" : "text-pencil-60",
                   )}
                 >
                   {formatFrames(chapter.from, video.fps)}
@@ -287,13 +287,13 @@ function ChapterWheel({
                   className={cn(
                     "mt-0.5 block leading-snug transition-all duration-500",
                     isActive
-                      ? "text-[1.0625rem] font-semibold text-twiga-forest"
-                      : "text-[0.9375rem] font-medium text-twiga-text-muted",
+                      ? "text-[1.0625rem] font-semibold text-evergreen"
+                      : "text-[0.9375rem] font-medium text-pencil-85",
                   )}
                 >
                   {chapter.title}
                 </span>
-                <span className="mt-1 block text-[0.8125rem] font-light leading-snug text-twiga-text-muted">
+                <span className="mt-1 block text-[0.8125rem] font-light leading-snug text-pencil-85">
                   {chapter.description}
                 </span>
               </button>

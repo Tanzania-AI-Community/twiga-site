@@ -20,11 +20,11 @@ export default function GuideBreadcrumbs() {
 
   return (
     <nav aria-label="Breadcrumb" className="mb-4">
-      <ol className="flex flex-wrap items-center gap-1 text-xs font-medium text-twiga-text-light">
+      <ol className="flex flex-wrap items-center gap-1 text-xs font-medium text-pencil-60">
         <li>
           <Link
             href={track.href}
-            className="transition-colors hover:text-twiga-forest"
+            className="transition-colors hover:text-evergreen"
           >
             {track.title}
           </Link>
@@ -32,11 +32,11 @@ export default function GuideBreadcrumbs() {
         <li aria-hidden>
           <ChevronRight className="size-3" strokeWidth={2.5} />
         </li>
-        <li className="text-twiga-text-muted">{page.section}</li>
+        <li className="text-pencil-85">{page.section}</li>
         <li aria-hidden>
           <ChevronRight className="size-3" strokeWidth={2.5} />
         </li>
-        <li className="text-twiga-forest">{page.title}</li>
+        <li className="text-evergreen">{page.title}</li>
       </ol>
     </nav>
   );

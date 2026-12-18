@@ -105,7 +105,7 @@ export default function GuideVideoControls({
   };
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-twiga-text/70 via-twiga-text/35 to-transparent px-3 pb-2.5 pt-10 sm:px-4">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-pencil/70 via-pencil/35 to-transparent px-3 pb-2.5 pt-10 sm:px-4">
       {/* One pill per chapter. The track is continuous and the gaps are
           transparent borders drawn inside each pill, so pointer position maps
           linearly onto the timeline with no gap correction. */}
@@ -150,7 +150,7 @@ export default function GuideVideoControls({
                 ref={(node) => {
                   fillRefs.current[index] = node;
                 }}
-                className="block h-full w-0 rounded-full bg-twiga-red-light"
+                className="block h-full w-0 rounded-full bg-acacia"
               />
             </span>
           );

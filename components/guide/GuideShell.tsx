@@ -159,11 +159,8 @@ export default function GuideShell({ children }: { children: ReactNode }) {
 
   return (
     <div
-      // Not cn(): tailwind-merge reads bg-twiga-texture — a plain CSS class for
-      // the paper grain, not a Tailwind colour — as conflicting with
-      // bg-twiga-cream and would drop the background colour.
       className={clsx(
-        "guide-shell min-h-screen bg-twiga-cream bg-twiga-texture text-twiga-text",
+        "guide-shell min-h-screen bg-sky text-pencil",
         // Opening the drawer must not slide the header back in — the drawer
         // itself is already animating from the same edge.
         (snapHeaderBack || menuOpen) && "guide-shell--snap",
@@ -176,7 +173,7 @@ export default function GuideShell({ children }: { children: ReactNode }) {
     >
       <header
         className={cn(
-          "sticky top-0 z-40 border-b border-twiga-cream-dark bg-twiga-cream/90 backdrop-blur-md transition-transform duration-300 ease-out",
+          "sticky top-0 z-40 border-b border-line bg-sky/90 transition-transform duration-300 ease-out",
           headerHidden && "-translate-y-full",
         )}
       >
@@ -186,14 +183,14 @@ export default function GuideShell({ children }: { children: ReactNode }) {
             onClick={() => setMenuOpen(true)}
             aria-label="Open guide navigation"
             aria-expanded={menuOpen}
-            className="-ml-1 flex size-9 shrink-0 items-center justify-center rounded-md text-twiga-forest transition-colors hover:bg-twiga-cream-mid lg:hidden"
+            className="-ml-1 flex size-9 shrink-0 items-center justify-center rounded-md text-evergreen transition-colors hover:bg-evergreen-4 lg:hidden"
           >
             <Menu className="size-5" strokeWidth={1.75} />
           </button>
 
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-twiga-forest no-underline"
+            className="flex items-center gap-2.5 text-evergreen no-underline"
           >
             <Image
               src="/logos/twiga_icon.png"
@@ -210,7 +207,7 @@ export default function GuideShell({ children }: { children: ReactNode }) {
           {/* Which guide you are in. A label, not a link — there is no track
               chooser to go back to. */}
           {track ? (
-            <span className="hidden rounded-full border border-twiga-cream-dark bg-white/60 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-twiga-text-muted sm:inline-block">
+            <span className="hidden rounded-full border border-line bg-white/60 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-pencil-85 sm:inline-block">
               {`Guide · ${track.shortTitle}`}
             </span>
           ) : null}
@@ -220,7 +217,7 @@ export default function GuideShell({ children }: { children: ReactNode }) {
           <nav className="flex items-center gap-5 sm:gap-6">
             <Link
               href="/"
-              className="hidden text-sm font-medium text-twiga-text-muted transition-colors hover:text-twiga-forest sm:inline"
+              className="hidden text-sm font-medium text-pencil-85 transition-colors hover:text-evergreen sm:inline"
             >
               Home
             </Link>
@@ -228,7 +225,7 @@ export default function GuideShell({ children }: { children: ReactNode }) {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md bg-twiga-forest px-3.5 py-2 text-sm font-semibold text-twiga-cream transition-colors hover:bg-twiga-forest-mid sm:px-[18px]"
+              className="rounded-md bg-evergreen px-3.5 py-2 text-sm font-semibold text-sky transition-colors hover:bg-lake sm:px-[18px]"
             >
               Chat with Twiga
             </Link>
@@ -247,7 +244,7 @@ export default function GuideShell({ children }: { children: ReactNode }) {
         <div
           onClick={() => setMenuOpen(false)}
           className={cn(
-            "absolute inset-0 bg-twiga-text/40 transition-opacity duration-200",
+            "absolute inset-0 bg-pencil/40 transition-opacity duration-200",
             menuOpen ? "opacity-100" : "opacity-0",
           )}
         />
@@ -256,19 +253,19 @@ export default function GuideShell({ children }: { children: ReactNode }) {
           aria-modal="true"
           aria-label="Guide navigation"
           className={cn(
-            "absolute inset-y-0 left-0 flex w-[86%] max-w-80 flex-col border-r border-twiga-cream-dark bg-twiga-cream shadow-xl transition-transform duration-200 ease-out",
+            "absolute inset-y-0 left-0 flex w-[86%] max-w-80 flex-col border-r border-line bg-sky transition-transform duration-200 ease-out",
             menuOpen ? "translate-x-0" : "-translate-x-full",
           )}
         >
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-twiga-cream-dark px-4">
-            <span className="font-sans text-lg font-semibold tracking-tight text-twiga-forest">
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-4">
+            <span className="font-sans text-lg font-semibold tracking-tight text-evergreen">
               Guide
             </span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close guide navigation"
-              className="flex size-9 items-center justify-center rounded-md text-twiga-text-muted transition-colors hover:bg-twiga-cream-mid hover:text-twiga-forest"
+              className="flex size-9 items-center justify-center rounded-md text-pencil-85 transition-colors hover:bg-evergreen-4 hover:text-evergreen"
             >
               <X className="size-5" strokeWidth={1.75} />
             </button>
@@ -290,14 +287,14 @@ export default function GuideShell({ children }: { children: ReactNode }) {
               animates on .guide-shell, so top and height interpolate in
               lockstep with the header instead of each running their own
               transition and drifting out of sync with it. */}
-          <aside className="sticky top-[var(--guide-header-h)] hidden h-[calc(100vh-var(--guide-header-h))] w-[17rem] shrink-0 border-r border-twiga-cream-dark lg:block">
+          <aside className="sticky top-[var(--guide-header-h)] hidden h-[calc(100vh-var(--guide-header-h))] w-[17rem] shrink-0 border-r border-line lg:block">
             <GuideSidebar />
           </aside>
 
           {/* The video sits flush at the top of <main> and spans its full
               width; the document proper starts below it, in the reading
               column. */}
-          <main className="min-w-0 flex-1 border-twiga-cream-dark bg-white xl:border-r">
+          <main className="min-w-0 flex-1 border-line bg-white xl:border-r">
             <GuideVideoStage />
             <div className={cn(guideColumn, "py-9 sm:py-12")}>
               <GuideBreadcrumbs />

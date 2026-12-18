@@ -53,15 +53,15 @@ export default function GuideVideoPlayer({
             compositionHeight={video.height}
             style={{ width: "100%", height: "100%" }}
           />
-          <div className="absolute inset-0 flex items-center justify-center bg-twiga-text/10">
-            <span className="flex size-16 items-center justify-center rounded-full bg-twiga-forest/90 text-twiga-cream shadow-lg backdrop-blur-sm">
+          <div className="absolute inset-0 flex items-center justify-center bg-pencil/10">
+            <span className="flex size-16 items-center justify-center rounded-full bg-evergreen/90 text-sky">
               <Play className="ml-0.5 size-6 fill-current" strokeWidth={0} />
             </span>
           </div>
         </div>
       )}
       renderLoading={() => (
-        <div className="flex size-full items-center justify-center bg-twiga-cream-mid text-sm text-twiga-text-muted">
+        <div className="flex size-full items-center justify-center bg-evergreen-4 text-sm text-pencil-85">
           Loading video…
         </div>
       )}
