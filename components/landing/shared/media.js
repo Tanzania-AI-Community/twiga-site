@@ -33,7 +33,7 @@ export function initGrain(){
   return (function(){
     function tile(r,g,b,T,grey){var c=document.createElement('canvas');c.width=c.height=T;var x=c.getContext('2d');if(!x) return '';var d=x.createImageData(T,T);
       for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255|0;d.data[i]=grey?v:r;d.data[i+1]=grey?v:g;d.data[i+2]=grey?v:b;d.data[i+3]=grey?255:v}x.putImageData(d,0,0);return 'url('+c.toDataURL()+')'}
-    if($('.grain')){html.style.setProperty('--grain-l',tile(43,45,47,256));html.style.setProperty('--grain-d',tile(244,248,251,256))}
+    if($('.grain')){html.style.setProperty('--grain-l',tile(20,23,26,256));html.style.setProperty('--grain-d',tile(255,255,255,256))}
     var hosts=$$('.hero__video,.film__play'); if(!hosts.length) return;
     html.style.setProperty('--grain-v',tile(0,0,0,200,true));
     hosts.forEach(function(h){var g=document.createElement('i');g.className='vgrain';g.setAttribute('aria-hidden','true');h.appendChild(g)});

@@ -16,8 +16,8 @@
 .tm__r{margin-top:2px;font-size:14px;line-height:1.45;color:var(--fg-2)}
 .tm__l{display:flex;gap:var(--s2);margin-top:auto;padding-top:var(--s2)}
 .tm__l a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--evergreen);transition:background-color var(--d-fast) var(--ease)}
-.tm__l a:hover{background:color-mix(in srgb,var(--evergreen) 10%,transparent)}
-.tm__l a:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+.tm__l a:hover{background:var(--ink-30)}
+.tm__l a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* social links show only for the person under the pointer or keyboard focus */
 .tm__l{opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .45s cubic-bezier(.34,1.4,.64,1)}
 .tm li:hover .tm__l,.tm li:focus-within .tm__l{opacity:1;transform:none}
@@ -40,7 +40,7 @@
   .tm__l{opacity:1;transform:none;padding-top:var(--s1)}.tm__l a{width:30px;height:30px}.tm__l svg{width:16px;height:16px}
   .tm__more button{display:flex;flex-direction:column;align-items:center;gap:var(--s2);font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
   .tm__plus{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--evergreen);color:var(--sky);font:600 18px/1 var(--font)}
-  .tm__more button:focus-visible .tm__plus{outline:2px solid var(--lake);outline-offset:3px}
+  .tm__more button:focus-visible .tm__plus{outline:2px solid var(--ink);outline-offset:3px}
   .tm-run.is-all .tm li:nth-child(n+7):not([aria-hidden]){animation:tm-in .45s var(--ease) both}
 }
 @keyframes tm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

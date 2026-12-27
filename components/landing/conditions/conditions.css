@@ -5,7 +5,7 @@
 .gaps__s{font:600 clamp(20px,1.8vw,30px)/1.25 var(--font);letter-spacing:-.015em;color:var(--head)}
 
 /* the problems: what Twiga itself has seen, under each national figure */
-.ch__tw{margin-top:var(--s3);padding-left:var(--s3);border-left:2px solid var(--acacia);font-size:15px;line-height:1.5;color:var(--pencil)}
+.ch__tw{margin-top:var(--s3);padding-left:var(--s3);border-left:2px solid var(--support-2);font-size:15px;line-height:1.5;color:var(--pencil)}
 .ch__tw span{display:block;margin-top:2px;font-size:12px;color:var(--fg-2)}
 
 /* conditions: the headline and line pin; one condition at a time comes up under them, its data on the right (map first). Phones: no pinning, each condition with its chart. */
@@ -34,7 +34,7 @@
 .cn__ind i.done{opacity:.45}
 .cn__ind{transition:opacity var(--d-base) var(--ease)}
 .cn__ind.off{opacity:0}
-.cn__ind i.on{width:44px;opacity:1;background:var(--evergreen)}
+.cn__ind i.on{width:44px;opacity:1;background:var(--hero)}
 .cn__pt{grid-area:1/1;max-width:min(15em,100%);margin:0;font-size:clamp(26px,2.5vw,40px);line-height:1.2;opacity:0}
 
 /* the stage: the map first, then the data for the condition in view, all in the same place */
@@ -61,7 +61,7 @@
 .cmap__m{position:relative}
 .cmap svg{display:block;width:calc(100% - 210px);height:auto;max-height:64vh;overflow:visible}
 .cmap path{stroke:var(--sky);stroke-width:1.2;stroke-linejoin:round}
-.cmap path.nd{fill:var(--evergreen-10)}
+.cmap path.nd{fill:var(--ink-30)}
 .cmap path.on{fill:var(--acacia)!important}
 .cmap .pin circle.dot{fill:var(--acacia);stroke:var(--evergreen);stroke-width:2}
 .cmap .pin circle.ring{fill:none;stroke:var(--evergreen);stroke-width:1}
@@ -85,10 +85,10 @@
 .bar{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);gap:var(--gap);align-items:center;height:24px;font:400 14px/1 var(--font)}
 .bar>span{text-align:right;color:var(--fg-2);white-space:nowrap}
 .bar>div{position:relative;height:100%}
-.bar i{position:absolute;left:0;top:6px;height:12px;background:var(--lake);border-radius:0 3px 3px 0;opacity:.85}
+.bar i{position:absolute;left:0;top:6px;height:12px;background:var(--support-2);border-radius:0 3px 3px 0}
 .bar em{position:absolute;top:5px;padding-left:6px;font:500 13px/1 var(--font);font-style:normal;font-variant-numeric:tabular-nums;color:var(--fg)}
 .bar.hi>span,.bar.hi em{color:var(--head);font-weight:600}
-.bar.hi i{background:var(--evergreen);opacity:1}
+.bar.hi i{background:var(--support-1)}
 .bar.ok i{opacity:.35}
 .bars__grp{font:600 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--fg-2);margin:var(--s3) 0 var(--s2) calc(var(--lab) + var(--gap))}
 .bars__grp:first-child{margin-top:0}
@@ -99,7 +99,7 @@
 /* paired bars: two years */
 .duo .bar{height:36px}
 .duo .bar i{height:10px;top:5px}
-.duo .bar i.b{top:19px;opacity:1;background:var(--evergreen)}
+.duo .bar i.b{top:19px;background:var(--support-1)}
 .duo .bar i.a{opacity:.45}
 .duo .bar em{top:3px}
 .duo .bar em.b{top:17px;font-weight:600;color:var(--head)}
@@ -120,9 +120,9 @@
 .yrs__g b{display:block;font:600 15px/1.3 var(--font);color:var(--head)}
 .yrs__g+.yrs__g{padding-left:var(--s2);border-left:1.5px solid var(--head)}
 .yrs__c,.yrs__n{grid-column:1/12;display:grid;grid-template-columns:subgrid}
-.yrs__c i{display:block;height:28px;border-radius:3px;background:color-mix(in srgb,var(--lake) 28%,transparent);transform-origin:left}
+.yrs__c i{display:block;height:28px;border-radius:3px;background:var(--ink-30);transform-origin:left}
 .yrs__c i.e{background:var(--lake)}
-.yrs__c i.x{background:var(--evergreen)}
+.yrs__c i.x{background:var(--support-1)}
 .yrs__n span{padding-top:6px;text-align:center;font:400 12px/1 var(--font);color:var(--fg-2);font-variant-numeric:tabular-nums}
 .yrs__x{grid-column:9/12;margin:var(--s3) 0 0;padding-left:var(--s2);border-left:1.5px solid var(--evergreen);font:400 13px/1.35 var(--font);color:var(--fg-2)}
 .yrs__x b{display:block;font:600 18px/1.2 var(--font);color:var(--head)}

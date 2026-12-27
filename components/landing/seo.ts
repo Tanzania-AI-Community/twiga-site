@@ -6,10 +6,10 @@ import type { LandingCopy } from "@/content/landing/types";
 
 const URL = { en: `${SITE}/`, sw: `${SITE}/sw` };
 const BASE = { en: SITE, sw: `${SITE}/sw` };
-const SKY = "#F4F8FB";
-const OG_ALT = "Every teacher deserves a companion. Twiga, a free AI teaching assistant for Tanzania's secondary school teachers, on WhatsApp.";
+const PAGE = "#FFFFFF";
+const OG_ALT = "Twiga, a companion for teachers. WhatsApp +255 743 464 912. Tanzania AI Community.";
 
-export const viewport: Viewport = { themeColor: SKY };
+export const viewport: Viewport = { themeColor: PAGE };
 
 /** `page` is a path under each home page, such as "gaps"; its title replaces the home title. */
 export function metadataFor(t: LandingCopy, page = "", title = t.meta.title): Metadata {

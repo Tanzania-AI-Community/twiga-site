@@ -24,19 +24,19 @@
 }
 .sup__l{margin-top:var(--s4);margin-bottom:var(--s2);font-size:15px;font-weight:600;color:var(--pencil)}
 .sup__l:first-child{margin-top:0}
-.sup__i{font:400 16px/1.5 var(--font);color:var(--pencil);background:color-mix(in srgb,var(--evergreen) 4%,var(--sky));border:1px solid var(--line-strong);border-radius:var(--r-control);padding:14px 16px;transition:border-color var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)} /* brand: evergreen 4% panel, pencil 55% edge, 6px like controls */
-.sup__i:focus{outline:2px solid var(--lake);outline-offset:-1px;border-color:var(--lake);background:var(--sky)}
+.sup__i{font:400 16px/1.5 var(--font);color:var(--pencil);background:var(--page);border:1px solid var(--ink-30);border-radius:var(--r-control);padding:14px 16px;transition:border-color var(--d-fast) var(--ease),background-color var(--d-fast) var(--ease)} /* brand: evergreen 4% panel, pencil 55% edge, 6px like controls */
+.sup__i:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink);background:var(--sky)}
 .sup__m{resize:vertical;min-height:132px}
 .sup__go{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4)}
-.sup__n{font-size:14px;color:color-mix(in srgb,var(--pencil) 85%,transparent);max-width:28em}
+.sup__n{font-size:14px;color:var(--ink-70);max-width:28em}
 
-/* support form, Swiss: fields are bare lines on the page, labels bold, the button a solid evergreen block with an arrow */
+/* support form, Swiss: fields are bare lines on the page, labels bold, the button a solid gold block with an arrow */
 .sup__l{margin-top:var(--s6);margin-bottom:0;font-size:16px;font-weight:600}
 .sup__i{background:transparent;border:0;border-bottom:1px solid var(--pencil);border-radius:0;padding:var(--s3) 0;outline:0}
 .sup__i:focus{outline:0;background:transparent;border-bottom:2px solid var(--evergreen);padding-bottom:calc(var(--s3) - 1px)}
 .sup__m{min-height:140px;resize:vertical}
 .sup__go{margin-top:var(--s5);gap:var(--s5);flex-wrap:nowrap}
-.sup__go .btn{border-radius:0;padding:18px 30px;font-size:18px;font-weight:600;background:var(--evergreen);color:var(--sky);gap:12px}
+.sup__go .btn{border-radius:0;padding:18px 30px;font-size:18px;font-weight:600;background:var(--hero);color:var(--ink);gap:12px}
 .sup__go .btn::after{content:"\2192";font-size:20px;transition:transform var(--d-base) var(--ease)}
 .sup__go .btn:hover::after{transform:translateX(4px)}
 .sup__n{max-width:22em}
@@ -46,7 +46,7 @@
 .sup__ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4)}
 .sup__o{position:relative;display:block;padding:var(--s3) 0 var(--s3) var(--s4);border-top:1px solid var(--line);cursor:pointer}
 .sup__o input{position:absolute;opacity:0;pointer-events:none}
-.sup__o span{display:block;font-size:14px;line-height:1.4;color:color-mix(in srgb,var(--pencil) 85%,transparent)}
+.sup__o span{display:block;font-size:14px;line-height:1.4;color:var(--ink-70)}
 .sup__o b{display:block;font-size:15px;font-weight:600;color:var(--pencil)}
 .sup__o::before{content:"";position:absolute;left:0;top:calc(var(--s3) + 4px);width:10px;height:10px;border-radius:50%;border:1px solid var(--pencil)}
 .sup__o:has(input:checked)::before{background:var(--evergreen);border-color:var(--evergreen)}
@@ -54,13 +54,13 @@
 @media (max-width:600px){.sup__ks{grid-template-columns:1fr}}
 /* partner icons: a line icon beside each choice; the chosen one's icon turns evergreen */
 .sup__o{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--s3);align-items:start}
-.sup__ic{width:24px;height:24px;color:color-mix(in srgb,var(--pencil) 70%,transparent);transition:color var(--d-base) var(--ease)}
+.sup__ic{width:24px;height:24px;color:var(--ink-70);transition:color var(--d-base) var(--ease)}
 .sup__o:hover .sup__ic,.sup__o:has(input:checked) .sup__ic{color:var(--evergreen)}
 /* the icon is the choice marker: no separate dot. Chosen, the icon sits in a filled evergreen circle and turns sky */
 .sup__o{padding-left:0;grid-template-columns:36px minmax(0,1fr)}
 .sup__o::before{display:none}
 .sup__ic{width:36px;height:36px;padding:7px;border-radius:50%;box-sizing:border-box;margin-top:-6px;transition:color var(--d-base) var(--ease),background-color var(--d-base) var(--ease)}
-.sup__o:hover .sup__ic{background:color-mix(in srgb,var(--evergreen) 8%,transparent)}
+.sup__o:hover .sup__ic{background:var(--ink-30)}
 .sup__o:has(input:checked) .sup__ic{background:var(--evergreen);color:var(--sky)}
 /* larger partner icons */
 .sup__o{grid-template-columns:48px minmax(0,1fr);column-gap:var(--s4)}
@@ -74,9 +74,7 @@
 .sup__o:active .sup__ic{transform:scale(.92,.92);transition:transform .1s var(--ease)}   /* the press squashes it slightly first */
 @media (prefers-reduced-motion:reduce){.sup__ic.pop,.sup__ic.drop{animation:none}}
 /* example text in the empty fields: quiet, so it reads as a suggestion, not an answer */
-.sup__i::placeholder{color:color-mix(in srgb,var(--pencil) 45%,transparent);opacity:1;line-height:1.55}
+.sup__i::placeholder{color:var(--ink-70);opacity:1;line-height:1.55}
 /* Send sits at the right edge of the form, the note before it on the left */
 .sup__go{justify-content:space-between}
 .sup__go .btn{order:2;flex:none}
-.sup__go .btn{background:var(--acacia);color:var(--evergreen);border-color:var(--acacia)}   /* acacia Send, evergreen text */
-.sup__go .btn:hover{background:color-mix(in srgb,var(--acacia) 88%,var(--evergreen))}

@@ -100,10 +100,10 @@ export function Conditions({ t }: { t: LandingCopy }) {
     <Fragment key="2">
       <Timeline points={[[2009, k.timeline[0], false], [2015, k.timeline[1], true], [2022, k.timeline[2], false]]} lo={2006} hi={2025} />
       <p className="ch__t" style={{ marginTop: "var(--s6)" }}>{k.trainingTitle}</p>
-      <Split parts={[[20, "var(--lake)", ...k.trainingSplit[0]], [80, "var(--lake-12)", ...k.trainingSplit[1]]]} />
+      <Split parts={[[20, "var(--lake)", ...k.trainingSplit[0]], [80, "var(--ink-30)", ...k.trainingSplit[1]]]} />
     </Fragment>,
     <Years key="3" k={k.years} />,
-    <Split key="4" parts={[[37, "var(--lake)", "37%", k.resultsSplit[0]], [63, "var(--lake-12)", "63%", k.resultsSplit[1]]]} />,
+    <Split key="4" parts={[[37, "var(--lake)", "37%", k.resultsSplit[0]], [63, "var(--ink-30)", "63%", k.resultsSplit[1]]]} />,
   ];
   const figure = (i: number, extra = "") => {
     const tw = k.twiga[i];

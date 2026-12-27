@@ -32,7 +32,7 @@ export function Hero({ t }: { t: LandingCopy }) {
             </span>
             <span className="hero__wl">{h.watch}</span>
           </a>
-          <a className="btn btn--secondary" href={WHATSAPP} {...EXT}>{t.sendHi}</a>
+          <a className="btn btn--accent" href={WHATSAPP} {...EXT}>{t.sendHi}</a>
         </div>
         <div className="hero__belief">
           <blockquote className="hero__bq">

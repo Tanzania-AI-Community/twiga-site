@@ -1,15 +1,21 @@
-/* Brand guide v1: four colours plus acacia, Lexend, 8px spacing, calm motion. Sections use these; they add no new colours. */
+/* The Twiga identity guide: white page, ink, one gold thing in a view; Lexend, 8px spacing, calm motion. Sections use these; they add no new colours. */
 
 :root{
-  --evergreen:#0A261C;--pencil:#2B2D2F;--sky:#F4F8FB;--lake:#24527A;--acacia:#F2B33D;
-  --pencil-85:color-mix(in srgb,var(--pencil) 85%,var(--sky));
-  --sky-85:color-mix(in srgb,var(--sky) 85%,var(--evergreen));
-  --evergreen-4:color-mix(in srgb,var(--evergreen) 4%,var(--sky));
-  --evergreen-10:color-mix(in srgb,var(--evergreen) 10%,var(--sky));
-  --lake-12:color-mix(in srgb,var(--lake) 12%,var(--sky));
-  --line:color-mix(in srgb,var(--pencil) 14%,transparent);
-  --line-strong:color-mix(in srgb,var(--pencil) 55%,transparent);
-  --line-dark:color-mix(in srgb,var(--sky) 20%,transparent);
+  /* colour, from the identity guide: written here and nowhere else */
+  --hero:#F2B33D;       /* gold: leads, one gold thing in a view */
+  --ink:#14171A;        /* text, logo, dark surfaces, main buttons */
+  --page:#FFFFFF;       /* the page */
+  --support-1:#0F5B3F;  /* green: graphics only */
+  --support-2:#24527A;  /* lake blue: graphics only */
+  --error:#9D2A42;      /* error messages only */
+  --ink-90:color-mix(in srgb,var(--ink) 90%,var(--page));
+  --ink-70:color-mix(in srgb,var(--ink) 70%,var(--page)); /* lightest tint for reading text */
+  --ink-50:color-mix(in srgb,var(--ink) 50%,var(--page)); /* large words, or switched off */
+  --ink-30:color-mix(in srgb,var(--ink) 30%,var(--page)); /* thin lines on white, quiet text on ink */
+  /* the earlier guide's names, pointing at the colours above */
+  --evergreen:var(--ink);--pencil:var(--ink);--sky:var(--page);--acacia:var(--hero);--lake:var(--support-2);
+  --pencil-85:var(--ink-70);--sky-85:var(--ink-30);
+  --line:var(--ink-30);--line-strong:var(--ink);--line-dark:var(--ink-70);
   --font:var(--font-lexend),"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
   --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:128px;
   --r-control:6px;--r-card:10px;

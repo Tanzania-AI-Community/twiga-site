@@ -21,7 +21,6 @@ html:not(.past-hero) .top__bar{--tc:var(--evergreen)}
 .top__side a:hover,.top__side a:focus-visible{background-size:100% 1px}
 /* pressed: the link text turns acacia gold to show it was touched, then eases back on release */
 .top__side a{transition:background-size var(--d-base) var(--ease),color var(--d-fast) var(--ease)}
-.top__side a:active{color:var(--acacia);transition:none}
 .top__bar.open .top__side,.top__bar.peek .top__side,.top__bar:focus-within .top__side{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
 .top__bar.open,.top__bar.peek,.top__bar:focus-within{--mk:1.08;--ln:14px;--lo:.9}
 html.scrolled .top__bar{--mk:.8;--ln:16px;--lg:3px;column-gap:40px}

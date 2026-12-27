@@ -17,6 +17,23 @@ import { initTeam } from "./team/behaviour";
    even when React mounts effects twice in development. */
 let started = false;
 
+/** Runs one section's behaviour. A failure is reported but does not stop the sections after it. */
+function run(init: () => void, onFail?: () => void) {
+  try {
+    init();
+  } catch (error) {
+    reportError(error);
+    onFail?.();
+  }
+}
+
+/** Shows everything without motion: the layout for no script and for reduced motion. */
+function showStill() {
+  const html = document.documentElement;
+  html.classList.remove("js");
+  html.classList.add("rm");
+}
+
 /** Starts every section's behaviour, in the order the sections depend on. Renders nothing.
     Pages other than home (`gaps`) start only the shared behaviour: header, media, page scroll and reveals.
     The guide (`guide`) uses only the header. */
@@ -25,31 +42,35 @@ export function LandingScripts({ page = "home" }: { page?: "home" | "gaps" | "gu
     if (started) return;
     started = true;
     const html = document.documentElement;
+    clearTimeout((window as { twigaFallback?: number }).twigaFallback);
+    /* Started after the fallback in LandingDocument: the content already shows, so it stays still.
+       The guide has no such fallback, so it is never marked. */
+    if (page !== "guide" && !html.classList.contains("js")) html.classList.add("rm");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) html.classList.add("rm");
     const rm = html.classList.contains("rm");
     const home = page === "home";
 
-    initHeader();
+    run(initHeader);
     if (page === "guide") {
       html.classList.add("past-hero");
       return;
     }
-    initMedia();
-    if (home) initFilm();
-    initGrain();
-    initPageScroll();
-    if (home) initRailChapters();
+    run(initMedia);
+    if (home) run(initFilm);
+    run(initGrain);
+    run(initPageScroll);
+    if (home) run(initRailChapters);
     if (rm) html.classList.add("past-hero");
     else {
-      if (home) initHero();
-      initReveals();
+      if (home) run(initHero, showStill);
+      run(initReveals, showStill);
     }
     if (!home) return;
-    initConditions();
-    initOffers();
-    initTeam();
-    initSupport();
-    initRailDrop();
+    run(initConditions);
+    run(initOffers, () => document.querySelector(".fx")?.classList.add("fx--in"));
+    run(initTeam);
+    run(initSupport);
+    run(initRailDrop);
   }, [page]);
   return null;
 }

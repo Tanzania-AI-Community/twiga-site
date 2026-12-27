@@ -11,7 +11,7 @@ function initMapAndSteps(){
 const S=document.getElementById('ch02'),MAP=TZMAP;if(!S||!MAP||!document.getElementById('cn-svg'))return;const L=S.dataset;
 const V={'Dar es Salaam':844,'Mwanza':691,'Geita':617,'Pwani':578,'Rukwa':561,'Morogoro':553,'Shinyanga':552,'Mara':551,'Arusha':549,'Kagera':541,'Mbeya':532,'Katavi':518,'Dodoma':507,'Singida':504,'Kigoma':498,'Simiyu':484,'Tabora':483,'Manyara':478,'Iringa':467,'Tanga':465,'Songwe':438,'Njombe':426,'Mtwara':401,'Kilimanjaro':391,'Ruvuma':385,'Lindi':358};
 const PT={'Katavi':94,'Geita':82,'Shinyanga':78,'Kigoma':77,'Simiyu':75,'Singida':74,'Tabora':73,'Dodoma':72,'Rukwa':70,'Mara':70,'Kagera':66,'Mwanza':64,'Songwe':62,'Tanga':58,'Ruvuma':58,'Morogoro':58,'Dar es Salaam':57,'Manyara':55,'Pwani':54,'Mtwara':54,'Lindi':53,'Mbeya':51,'Arusha':51,'Iringa':50,'Njombe':43,'Kilimanjaro':37};
-const LO=358,HI=844,col=v=>`color-mix(in oklab, var(--lake) ${Math.round(10+(v-LO)/(HI-LO)*90)}%, var(--sky))`;
+const LO=358,HI=844,col=v=>`color-mix(in oklab, var(--lake) ${Math.round(20+(v-LO)/(HI-LO)*80)}%, var(--page))`;
 const svg=document.getElementById('cn-svg'),NS='http://www.w3.org/2000/svg',fig=document.getElementById('cn-cmap');
 svg.setAttribute('viewBox',`0 0 ${MAP.w} ${MAP.h}`);
 const g=document.createElementNS(NS,'g');svg.appendChild(g);

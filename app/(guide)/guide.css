@@ -25,6 +25,13 @@
   --color-wa-bubble: #dcf8c6;
 }
 
+/* The guide's own quiet tints, for its panels and selected rows. The landing page does not use them. */
+:root {
+  --evergreen-4: color-mix(in srgb, var(--ink) 4%, var(--page));
+  --evergreen-10: color-mix(in srgb, var(--ink) 10%, var(--page));
+  --lake-12: color-mix(in srgb, var(--support-2) 12%, var(--page));
+}
+
 @layer base {
   * {
     border-color: var(--line);

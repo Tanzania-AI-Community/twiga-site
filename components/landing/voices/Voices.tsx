@@ -7,12 +7,13 @@ import type { LandingCopy } from "@/content/landing/types";
 
 import { Label, Picture } from "../shared/ui";
 
-/** Teachers, in their own words: three tilted cards. Not shown while the quotes are placeholders. */
+/** Teachers, in their own words: three tilted cards.
+    Placeholder quotes show locally and on previews, never on the live site. */
 export function Voices({ t }: { t: LandingCopy }) {
-  if (PLACEHOLDER_TEACHER_QUOTES) return null;
+  if (PLACEHOLDER_TEACHER_QUOTES && process.env.VERCEL_ENV === "production") return null;
   const v = t.voices;
   return (
-    <section className="tvoices" data-ch="4" data-tone="tint">
+    <section className="tvoices" data-ch="4" data-tone="tint" data-placeholder={PLACEHOLDER_TEACHER_QUOTES || undefined}>
       <div className="tvoices__head">
         <Label>{v.kicker}</Label>
         <h2 className="tvoices__t" data-reveal>{v.title}</h2>

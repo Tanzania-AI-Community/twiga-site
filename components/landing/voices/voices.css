@@ -1,12 +1,11 @@
 /* teachers, in their own words */
 
-.tvoices{background:var(--evergreen-4)}
 
 /* teachers' words: three cards, tilted a little like notes on a board */
 .tvoices{padding:var(--s9) var(--pad)}
 .tvoices__head{max-width:720px;margin-bottom:var(--s7)}
 .tvoices__row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);align-items:start}
-.tv__card{padding:var(--s3);border-radius:var(--r-card);background:var(--sky);transform:rotate(-1.6deg)}
+.tv__card{padding:var(--s3);border:1px solid var(--ink);border-radius:var(--r-card);background:var(--sky);transform:rotate(-1.6deg)}
 .tv:nth-child(2) .tv__card{transform:rotate(1.2deg);margin-top:var(--s5)}
 .tv:nth-child(3) .tv__card{transform:rotate(-.8deg)}
 .tv__ph{aspect-ratio:4/3;border-radius:var(--r-control);overflow:hidden}

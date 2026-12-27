@@ -34,7 +34,7 @@ The landing page:
 ## Design rules
 
 - Calm motion: native scroll, one hero frame opening, arrivals that rise once. No pinning, scroll-jacking or scrubbed effects without asking.
-- Brand guide v1: evergreen, pencil, sky, lake, with acacia as the accent; Lexend for all text; 8px spacing.
+- Brand book: gold `#F2B33D` with ink `#14171A` on a white page, one gold thing per view; green and lake for charts and graphics only; the logo always ink in its white circle; Lexend for all text; 8px spacing. The older token names (`--evergreen`, `--pencil`, `--sky`, `--acacia`) point to these colours.
 - No blur and no shadows; motion uses opacity and translate only.
 - Plain copy: one simple sentence per heading, no eyebrow slogans.
 - Sources: a fact gets a small "i" next to it (hover or tap shows the source).
@@ -42,7 +42,7 @@ The landing page:
 ## Content rules
 
 - Every number needs a real source we have read. If it can't be verified, leave it out.
-- Testimonials are general: subject and form only, no names, no towns. Invented quotes stay flagged (`PLACEHOLDER_TEACHER_QUOTES` in `content/landing/shared.ts`) until real ones arrive.
+- Testimonials are general: subject and form only, no names, no towns. Invented quotes stay flagged (`PLACEHOLDER_TEACHER_QUOTES` in `content/landing/shared.ts`) until real ones arrive; while flagged they show locally and on previews, not on the live site.
 - Students' faces show only in clips with consent, or where students are seen from behind.
 
 ## Check it (browser)
