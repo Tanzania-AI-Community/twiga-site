@@ -78,27 +78,27 @@ export function StatusActions({
     {
       state: "active",
       label: "Set Active",
-      icon: <Zap className="w-4 h-4 text-green-500" />,
+      icon: <Zap className="w-4 h-4 text-twiga-forest" />,
     },
     {
       state: "inactive",
       label: "Set Inactive",
-      icon: <UserMinus className="w-4 h-4 text-gray-400" />,
+      icon: <UserMinus className="w-4 h-4 text-twiga-text-muted" />,
     },
     {
       state: "onboarding",
       label: "Set Onboarding",
-      icon: <Clock className="w-4 h-4 text-blue-500" />,
+      icon: <Clock className="w-4 h-4 text-twiga-forest-mid" />,
     },
     {
       state: "rate_limited",
       label: "Rate Limit",
-      icon: <AlertTriangle className="w-4 h-4 text-yellow-500" />,
+      icon: <AlertTriangle className="w-4 h-4 text-twiga-text" />,
     },
     {
       state: "in_review",
       label: "Set In Review",
-      icon: <Eye className="w-4 h-4 text-purple-500" />,
+      icon: <Eye className="w-4 h-4 text-twiga-forest-mid" />,
     },
   ];
 
@@ -113,7 +113,7 @@ export function StatusActions({
         <Button
           size="sm"
           variant="outline"
-          className="h-7 px-2 text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+          className="h-7 px-2 text-twiga-forest-mid hover:text-twiga-forest-mid hover:bg-twiga-forest-pale"
           onClick={onViewDetails}
           title="View details"
         >
@@ -126,7 +126,7 @@ export function StatusActions({
         <Button
           size="sm"
           variant="outline"
-          className="h-7 px-2 text-green-600 hover:text-green-700 hover:bg-green-50"
+          className="h-7 px-2 text-twiga-forest hover:text-twiga-forest hover:bg-twiga-forest-pale"
           onClick={() => handleStateUpdate("approved")}
           disabled={stateLoading !== null}
           title="Approve user"
@@ -144,7 +144,7 @@ export function StatusActions({
         <Button
           size="sm"
           variant="outline"
-          className="h-7 px-2 text-red-600 hover:text-red-700 hover:bg-red-50"
+          className="h-7 px-2 text-twiga-text hover:text-twiga-text hover:bg-twiga-cream-dark"
           onClick={() => handleStateUpdate("blocked")}
           disabled={stateLoading !== null}
           title="Block user"
@@ -192,7 +192,7 @@ export function StatusActions({
                 onClick={() => handleStateUpdate("approved")}
                 className="cursor-pointer"
               >
-                <UserCheck className="w-4 h-4 text-green-500 mr-2" />
+                <UserCheck className="w-4 h-4 text-twiga-forest mr-2" />
                 Unblock (Approve)
               </DropdownMenuItem>
             </>

@@ -13,7 +13,7 @@ import { useGuideVideo } from "./GuideVideoProvider";
 
 const GuideVideoPlayer = dynamic(() => import("./GuideVideoPlayer"), {
   ssr: false,
-  loading: () => <div className="size-full bg-twiga-cream-mid" />,
+  loading: () => <div className="size-full bg-evergreen-4" />,
 });
 
 /**
@@ -37,7 +37,7 @@ export default function GuideVideoStage() {
           controls layered on top come with it. */}
       <div
         ref={containerRef}
-        className="relative aspect-video w-full overflow-hidden border-b border-twiga-cream-dark bg-twiga-cream-mid [&:fullscreen]:aspect-auto [&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:border-0 [&:fullscreen]:bg-black"
+        className="relative aspect-video w-full overflow-hidden border-b border-line bg-evergreen-4 [&:fullscreen]:aspect-auto [&:fullscreen]:h-screen [&:fullscreen]:w-screen [&:fullscreen]:border-0 [&:fullscreen]:bg-evergreen"
       >
         <GuideVideoPlayer
           video={video}
@@ -56,7 +56,7 @@ export default function GuideVideoStage() {
           href={whatsappLink(video.whatsappCta.message)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-twiga-wa-dark py-2.5 pl-4 pr-3.5 text-sm font-semibold text-white shadow-[0_6px_18px_-8px_rgba(18,140,126,0.9)] transition-colors hover:bg-twiga-wa"
+          className="group inline-flex shrink-0 items-center gap-2.5 rounded-md bg-evergreen py-2.5 pl-4 pr-3.5 text-sm font-semibold text-sky transition-colors hover:bg-lake"
         >
           <WhatsAppIcon className="size-[18px]" />
           {video.whatsappCta.label}

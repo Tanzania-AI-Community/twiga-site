@@ -46,10 +46,10 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
       {/* No track switcher: each track is its own destination in the site
           header, so offering the other audience mid-read only muddied which
           guide you were in. */}
-      <div className="sticky top-0 z-10 bg-twiga-cream/95 px-4 pb-3 pt-4 backdrop-blur-sm lg:px-5">
+      <div className="sticky top-0 z-10 bg-sky/95 px-4 pb-3 pt-4 lg:px-5">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-twiga-text-light"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-pencil-85"
             strokeWidth={1.75}
           />
           <input
@@ -58,14 +58,14 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={`Search ${track.shortTitle.toLowerCase()} docs`}
             aria-label={`Search the ${track.title} guide`}
-            className="h-10 w-full rounded-md border border-twiga-cream-dark bg-white/70 pl-9 pr-9 text-sm text-twiga-text placeholder:text-twiga-text-light focus:border-twiga-forest-light focus:outline-none focus:ring-2 focus:ring-twiga-forest-light/20"
+            className="h-10 w-full rounded-md border border-line bg-sky pl-9 pr-9 text-sm text-pencil placeholder:text-pencil-85 focus:border-lake focus:outline-none focus:ring-2 focus:ring-lake"
           />
           {searching ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-twiga-text-light transition-colors hover:bg-twiga-cream-mid hover:text-twiga-forest"
+              className="absolute right-2 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-pencil-85 transition-colors hover:bg-evergreen-4 hover:text-evergreen"
             >
               <X className="size-3.5" strokeWidth={2} />
             </button>
@@ -101,23 +101,23 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
                       setCollapsed((prev) => ({ ...prev, [key]: !isCollapsed }))
                     }
                     aria-expanded={!isCollapsed}
-                    className="group flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-twiga-cream-mid"
+                    className="group flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-evergreen-4"
                   >
                     <section.icon
                       className={cn(
                         "size-4 shrink-0 transition-colors",
                         hasActive
-                          ? "text-twiga-red-dark"
-                          : "text-twiga-forest-light",
+                          ? "text-lake"
+                          : "text-lake",
                       )}
                       strokeWidth={1.75}
                     />
-                    <span className="flex-1 text-[0.8125rem] font-semibold uppercase tracking-wide text-twiga-forest">
+                    <span className="flex-1 text-[0.8125rem] font-semibold uppercase tracking-wide text-evergreen">
                       {section.title}
                     </span>
                     <ChevronRight
                       className={cn(
-                        "size-3.5 shrink-0 text-twiga-text-light transition-transform duration-200",
+                        "size-3.5 shrink-0 text-pencil-85 transition-transform duration-200",
                         !isCollapsed && "rotate-90",
                       )}
                       strokeWidth={2.25}
@@ -125,7 +125,7 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
                   </button>
 
                   {!isCollapsed ? (
-                    <ul className="ml-[1.0625rem] mt-0.5 border-l border-twiga-cream-dark pl-2.5">
+                    <ul className="ml-[1.0625rem] mt-0.5 border-l border-line pl-2.5">
                       {section.items.map((item) => {
                         const isActive = item.href === pathname;
                         return (
@@ -137,15 +137,15 @@ export default function GuideSidebar({ onNavigate }: GuideSidebarProps) {
                               className={cn(
                                 "relative -ml-[calc(0.625rem+1px)] flex items-center gap-2 border-l-2 py-1.5 pl-3 pr-2 text-sm transition-colors",
                                 isActive
-                                  ? "border-twiga-red font-semibold text-twiga-forest"
-                                  : "border-transparent font-light text-twiga-text-muted hover:border-twiga-forest-light hover:text-twiga-forest",
+                                  ? "border-evergreen font-semibold text-evergreen"
+                                  : "border-transparent font-normal text-pencil-85 hover:border-lake hover:text-evergreen",
                               )}
                             >
                               <span className="min-w-0 flex-1 truncate">
                                 {item.title}
                               </span>
                               {item.badge ? (
-                                <span className="shrink-0 rounded-full bg-twiga-forest-pale px-1.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-twiga-forest-mid">
+                                <span className="shrink-0 rounded-md bg-lake-12 px-1.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-lake">
                                   {item.badge}
                                 </span>
                               ) : null}
@@ -179,7 +179,7 @@ function SearchResults({
 }) {
   if (results.length === 0) {
     return (
-      <p className="px-3 py-6 text-sm font-light leading-relaxed text-twiga-text-muted">
+      <p className="px-3 py-6 text-sm font-normal leading-relaxed text-pencil-85">
         No pages matched that search in this guide. Try a shorter phrase.
       </p>
     );
@@ -193,40 +193,40 @@ function SearchResults({
             href={result.href}
             onClick={onNavigate}
             aria-current={result.page.href === pathname ? "page" : undefined}
-            className="group block rounded-md px-2.5 py-2 transition-colors hover:bg-white"
+            className="group block rounded-md px-2.5 py-2 transition-colors hover:bg-evergreen-4"
           >
             <span className="flex items-center gap-2">
-              <span className="min-w-0 flex-1 truncate text-sm font-medium text-twiga-forest">
+              <span className="min-w-0 flex-1 truncate text-sm font-medium text-evergreen">
                 {result.page.title}
               </span>
               <CornerDownLeft
-                className="size-3.5 shrink-0 text-twiga-text-light opacity-0 transition-opacity group-hover:opacity-100"
+                className="size-3.5 shrink-0 text-pencil-85 opacity-0 transition-opacity group-hover:opacity-100"
                 strokeWidth={2}
               />
             </span>
             {/* The heading sits beside the section so it is obvious the link
                 lands inside the page rather than at the top of it. */}
-            <span className="mt-0.5 flex items-center gap-1 text-xs font-light text-twiga-text-muted">
+            <span className="mt-0.5 flex items-center gap-1 text-xs font-normal text-pencil-85">
               <span className="min-w-0 truncate">{result.page.section}</span>
               {result.headingText ? (
                 <>
                   <ChevronRight
-                    className="size-3 shrink-0 text-twiga-text-light"
+                    className="size-3 shrink-0 text-pencil-85"
                     strokeWidth={2.25}
                   />
-                  <span className="min-w-0 flex-1 truncate text-twiga-forest-mid">
+                  <span className="min-w-0 flex-1 truncate text-lake">
                     {result.headingText}
                   </span>
                 </>
               ) : null}
             </span>
             {result.snippet ? (
-              <span className="mt-1 line-clamp-2 text-xs font-light leading-relaxed text-twiga-text-light">
+              <span className="mt-1 line-clamp-2 text-xs font-normal leading-relaxed text-pencil-85">
                 {highlightParts(result.snippet, tokens).map((part, index) =>
                   part.hit ? (
                     <mark
                       key={index}
-                      className="rounded-[2px] bg-twiga-forest-pale px-px text-twiga-forest"
+                      className="rounded-md bg-lake-12 px-px text-evergreen"
                     >
                       {part.text}
                     </mark>

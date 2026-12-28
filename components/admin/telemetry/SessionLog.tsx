@@ -29,8 +29,8 @@ export function SessionLog({ recent, longest }: { recent: SessionEntry[]; longes
             className={cn(
               "h-7 rounded-md border px-2.5 text-xs font-medium",
               view === v
-                ? "border-green-600 bg-green-600 text-white"
-                : "bg-white text-slate-700 hover:bg-green-50"
+                ? "border-twiga-forest bg-twiga-forest text-twiga-cream"
+                : "bg-twiga-cream text-twiga-text hover:bg-twiga-forest-pale"
             )}
           >
             {v === "recent" ? "Most recent" : "Longest"}
@@ -52,9 +52,9 @@ export function SessionLog({ recent, longest }: { recent: SessionEntry[]; longes
           </thead>
           <tbody>
             {rows.map((r, i) => (
-              <tr key={`${r.started}-${r.teacher}-${i}`} className="border-b last:border-0 hover:bg-green-50/40">
+              <tr key={`${r.started}-${r.teacher}-${i}`} className="border-b last:border-0 hover:bg-twiga-forest-pale/40">
                 <td className={`${td} whitespace-nowrap`}>{r.started}</td>
-                <td className={`${td} font-medium text-slate-900`}>{r.teacher}</td>
+                <td className={`${td} font-medium text-twiga-text`}>{r.teacher}</td>
                 <td className={td}>
                   {r.subjects.length === 0 ? (
                     <span className="text-muted-foreground">–</span>
@@ -73,7 +73,7 @@ export function SessionLog({ recent, longest }: { recent: SessionEntry[]; longes
                   ) : (
                     <div className="flex flex-wrap gap-1">
                       {r.tools.map((t) => (
-                        <span key={t} className="rounded-full border border-green-200 bg-green-50 px-1.5 py-px text-[10.5px] text-green-800">
+                        <span key={t} className="rounded-md border border-twiga-forest-line bg-twiga-forest-pale px-1.5 py-px text-[10.5px] text-twiga-forest">
                           {TOOL_LABELS[t] ?? t}
                         </span>
                       ))}
@@ -84,12 +84,12 @@ export function SessionLog({ recent, longest }: { recent: SessionEntry[]; longes
                 <td className={`${td} text-right whitespace-nowrap`}>{formatMinutes(r.minutes)}</td>
                 <td className={`${td} text-right`}>
                   {r.hadFailure ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-twiga-text">
                       <AlertTriangle className="h-3 w-3" />
                       Failure
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-green-700">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-twiga-forest">
                       <Check className="h-3 w-3" />
                       OK
                     </span>

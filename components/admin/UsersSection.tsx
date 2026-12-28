@@ -14,7 +14,7 @@ export async function UsersSection() {
   const users = await getUsers(filters);
 
   return (
-    <Card className="rounded-md shadow-xs">
+    <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Users className="w-5 h-5" />

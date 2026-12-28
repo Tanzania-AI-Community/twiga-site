@@ -17,15 +17,15 @@ export function GuideHeading({
   return (
     <header className="not-prose mb-9">
       {eyebrow ? (
-        <p className="mb-2.5 text-xs font-semibold uppercase tracking-widest text-twiga-red-dark">
+        <p className="mb-2.5 text-xs font-semibold uppercase tracking-widest text-lake">
           {eyebrow}
         </p>
       ) : null}
-      <h1 className="font-sans text-[clamp(1.8rem,3vw,2.35rem)] font-semibold leading-tight tracking-tight text-twiga-forest">
+      <h1 className="font-sans text-[clamp(1.8rem,3vw,2.35rem)] font-semibold leading-tight tracking-tight text-evergreen">
         {title}
       </h1>
       {description ? (
-        <p className="mt-3.5 text-[1.0625rem] font-normal leading-relaxed text-twiga-text-muted">
+        <p className="mt-3.5 text-[1.0625rem] font-normal leading-relaxed text-pencil-85">
           {description}
         </p>
       ) : null}
@@ -41,18 +41,18 @@ export function GuideHeading({
 const calloutStyles = {
   note: {
     icon: Info,
-    bar: "bg-twiga-forest-light",
-    accent: "text-twiga-forest-mid",
+    bar: "bg-lake",
+    accent: "text-lake",
   },
   tip: {
     icon: Lightbulb,
-    bar: "bg-twiga-forest-mid",
-    accent: "text-twiga-forest-mid",
+    bar: "bg-lake",
+    accent: "text-lake",
   },
   warning: {
     icon: AlertTriangle,
-    bar: "bg-twiga-red",
-    accent: "text-twiga-red-dark",
+    bar: "bg-lake",
+    accent: "text-lake",
   },
 } as const;
 
@@ -71,7 +71,7 @@ export function Callout({
   return (
     // Square block, rounded bar: the radius belongs to the accent, so the bar
     // reads as standing beside the text rather than as a boxed panel.
-    <div className="guide-callout not-prose relative my-6 flex gap-3 bg-twiga-cream py-3.5 pl-5 pr-4">
+    <div className="guide-callout not-prose relative my-6 flex gap-3 bg-sky py-3.5 pl-5 pr-4">
       <span
         aria-hidden
         className={cn("absolute inset-y-1 left-0 w-1 rounded-full", style.bar)}
@@ -80,9 +80,9 @@ export function Callout({
         className={cn("mt-0.5 size-[17px] shrink-0", style.accent)}
         strokeWidth={1.9}
       />
-      <div className="min-w-0 text-sm font-normal leading-relaxed text-twiga-text [&>p+p]:mt-2.5 [&>ul]:mt-1.5 [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-4">
+      <div className="min-w-0 text-sm font-normal leading-relaxed text-pencil [&>p+p]:mt-2.5 [&>ul]:mt-1.5 [&>ul]:list-disc [&>ul]:space-y-1 [&>ul]:pl-4">
         {title ? (
-          <p className="mb-1 font-semibold text-twiga-forest">{title}</p>
+          <p className="mb-1 font-semibold text-evergreen">{title}</p>
         ) : null}
         {children}
       </div>
@@ -103,11 +103,11 @@ export function Step({
 }) {
   return (
     <li className="relative pl-10">
-      <h3 className="font-sans text-base font-semibold tracking-tight text-twiga-forest">
+      <h3 className="font-sans text-base font-semibold tracking-tight text-evergreen">
         {title}
       </h3>
       {children ? (
-        <div className="mt-1.5 text-sm font-normal leading-relaxed text-twiga-text-muted">
+        <div className="mt-1.5 text-sm font-normal leading-relaxed text-pencil-85">
           {children}
         </div>
       ) : null}
@@ -134,9 +134,9 @@ export function GuideCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-md border border-twiga-cream-dark bg-white px-4 py-4 transition-all hover:-translate-y-px hover:border-twiga-forest-light hover:bg-twiga-forest-pale/40"
+      className="group flex flex-col rounded-lg bg-evergreen-4 px-4 py-4 transition-colors hover:bg-lake-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-evergreen"
     >
-      <span className="flex items-center gap-1.5 font-sans text-[0.95rem] font-semibold tracking-tight text-twiga-forest">
+      <span className="flex items-center gap-1.5 font-sans text-[0.95rem] font-semibold tracking-tight text-evergreen">
         {title}
         <ArrowRight
           className="size-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
@@ -144,7 +144,7 @@ export function GuideCard({
         />
       </span>
       {description ? (
-        <span className="mt-1.5 text-sm font-normal leading-relaxed text-twiga-text-muted">
+        <span className="mt-1.5 text-sm font-normal leading-relaxed text-pencil-85">
           {description}
         </span>
       ) : null}
@@ -159,9 +159,9 @@ export function ChatSample({
   messages: { from: "teacher" | "twiga"; text: string }[];
 }) {
   return (
-    <div className="not-prose my-6 overflow-hidden rounded-md border border-twiga-cream-dark">
-      <div className="flex items-center gap-2.5 bg-twiga-wa-dark px-3.5 py-2.5">
-        <span className="flex size-7 items-center justify-center rounded-full bg-twiga-wa font-sans text-xs font-semibold text-white">
+    <div className="not-prose my-6 overflow-hidden rounded-md border border-line">
+      <div className="flex items-center gap-2.5 bg-wa-dark px-3.5 py-2.5">
+        <span className="flex size-7 items-center justify-center rounded-full bg-wa font-sans text-xs font-semibold text-white">
           T
         </span>
         <span className="text-[0.8125rem] font-semibold text-white">Twiga</span>
@@ -171,9 +171,9 @@ export function ChatSample({
           <p
             key={index}
             className={cn(
-              "max-w-[85%] whitespace-pre-line rounded-[10px] px-3 py-2 text-[0.82rem] leading-snug text-twiga-text",
+              "max-w-[85%] whitespace-pre-line rounded-[10px] px-3 py-2 text-[0.82rem] leading-snug text-pencil",
               message.from === "teacher"
-                ? "self-end rounded-br-[3px] bg-twiga-wa-bubble"
+                ? "self-end rounded-br-[3px] bg-wa-bubble"
                 : "self-start rounded-bl-[3px] bg-white",
             )}
           >

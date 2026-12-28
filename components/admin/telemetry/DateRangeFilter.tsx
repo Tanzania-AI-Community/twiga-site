@@ -4,10 +4,12 @@ import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CalendarRange, Loader2 } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
 import { tzDay } from "@/lib/time-zone";
 import { useReportingTimeZone } from "@/components/admin/TimeZoneProvider";
 import { cn } from "@/lib/utils";
-
 
 /** YYYY-MM-DD in the reporting time zone, `days` before today. */
 function zoneDay(timeZone: string, daysAgo = 0): string {
@@ -26,19 +28,30 @@ const PRESETS: Preset[] = [
 
 /**
  * Date range for the whole telemetry page, kept in the URL (?from=&to=) so a
- * view can be shared. Empty "to" means up to now. Dates are days in the reporting time zone.
+ * view can be shared. Empty "to" means up to now. Dates are days in the
+ * reporting time zone. Lives in the admin dock; the choices open above it.
  */
-export function DateRangeFilter({ from, to }: { from: string; to: string }) {
+export function DateRangeFilter({
+  from,
+  to,
+  triggerClassName,
+}: {
+  from: string;
+  to: string;
+  triggerClassName?: string;
+}) {
   const timeZone = useReportingTimeZone();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
   const [pending, startTransition] = React.useTransition();
+  const [open, setOpen] = React.useState(false);
   const [custom, setCustom] = React.useState({ from, to });
 
   React.useEffect(() => setCustom({ from, to }), [from, to]);
 
-  const active = PRESETS.find((p) => p.from(timeZone) === from && p.to() === to)?.key ?? "custom";
+  const preset = PRESETS.find((p) => p.from(timeZone) === from && p.to() === to);
+  const label = preset?.label ?? `${from || "Start"} to ${to || "today"}`;
 
   const apply = (nextFrom: string, nextTo: string) => {
     const q = new URLSearchParams(params.toString());
@@ -46,69 +59,81 @@ export function DateRangeFilter({ from, to }: { from: string; to: string }) {
     else q.delete("from");
     if (nextTo) q.set("to", nextTo);
     else q.delete("to");
+    setOpen(false);
     startTransition(() => router.push(`${pathname}${q.size ? `?${q}` : ""}`, { scroll: false }));
   };
 
   const valid = !custom.from || !custom.to || custom.from <= custom.to;
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <CalendarRange className="h-4 w-4 text-green-700" />
-      <div className="flex flex-wrap gap-1" role="group" aria-label="Date range">
-        {PRESETS.map((p) => (
-          <button
-            key={p.key}
-            type="button"
-            aria-pressed={active === p.key}
-            onClick={() => apply(p.from(timeZone), p.to())}
-            className={cn(
-              "h-8 rounded-md border px-2.5 text-xs font-medium transition-colors",
-              active === p.key
-                ? "border-green-600 bg-green-600 text-white"
-                : "bg-white text-slate-700 hover:bg-green-50"
-            )}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
-      <form
-        className={cn(
-          "flex items-center gap-1 rounded-md border bg-white px-1.5 py-0.5",
-          active === "custom" && "border-green-600 ring-1 ring-green-600/30"
-        )}
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (valid) apply(custom.from, custom.to);
-        }}
-      >
-        <input
-          type="date"
-          aria-label="From"
-          value={custom.from}
-          max={custom.to || zoneDay(timeZone)}
-          onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))}
-          className="h-7 bg-transparent text-xs text-slate-700 focus:outline-none"
-        />
-        <span className="text-xs text-muted-foreground">to</span>
-        <input
-          type="date"
-          aria-label="To"
-          value={custom.to}
-          min={custom.from || undefined}
-          max={zoneDay(timeZone)}
-          onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))}
-          className="h-7 bg-transparent text-xs text-slate-700 focus:outline-none"
-        />
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
         <button
-          type="submit"
-          disabled={!valid}
-          className="h-7 rounded px-2 text-xs font-semibold text-green-700 hover:bg-green-50 disabled:text-muted-foreground"
+          type="button"
+          className={cn(triggerClassName, "data-[state=open]:bg-twiga-cream/15 data-[state=open]:text-twiga-cream")}
         >
-          Apply
+          {pending ? (
+            <Loader2 className="h-4 w-4 flex-none animate-spin" aria-label="Loading" />
+          ) : (
+            <CalendarRange className="h-4 w-4 flex-none" />
+          )}
+          <span className="whitespace-nowrap max-sm:max-w-[7rem] max-sm:truncate">{label}</span>
         </button>
-      </form>
-      {pending && <Loader2 className="h-4 w-4 animate-spin text-green-700" aria-label="Loading" />}
-    </div>
+      </PopoverTrigger>
+      <PopoverContent side="top" align="center" sideOffset={10} className="w-72 rounded-md p-3">
+        <div className="flex flex-col gap-1" role="group" aria-label="Date range">
+          {PRESETS.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              aria-pressed={preset?.key === p.key}
+              onClick={() => apply(p.from(timeZone), p.to())}
+              className={cn(
+                "h-9 rounded-md px-3 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                preset?.key === p.key
+                  ? "bg-twiga-forest text-twiga-cream"
+                  : "text-twiga-text hover:bg-twiga-forest-pale"
+              )}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+        <form
+          className="mt-3 flex flex-col gap-2 border-t border-border pt-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (valid) apply(custom.from, custom.to);
+          }}
+        >
+          <div className="grid grid-cols-2 gap-2">
+            <label className="flex flex-col gap-1 text-xs font-medium text-twiga-text-muted">
+              From
+              <input
+                type="date"
+                value={custom.from}
+                max={custom.to || zoneDay(timeZone)}
+                onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))}
+                className="h-9 rounded-md border border-input bg-twiga-cream px-2 text-xs text-twiga-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-xs font-medium text-twiga-text-muted">
+              To
+              <input
+                type="date"
+                value={custom.to}
+                min={custom.from || undefined}
+                max={zoneDay(timeZone)}
+                onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))}
+                className="h-9 rounded-md border border-input bg-twiga-cream px-2 text-xs text-twiga-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </label>
+          </div>
+          <Button type="submit" size="sm" disabled={!valid}>
+            Apply dates
+          </Button>
+        </form>
+      </PopoverContent>
+    </Popover>
   );
 }

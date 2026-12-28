@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-weight-thin: 400;
+  --font-weight-extralight: 400;
+  --font-weight-light: 400;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
+  /* Brand guide v1: evergreen, pencil, sky, lake and the acacia accent, with strengths of them; no other colours. */
+  --color-twiga-cream: #f4f8fb;
+  --color-twiga-cream-mid: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --color-twiga-cream-dark: color-mix(in srgb, #0a261c 10%, #f4f8fb);
+  --color-twiga-forest: #0a261c;
+  --color-twiga-forest-mid: #24527a;
+  --color-twiga-forest-light: #24527a;
+  --color-twiga-forest-pale: color-mix(in srgb, #24527a 12%, #f4f8fb);
+  --color-twiga-forest-line: color-mix(in srgb, #24527a 30%, #f4f8fb);
+  --color-twiga-acacia: #f2b33d;
+  --color-twiga-red: #f2b33d;
+  --color-twiga-red-dark: #24527a;
+  --color-twiga-red-light: #f2b33d;
+  --color-twiga-red-pale: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --color-twiga-red-line: color-mix(in srgb, #2b2d2f 14%, #f4f8fb);
+  --color-twiga-text: #2b2d2f;
+  --color-twiga-text-muted: color-mix(in srgb, #2b2d2f 85%, #f4f8fb);
+  --color-twiga-text-light: color-mix(in srgb, #2b2d2f 85%, #f4f8fb);
+  --color-twiga-wa: #25d366;
+  --color-twiga-wa-dark: #128c7e;
+  --color-twiga-wa-bubble: #dcf8c6;
+  --color-twiga-footer: #0a261c;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f4f8fb;
+  --foreground: #2b2d2f;
+  --card: #f4f8fb;
+  --card-foreground: #2b2d2f;
+  --popover: #f4f8fb;
+  --popover-foreground: #2b2d2f;
+  --primary: #0a261c;
+  --primary-foreground: #f4f8fb;
+  --secondary: color-mix(in srgb, #24527a 12%, #f4f8fb);
+  --secondary-foreground: #24527a;
+  --muted: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --muted-foreground: color-mix(in srgb, #2b2d2f 85%, #f4f8fb);
+  --accent: color-mix(in srgb, #24527a 12%, #f4f8fb);
+  --accent-foreground: #0a261c;
+  --destructive: #2b2d2f;
+  --destructive-foreground: #2b2d2f;
+  --border: color-mix(in srgb, #2b2d2f 14%, transparent);
+  --input: color-mix(in srgb, #2b2d2f 55%, transparent);
+  --ring: #24527a;
+  --chart-1: #0a261c;
+  --chart-2: #24527a;
+  --chart-3: #f2b33d;
+  --chart-4: color-mix(in srgb, #0a261c 55%, #f4f8fb);
+  --chart-5: color-mix(in srgb, #24527a 55%, #f4f8fb);
+  --radius: 10px;
+  --sidebar: color-mix(in srgb, #0a261c 4%, #f4f8fb);
+  --sidebar-foreground: #2b2d2f;
+  --sidebar-primary: #0a261c;
+  --sidebar-primary-foreground: #f4f8fb;
+  --sidebar-accent: color-mix(in srgb, #24527a 12%, #f4f8fb);
+  --sidebar-accent-foreground: #0a261c;
+  --sidebar-border: color-mix(in srgb, #2b2d2f 14%, transparent);
+  --sidebar-ring: #24527a;
+}
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-xs: 6px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}

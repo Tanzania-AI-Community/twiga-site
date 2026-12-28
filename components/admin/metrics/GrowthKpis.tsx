@@ -12,7 +12,7 @@ function Trend({ window }: { window: WindowComparison }) {
   if (pct === null) {
     if (window.current === 0) return null;
     return (
-      <span className="inline-flex items-center gap-0.5 text-sm font-semibold text-green-600">
+      <span className="inline-flex items-center gap-0.5 text-sm font-semibold text-twiga-forest">
         <ArrowUpRight className="h-3.5 w-3.5" />
         new
       </span>
@@ -24,7 +24,7 @@ function Trend({ window }: { window: WindowComparison }) {
   return (
     <span
       className={`inline-flex items-center gap-0.5 text-sm font-semibold ${
-        up ? "text-green-600" : "text-red-600"
+        up ? "text-twiga-forest" : "text-twiga-text"
       }`}
     >
       <Arrow className="h-3.5 w-3.5" />
@@ -54,22 +54,22 @@ export function WindowKpiColumn({
   emptyLabel: string | null;
 }) {
   return (
-    <div className="grid h-full gap-px overflow-hidden rounded-md border bg-border shadow-xs lg:grid-rows-3 max-lg:grid-cols-3 max-sm:grid-cols-1">
+    <div className="grid h-full gap-px overflow-hidden rounded-lg bg-border lg:grid-rows-3 max-lg:grid-cols-3 max-sm:grid-cols-1">
       {segments.map((segment) => (
         <div
           key={segment.label}
           className="group relative flex flex-col justify-center bg-card px-4 py-3"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-slate-600">
+            <span className="text-xs font-medium text-twiga-text-muted">
               {segment.label}
             </span>
-            <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-700">
+            <span className="rounded-md bg-twiga-forest-pale px-2 py-0.5 text-[10px] font-semibold text-twiga-forest">
               Global
             </span>
           </div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-2xl font-bold leading-none text-slate-900">
+            <span className="text-2xl font-semibold leading-none text-twiga-text">
               {segment.data.current}
             </span>
             <Trend window={segment.data} />

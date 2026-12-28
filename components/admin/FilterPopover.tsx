@@ -46,14 +46,14 @@ const presets = [
 ];
 
 /**
- * Dashboard filters, grouped behind a single "Filters" button in the nav.
+ * Dashboard filters, grouped behind a single "Filters" button in the dock.
  *
  * Search and status apply live. The date range is draft-based: pick a start
  * and end date (or a preset) on the inline calendar, then press Apply to
  * commit it to the URL. shallow:false makes every committed change re-render
  * the server sections, so all filter-following data updates together.
  */
-export function FilterPopover() {
+export function FilterPopover({ triggerClassName }: { triggerClassName?: string }) {
   const [isPending, startTransition] = React.useTransition();
   const queryOptions = { shallow: false, startTransition };
 
@@ -156,37 +156,35 @@ export function FilterPopover() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
+        <button
+          type="button"
           className={cn(
-            "relative rounded-md",
+            triggerClassName,
+            "relative data-[state=open]:bg-twiga-cream/15 data-[state=open]:text-twiga-cream",
             isPending && "opacity-70",
-            hasActiveFilters && "border-green-600 text-green-700"
+            hasActiveFilters && "text-twiga-cream"
           )}
         >
-          <Filter className="h-4 w-4" />
-          Filters
+          <Filter className="h-4 w-4 flex-none" />
+          <span className="max-sm:sr-only">Filters</span>
           {hasActiveFilters && (
-            <span
-              aria-hidden
-              className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-green-600 ring-2 ring-white"
-            />
+            <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full bg-twiga-cream" />
           )}
-        </Button>
+        </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-80 rounded-md p-4">
+      <PopoverContent side="top" align="center" sideOffset={10} className="w-80 rounded-md p-4">
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Filter className="h-3.5 w-3.5 text-slate-600" />
-              <h3 className="text-sm font-semibold text-slate-900">Filters</h3>
+              <Filter className="h-3.5 w-3.5 text-twiga-text-muted" />
+              <h3 className="text-sm font-semibold text-twiga-text">Filters</h3>
             </div>
             {hasActiveFilters && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={clearAllFilters}
-                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-red-600"
+                className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-twiga-text"
               >
                 <X className="h-3 w-3" />
                 Clear all
@@ -195,7 +193,7 @@ export function FilterPopover() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-twiga-text-muted">
               Search
             </label>
             <Input
@@ -206,7 +204,7 @@ export function FilterPopover() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-twiga-text-muted">
               Status
             </label>
             <Select value={status} onValueChange={setStatus}>
@@ -224,7 +222,7 @@ export function FilterPopover() {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">
+            <label className="mb-1 block text-xs font-medium text-twiga-text-muted">
               Registration Date Range
             </label>
             <Button
@@ -234,7 +232,7 @@ export function FilterPopover() {
               className={cn(
                 "w-full justify-start rounded-md text-left font-normal",
                 !hasAppliedDates && "text-muted-foreground",
-                hasAppliedDates && "border-green-600/50 text-slate-900"
+                hasAppliedDates && "border-twiga-forest/50 text-twiga-text"
               )}
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
@@ -293,7 +291,7 @@ export function FilterPopover() {
                     </Button>
                     <Button
                       size="sm"
-                      className="h-7 bg-green-600 px-3 text-xs text-white hover:bg-green-700"
+                      className="h-7 bg-twiga-forest px-3 text-xs text-twiga-cream hover:bg-twiga-forest"
                       onClick={applyDateRange}
                       disabled={!draftRange?.from || Boolean(draftMatchesApplied)}
                     >

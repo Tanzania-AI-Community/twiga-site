@@ -139,11 +139,11 @@ export default function GuideToc() {
     // The column itself has no padding — the chapter rail needs to reach its
     // edges — so the table of contents supplies its own.
     <div className="pl-2 pr-6">
-      <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-twiga-text-light">
+      <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-pencil-85">
         <ListTree className="size-3.5" strokeWidth={2} />
         On this page
       </p>
-      <ul className="space-y-0.5 border-l border-twiga-cream-dark">
+      <ul className="space-y-0.5 border-l border-line">
         {headings.map((heading) => {
           const isActive = heading.id === activeId;
           return (
@@ -155,8 +155,8 @@ export default function GuideToc() {
                   "-ml-px block border-l-2 py-1 pr-2 text-[0.8125rem] leading-snug transition-colors",
                   heading.level === 3 ? "pl-6" : "pl-3",
                   isActive
-                    ? "border-twiga-red font-medium text-twiga-forest"
-                    : "border-transparent font-light text-twiga-text-muted hover:border-twiga-forest-light hover:text-twiga-forest",
+                    ? "border-evergreen font-medium text-evergreen"
+                    : "border-transparent font-normal text-pencil-85 hover:border-lake hover:text-evergreen",
                 )}
               >
                 {heading.text}

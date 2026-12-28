@@ -306,23 +306,7 @@ Access the admin dashboard at `/admin` to:
 
 ## 📁 Project Structure
 
-```text
-twiga-site/
-├── app/                    # Next.js App Router
-│   ├── globals.css        # Global styles
-│   ├── layout.tsx         # Root layout with toast provider
-│   └── page.tsx           # Home page
-├── components/
-│   ├── sections/          # Page sections
-│   │   ├── Hero.tsx       # Hero section
-│   │   ├── Features.tsx   # Features showcase
-│   │   ├── Registration.tsx # Registration form
-│   │   └── ...
-│   └── ui/                # Reusable UI components
-├── lib/
-│   └── utils.ts           # Utility functions
-└── public/                # Static assets
-```
+Each part of the site (landing, guide, admin) has its own routes and folders; the table in [WORKFLOW.md](WORKFLOW.md) lists them.
 
 ## 🔧 Development
 

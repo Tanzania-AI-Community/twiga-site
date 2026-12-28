@@ -17,7 +17,7 @@ export async function SubjectsCard() {
 
   return (
     <div className="group relative flex h-full flex-col bg-card p-4">
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-twiga-text">
         <BookOpen className="h-4 w-4" />
         Subject popularity
       </h2>
@@ -27,7 +27,7 @@ export async function SubjectsCard() {
 
       {subjects.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-1 py-6 text-center">
-          <p className="text-sm font-medium text-slate-600">
+          <p className="text-sm font-medium text-twiga-text-muted">
             No subjects listed yet
           </p>
           <p className="text-xs text-muted-foreground">
@@ -45,19 +45,19 @@ export async function SubjectsCard() {
               className="grid grid-cols-[90px_1fr_34px] items-center gap-2"
               title={`${label}: ${entry.count} teachers`}
             >
-              <span className="truncate text-xs capitalize text-slate-900">
+              <span className="truncate text-xs capitalize text-twiga-text">
                 {label}
               </span>
-              <div className="h-4 overflow-hidden rounded border bg-gray-50">
+              <div className="h-4 overflow-hidden rounded border bg-twiga-cream-mid">
                 <div
-                  className="h-full rounded-l bg-green-600"
+                  className="h-full rounded-l bg-twiga-forest"
                   style={{
                     width: `${(entry.count / max) * 100}%`,
                     opacity: 1 - (index / Math.max(subjects.length, 1)) * 0.5,
                   }}
                 />
               </div>
-              <span className="text-right text-xs font-semibold text-slate-600">
+              <span className="text-right text-xs font-semibold text-twiga-text-muted">
                 {entry.count}
               </span>
             </div>

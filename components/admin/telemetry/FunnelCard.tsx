@@ -17,8 +17,8 @@ function BiggestDrop({ steps }: { steps: { label: string; n: number }[] }) {
   if (worst.lost <= 0) return null;
   return (
     <p className="mt-auto pt-4 text-[11.5px] leading-snug text-muted-foreground">
-      <span className="mr-1.5 inline-block h-2.5 w-0.5 translate-y-px bg-yellow-500" />
-      Biggest drop: <span className="font-semibold text-slate-700">{worst.lost} teachers</span> stop between “
+      <span className="mr-1.5 inline-block h-2.5 w-0.5 translate-y-px bg-twiga-forest-mid" />
+      Biggest drop: <span className="font-semibold text-twiga-text">{worst.lost} teachers</span> stop between “
       {lower(worst.from.label)}” and “{lower(worst.to.label)}”.
     </p>
   );
@@ -51,15 +51,15 @@ export async function FunnelCard({ asOf, from = "" }: { asOf: string; from?: str
         <div className="flex flex-col gap-2.5">
           {steps.map((step, i) => (
             <div key={step.label} className="grid grid-cols-[150px_1fr_92px] items-center gap-2.5">
-              <span className="truncate text-xs text-slate-900">{step.label}</span>
-              <div className="h-5 overflow-hidden rounded border bg-gray-50">
+              <span className="truncate text-xs text-twiga-text">{step.label}</span>
+              <div className="h-5 overflow-hidden rounded border bg-twiga-cream-mid">
                 <div
-                  className="h-full rounded-r bg-green-600"
+                  className="h-full rounded-r bg-twiga-forest"
                   style={{ width: `${(step.n / top) * 100}%`, opacity: 1 - i * 0.09 }}
                 />
               </div>
               <span className="text-right text-xs">
-                <span className="font-semibold text-slate-900">{step.n}</span>
+                <span className="font-semibold text-twiga-text">{step.n}</span>
                 <span className="ml-1.5 text-muted-foreground">{Math.round((100 * step.n) / top)}%</span>
               </span>
             </div>
@@ -69,7 +69,7 @@ export async function FunnelCard({ asOf, from = "" }: { asOf: string; from?: str
       {o.teachers > 0 && <BiggestDrop steps={steps} />}
       {o.teachers > o.onboarded && (
         <p className="pt-1.5 text-[11.5px] text-muted-foreground">
-          <UnfinishedTeachersLink asOf={asOf} from={from} className="font-medium text-green-700">
+          <UnfinishedTeachersLink asOf={asOf} from={from} className="font-medium text-twiga-forest">
             {`See the ${o.teachers - o.onboarded} teachers who didn't finish onboarding`}
           </UnfinishedTeachersLink>
         </p>

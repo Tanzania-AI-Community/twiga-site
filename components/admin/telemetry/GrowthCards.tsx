@@ -82,7 +82,7 @@ export async function PeaksCard({ asOf, from = "" }: { asOf: string; from?: stri
             {peaks.map((p) => (
               <tr key={p.day} className="border-b last:border-0">
                 <td className={`${td} whitespace-nowrap`}>{dayLabel(p.day)}</td>
-                <td className={`${td} text-right font-semibold text-slate-900`}>{p.registered}</td>
+                <td className={`${td} text-right font-semibold text-twiga-text`}>{p.registered}</td>
                 <td className={`${td} max-w-[260px] truncate text-[11px] text-muted-foreground`} title={regionsOf(p.day)}>
                   {regionsOf(p.day)}
                 </td>
